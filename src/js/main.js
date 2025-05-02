@@ -1,0 +1,144 @@
+// Main JavaScript for JobHatch
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Preload images
+    preloadImages();
+    
+    // Initialize testimonial slider
+    initTestimonialSlider();
+    
+    // Handle Get Started button
+    document.getElementById('getStartedBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        document.getElementById('onboardingContainer').style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    });
+    
+    // Handle Try Now button
+    const tryNowBtn = document.querySelector('.cta-button .btn');
+    if (tryNowBtn) {
+        tryNowBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('onboardingContainer').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        });
+    }
+});
+
+// Preload all important images to ensure they display properly
+function preloadImages() {
+    const imagesToPreload = [
+        'src/assets/images/jobhatch-logo.svg',
+        'src/assets/images/chick.svg',
+        'src/assets/images/egg.svg',
+        'src/assets/images/ai-icon.svg',
+        'src/assets/images/mission-icon.svg',
+        'src/assets/images/buddy-icon.svg',
+        'src/assets/images/goals-icon.svg',
+        'src/assets/images/missions-icon.svg',
+        'src/assets/images/buddies-icon.svg',
+        'src/assets/images/pet-icon.svg',
+        'src/assets/images/success-icon.svg',
+        'src/assets/images/avatar-1.svg',
+        'src/assets/images/avatar-2.svg',
+        'src/assets/images/avatar-3.svg',
+        'src/assets/images/avatar-4.svg',
+        'src/assets/images/google-icon.svg',
+        'src/assets/images/favicon.svg'
+    ];
+    
+    imagesToPreload.forEach(src => {
+        const img = new Image();
+        img.src = src;
+    });
+}
+
+// Testimonial Slider
+function initTestimonialSlider() {
+    const dots = document.querySelectorAll('.slider-dot');
+    const testimonials = document.querySelectorAll('.testimonial-card');
+    
+    if (!dots.length || !testimonials.length) return;
+    
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            // Remove active class from all testimonials and dots
+            testimonials.forEach(testimonial => testimonial.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // Add active class to current testimonial and dot
+            if (testimonials[index]) {
+                testimonials[index].classList.add('active');
+            }
+            dot.classList.add('active');
+        });
+    });
+    
+    // Auto-rotate testimonials every 5 seconds
+    let currentIndex = 0;
+    
+    function rotateTestimonials() {
+        currentIndex = (currentIndex + 1) % dots.length;
+        dots[currentIndex].click();
+    }
+    
+    // Start auto-rotation
+    const interval = setInterval(rotateTestimonials, 5000);
+    
+    // Pause auto-rotation when user interacts with testimonials
+    const testimonialSlider = document.querySelector('.testimonial-slider');
+    if (testimonialSlider) {
+        testimonialSlider.addEventListener('mouseenter', () => {
+            clearInterval(interval);
+        });
+        
+        testimonialSlider.addEventListener('mouseleave', () => {
+            clearInterval(interval);
+            setInterval(rotateTestimonials, 5000);
+        });
+    }
+}
+
+// Helper function to animate elements when they come into view
+function animateOnScroll() {
+    const elements = document.querySelectorAll('.animate-on-scroll');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animated');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1
+    });
+    
+    elements.forEach(element => {
+        observer.observe(element);
+    });
+}
+
+// Initialize animations
+document.addEventListener('DOMContentLoaded', () => {
+    animateOnScroll();
+});
+
+// Handle floating elements animation on scroll
+window.addEventListener('scroll', function() {
+    const scrollPosition = window.scrollY;
+    
+    // Parallax effect for hero section
+    const heroImage = document.querySelector('.hero-image');
+    if (heroImage) {
+        heroImage.style.transform = `translateY(${scrollPosition * 0.05}px)`;
+    }
+    
+    // Adjust floating bubble animations based on scroll
+    const bubbles = document.querySelectorAll('.feature-bubble');
+    bubbles.forEach((bubble, index) => {
+        const speed = 0.03 + (index * 0.01);
+        const yOffset = Math.sin(scrollPosition * speed) * 10;
+        bubble.style.transform = `translateY(${yOffset}px)`;
+    });
+}); 
