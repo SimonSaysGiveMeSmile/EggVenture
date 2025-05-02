@@ -44,7 +44,8 @@ function preloadImages() {
         'src/assets/images/avatar-3.svg',
         'src/assets/images/avatar-4.svg',
         'src/assets/images/google-icon.svg',
-        'src/assets/images/favicon.svg'
+        'src/assets/images/favicon.svg',
+        'src/assets/images/Chicken.jpg'
     ];
     
     imagesToPreload.forEach(src => {
