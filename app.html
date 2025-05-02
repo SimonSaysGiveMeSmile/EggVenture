@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobHatch - Dashboard</title>
+    <link rel="icon" href="src/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="src/css/styles.css">
+    <link rel="stylesheet" href="src/css/app.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="app-body">
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="container">
+            <div class="app-header-left">
+                <a href="index-new.html" class="logo">
+                    <img src="src/assets/images/jobhatch-logo.svg" alt="JobHatch Logo">
+                    <span>JobHatch</span>
+                </a>
+            </div>
+            
+            <nav class="app-nav">
+                <a href="index-new.html" class="app-nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="app-nav-link active" id="plannerTab">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Planner</span>
+                </a>
+                <a href="#" class="app-nav-link" id="resumeTab">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Resume</span>
+                </a>
+                <a href="#" class="app-nav-link" id="jobsTab">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Jobs</span>
+                </a>
+                <a href="#" class="app-nav-link" id="buddiesTab">
+                    <i class="fas fa-users"></i>
+                    <span>Buddies</span>
+                </a>
+            </nav>
+            
+            <div class="app-header-right">
+                <div class="notifications">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">2</span>
+                    </button>
+                </div>
+                
+                <div class="user-menu">
+                    <div class="user-avatar">
+                        <img src="src/assets/images/avatar-user.svg" alt="User Avatar">
+                    </div>
+                    <span class="user-name">Simy</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+        <div class="container">
+            <!-- Sidebar -->
+            <aside class="app-sidebar">
+                <div class="user-profile">
+                    <h3>Welcome, Simy</h3>
+                    <div class="profile-completion">
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 100%;"></div>
+                        </div>
+                        <p>Your profile is <span class="highlight">100%</span> complete</p>
+                        <a href="#" class="sidebar-link">
+                            <i class="fas fa-user-edit"></i>
+                            <span>Complete your profile</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="journey-map">
+                    <h3>Career Journey</h3>
+                    <div class="journey-path">
+                        <div class="journey-node active">
+                            <div class="node-icon">
+                                <i class="fas fa-flag"></i>
+                            </div>
+                            <div class="node-line"></div>
+                        </div>
+                        <div class="journey-node active">
+                            <div class="node-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="node-line"></div>
+                        </div>
+                        <div class="journey-node current">
+                            <div class="node-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <div class="node-line"></div>
+                        </div>
+                        <div class="journey-node">
+                            <div class="node-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="node-line"></div>
+                        </div>
+                        <div class="journey-node">
+                            <div class="node-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="journey-info">
+                        <div class="pet-container">
+                            <img src="src/assets/images/chick.svg" alt="Career Pet" class="pet-image">
+                        </div>
+                        <div class="journey-stats">
+                            <div class="stat">
+                                <i class="fas fa-star"></i>
+                                <span>325 points</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-tasks"></i>
+                                <span>12 tasks completed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3>Get Started</h3>
+                    <ul class="sidebar-list">
+                        <li class="completed">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Tell us about yourself</span>
+                        </li>
+                        <li class="active">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>What do you want to work on?</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-user-friends"></i>
+                            <span>Your background</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-heart"></i>
+                            <span>Personal challenges & values</span>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="app-content">
+                <!-- Tab Content - Planner (Default Active) -->
+                <div class="tab-content active" id="plannerContent">
+                    <div class="content-header">
+                        <h1>Your Career Plan</h1>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-magic"></i>
+                            Generate Plan
+                        </button>
+                    </div>
+                    
+                    <div class="planner-content">
+                        <div class="planner-top-section">
+                            <div class="plan-progress-card">
+                                <h3>Let's make a list of your dream jobs</h3>
+                                <p>Find companies that match your skills and interests</p>
+                                <button class="btn btn-primary btn-block">
+                                    Discover Jobs
+                                </button>
+                            </div>
+                            
+                            <div class="plan-illustration">
+                                <img src="src/assets/images/job-building.svg" alt="Job Building Illustration">
+                            </div>
+                        </div>
+                        
+                        <div class="recommendations-section">
+                            <h2>Recommended For You</h2>
+                            <div class="recommendation-cards">
+                                <div class="recommendation-card">
+                                    <div class="recommendation-icon">
+                                        <img src="src/assets/images/ai-icon.svg" alt="AI Icon">
+                                    </div>
+                                    <div class="recommendation-content">
+                                        <h3>Improve your resume with JobHatch's AI review</h3>
+                                        <a href="#" class="recommendation-link">Review resume <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </div>
+                                
+                                <div class="recommendation-card">
+                                    <div class="recommendation-icon">
+                                        <img src="src/assets/images/mission-icon.svg" alt="Mission Icon">
+                                    </div>
+                                    <div class="recommendation-content">
+                                        <h3>Calculate your chances of getting your dream job</h3>
+                                        <a href="#" class="recommendation-link">Calculate my chances <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </div>
+                                
+                                <div class="recommendation-card">
+                                    <div class="recommendation-icon">
+                                        <img src="src/assets/images/pet-icon.svg" alt="Pet Icon">
+                                    </div>
+                                    <div class="recommendation-content">
+                                        <h3>Plan your job application journey</h3>
+                                        <a href="#" class="recommendation-link">Start planning <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="upcoming-deadlines">
+                            <div class="deadlines-header">
+                                <h2>Upcoming Deadlines</h2>
+                                <span class="view-all">View all</span>
+                            </div>
+                            
+                            <div class="deadline-card">
+                                <div class="deadline-icon">
+                                    <i class="fas fa-gift"></i>
+                                </div>
+                                <div class="deadline-content">
+                                    <h3>Submit Application to Dream Company</h3>
+                                    <button class="btn btn-primary">Apply Now</button>
+                                </div>
+                            </div>
+                            
+                            <div class="empty-state">
+                                <div class="empty-illustration">
+                                    <img src="src/assets/images/job-building.svg" alt="Building Illustration">
+                                </div>
+                                <p>Add some jobs to your list to get started with applications</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab Content - Resume -->
+                <div class="tab-content" id="resumeContent">
+                    <div class="content-header">
+                        <h1>Resume Builder</h1>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            New Resume
+                        </button>
+                    </div>
+                    
+                    <div class="resume-options">
+                        <div class="option-card">
+                            <div class="option-icon">
+                                <i class="fas fa-pen"></i>
+                            </div>
+                            <h3>Free Write</h3>
+                            <p>Create a resume from scratch with our guided editor</p>
+                        </div>
+                        
+                        <div class="option-card">
+                            <div class="option-icon">
+                                <i class="fas fa-file-upload"></i>
+                            </div>
+                            <h3>Upload Existing</h3>
+                            <p>Upload and enhance your existing resume</p>
+                        </div>
+                        
+                        <div class="option-card">
+                            <div class="option-icon">
+                                <i class="fas fa-magic"></i>
+                            </div>
+                            <h3>AI Resume Generator</h3>
+                            <p>Let our AI create a tailored resume based on your profile</p>
+                        </div>
+                    </div>
+                    
+                    <div class="resume-list">
+                        <h2>Your Resumes</h2>
+                        <div class="empty-state">
+                            <div class="empty-illustration">
+                                <img src="src/assets/images/file-document.svg" alt="Document Illustration">
+                            </div>
+                            <p>You haven't created any resumes yet</p>
+                            <button class="btn btn-outline">Create Resume</button>
+                        </div>
+                    </div>
+                    
+                    <div class="cover-letter-section">
+                        <h2>Cover Letters</h2>
+                        <div class="cover-letter-list">
+                            <div class="empty-state">
+                                <div class="empty-illustration">
+                                    <img src="src/assets/images/letter-document.svg" alt="Letter Illustration">
+                                </div>
+                                <p>You haven't created any cover letters yet</p>
+                                <button class="btn btn-outline">Create Cover Letter</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab Content - Jobs -->
+                <div class="tab-content" id="jobsContent">
+                    <div class="content-header">
+                        <h1>Find the right jobs for you</h1>
+                        <div class="search-container">
+                            <input type="text" placeholder="Search for jobs and companies">
+                            <button class="search-btn">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="job-filters">
+                        <div class="filter-section">
+                            <h3>Filters</h3>
+                            <button class="btn btn-text">Clear All</button>
+                        </div>
+                        
+                        <div class="filter-options">
+                            <div class="filter-group">
+                                <label>Location</label>
+                                <select>
+                                    <option value="">Select Location</option>
+                                    <option value="remote">Remote</option>
+                                    <option value="onsite">On-site</option>
+                                    <option value="hybrid">Hybrid</option>
+                                </select>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <label>Salary Range</label>
+                                <input type="range" min="0" max="200000" value="100000" class="salary-range">
+                                <span class="range-value">$100,000</span>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <label>Job Type</label>
+                                <select>
+                                    <option value="">All Types</option>
+                                    <option value="fulltime">Full-time</option>
+                                    <option value="parttime">Part-time</option>
+                                    <option value="contract">Contract</option>
+                                    <option value="internship">Internship</option>
+                                </select>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <label>Experience Level</label>
+                                <select>
+                                    <option value="">All Levels</option>
+                                    <option value="entry">Entry Level</option>
+                                    <option value="mid">Mid Level</option>
+                                    <option value="senior">Senior Level</option>
+                                    <option value="executive">Executive</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="job-listings">
+                        <div class="job-card">
+                            <div class="company-logo">
+                                <img src="src/assets/images/company-logo1.svg" alt="Company Logo">
+                            </div>
+                            <div class="job-details">
+                                <h3>UX Designer</h3>
+                                <p class="company-name">Creative Design Co.</p>
+                                <div class="job-meta">
+                                    <span class="location"><i class="fas fa-map-marker-alt"></i> San Francisco, CA</span>
+                                    <span class="salary"><i class="fas fa-money-bill-wave"></i> $85,000 - $110,000</span>
+                                </div>
+                                <div class="job-description">
+                                    <p>Looking for a talented UX designer to create innovative user experiences...</p>
+                                </div>
+                                <div class="job-tags">
+                                    <span class="tag">UX Design</span>
+                                    <span class="tag">Figma</span>
+                                    <span class="tag">User Research</span>
+                                </div>
+                            </div>
+                            <div class="job-actions">
+                                <div class="match-percentage">
+                                    <div class="match-circle">85%</div>
+                                    <span>Match</span>
+                                </div>
+                                <button class="btn btn-outline btn-shortlist">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="btn btn-primary">Apply</button>
+                            </div>
+                        </div>
+                        
+                        <div class="job-card">
+                            <div class="company-logo">
+                                <img src="src/assets/images/company-logo2.svg" alt="Company Logo">
+                            </div>
+                            <div class="job-details">
+                                <h3>Frontend Developer</h3>
+                                <p class="company-name">Tech Innovations Inc.</p>
+                                <div class="job-meta">
+                                    <span class="location"><i class="fas fa-map-marker-alt"></i> Remote</span>
+                                    <span class="salary"><i class="fas fa-money-bill-wave"></i> $90,000 - $120,000</span>
+                                </div>
+                                <div class="job-description">
+                                    <p>Seeking a skilled frontend developer to build responsive web applications...</p>
+                                </div>
+                                <div class="job-tags">
+                                    <span class="tag">React</span>
+                                    <span class="tag">JavaScript</span>
+                                    <span class="tag">CSS</span>
+                                </div>
+                            </div>
+                            <div class="job-actions">
+                                <div class="match-percentage">
+                                    <div class="match-circle">92%</div>
+                                    <span>Match</span>
+                                </div>
+                                <button class="btn btn-outline btn-shortlist">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="btn btn-primary">Apply</button>
+                            </div>
+                        </div>
+                        
+                        <div class="job-card">
+                            <div class="company-logo">
+                                <img src="src/assets/images/company-logo3.svg" alt="Company Logo">
+                            </div>
+                            <div class="job-details">
+                                <h3>Product Manager</h3>
+                                <p class="company-name">Startup Growth Ltd.</p>
+                                <div class="job-meta">
+                                    <span class="location"><i class="fas fa-map-marker-alt"></i> New York, NY</span>
+                                    <span class="salary"><i class="fas fa-money-bill-wave"></i> $110,000 - $140,000</span>
+                                </div>
+                                <div class="job-description">
+                                    <p>Join our team as a product manager to lead product development initiatives...</p>
+                                </div>
+                                <div class="job-tags">
+                                    <span class="tag">Product Strategy</span>
+                                    <span class="tag">Agile</span>
+                                    <span class="tag">Roadmapping</span>
+                                </div>
+                            </div>
+                            <div class="job-actions">
+                                <div class="match-percentage">
+                                    <div class="match-circle">78%</div>
+                                    <span>Match</span>
+                                </div>
+                                <button class="btn btn-outline btn-shortlist">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="btn btn-primary">Apply</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab Content - Buddies -->
+                <div class="tab-content" id="buddiesContent">
+                    <div class="content-header">
+                        <h1>Find Accountability Partners</h1>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-users"></i>
+                            Match Me
+                        </button>
+                    </div>
+                    
+                    <div class="buddies-content">
+                        <div class="buddies-filters">
+                            <div class="filter-options">
+                                <div class="filter-group">
+                                    <label>Industry</label>
+                                    <select>
+                                        <option value="">All Industries</option>
+                                        <option value="tech">Technology</option>
+                                        <option value="design">Design</option>
+                                        <option value="marketing">Marketing</option>
+                                        <option value="finance">Finance</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="filter-group">
+                                    <label>Experience Level</label>
+                                    <select>
+                                        <option value="">All Levels</option>
+                                        <option value="student">Student</option>
+                                        <option value="entry">Entry Level</option>
+                                        <option value="mid">Mid Level</option>
+                                        <option value="senior">Senior Level</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="filter-group">
+                                    <label>Meeting Frequency</label>
+                                    <select>
+                                        <option value="">Any Frequency</option>
+                                        <option value="daily">Daily</option>
+                                        <option value="weekly">Weekly</option>
+                                        <option value="biweekly">Bi-weekly</option>
+                                        <option value="monthly">Monthly</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="buddy-types">
+                            <div class="type-tabs">
+                                <button class="type-tab active">Peers</button>
+                                <button class="type-tab">Mentors</button>
+                                <button class="type-tab">My Connections</button>
+                            </div>
+                        </div>
+                        
+                        <div class="buddy-cards">
+                            <div class="buddy-card">
+                                <div class="buddy-header">
+                                    <div class="buddy-avatar">
+                                        <img src="src/assets/images/avatar-1.svg" alt="Buddy Avatar">
+                                    </div>
+                                    <div class="buddy-info">
+                                        <h3>Sarah Johnson</h3>
+                                        <p>UX Designer at Creative Studios</p>
+                                        <div class="match-badge">92% Match</div>
+                                    </div>
+                                </div>
+                                <div class="buddy-details">
+                                    <div class="detail-item">
+                                        <i class="fas fa-briefcase"></i>
+                                        <span>3 years experience</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span>San Francisco, CA (Remote)</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-calendar-check"></i>
+                                        <span>Available for weekly check-ins</span>
+                                    </div>
+                                </div>
+                                <div class="buddy-interests">
+                                    <span class="interest-tag">UI/UX</span>
+                                    <span class="interest-tag">Product Design</span>
+                                    <span class="interest-tag">Career Growth</span>
+                                </div>
+                                <div class="buddy-actions">
+                                    <button class="btn btn-outline">View Profile</button>
+                                    <button class="btn btn-primary">Connect</button>
+                                </div>
+                            </div>
+                            
+                            <div class="buddy-card">
+                                <div class="buddy-header">
+                                    <div class="buddy-avatar">
+                                        <img src="src/assets/images/avatar-2.svg" alt="Buddy Avatar">
+                                    </div>
+                                    <div class="buddy-info">
+                                        <h3>Michael Chen</h3>
+                                        <p>Frontend Developer at Tech Solutions</p>
+                                        <div class="match-badge">85% Match</div>
+                                    </div>
+                                </div>
+                                <div class="buddy-details">
+                                    <div class="detail-item">
+                                        <i class="fas fa-briefcase"></i>
+                                        <span>2 years experience</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span>Boston, MA (Remote)</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-calendar-check"></i>
+                                        <span>Available for bi-weekly check-ins</span>
+                                    </div>
+                                </div>
+                                <div class="buddy-interests">
+                                    <span class="interest-tag">JavaScript</span>
+                                    <span class="interest-tag">React</span>
+                                    <span class="interest-tag">Interview Prep</span>
+                                </div>
+                                <div class="buddy-actions">
+                                    <button class="btn btn-outline">View Profile</button>
+                                    <button class="btn btn-primary">Connect</button>
+                                </div>
+                            </div>
+                            
+                            <div class="buddy-card">
+                                <div class="buddy-header">
+                                    <div class="buddy-avatar">
+                                        <img src="src/assets/images/avatar-3.svg" alt="Buddy Avatar">
+                                    </div>
+                                    <div class="buddy-info">
+                                        <h3>Jessica Taylor</h3>
+                                        <p>Marketing Specialist at Brand Inc.</p>
+                                        <div class="match-badge">78% Match</div>
+                                    </div>
+                                </div>
+                                <div class="buddy-details">
+                                    <div class="detail-item">
+                                        <i class="fas fa-briefcase"></i>
+                                        <span>4 years experience</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span>Chicago, IL</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <i class="fas fa-calendar-check"></i>
+                                        <span>Available for weekly check-ins</span>
+                                    </div>
+                                </div>
+                                <div class="buddy-interests">
+                                    <span class="interest-tag">Digital Marketing</span>
+                                    <span class="interest-tag">Content Strategy</span>
+                                    <span class="interest-tag">Resume Building</span>
+                                </div>
+                                <div class="buddy-actions">
+                                    <button class="btn btn-outline">View Profile</button>
+                                    <button class="btn btn-primary">Connect</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="src/js/app.js"></script>
+</body>
+</html> 

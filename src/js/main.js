@@ -123,6 +123,15 @@ function animateOnScroll() {
 // Initialize animations
 document.addEventListener('DOMContentLoaded', () => {
     animateOnScroll();
+    
+    // Handle About page Get Started button
+    const aboutGetStartedBtn = document.getElementById('aboutGetStarted');
+    if (aboutGetStartedBtn) {
+        aboutGetStartedBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = 'index-new.html#getStartedBtn';
+        });
+    }
 });
 
 // Handle floating elements animation on scroll

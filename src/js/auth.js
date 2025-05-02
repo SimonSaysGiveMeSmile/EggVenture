@@ -1,129 +1,218 @@
 // Auth JavaScript for JobHatch
 
 document.addEventListener('DOMContentLoaded', function() {
-    // Modal elements
+    // Initialize modals
+    initModals();
+    
+    // Initialize form validation
+    initFormValidation();
+});
+
+// Initialize modals
+function initModals() {
+    // Get modal elements
     const loginModal = document.getElementById('loginModal');
     const signupModal = document.getElementById('signupModal');
+    
+    // Get button elements
     const loginBtn = document.getElementById('loginBtn');
     const signupBtn = document.getElementById('signupBtn');
-    const switchToLogin = document.getElementById('switchToLogin');
-    const switchToSignup = document.getElementById('switchToSignup');
+    
+    // Get close buttons
     const closeButtons = document.querySelectorAll('.close-modal');
     
-    // Form elements
-    const loginForm = loginModal.querySelector('form');
-    const signupForm = signupModal.querySelector('form');
+    // Get switch links
+    const switchToSignup = document.getElementById('switchToSignup');
+    const switchToLogin = document.getElementById('switchToLogin');
     
-    // Event Listeners for opening modals
-    loginBtn.addEventListener('click', function(e) {
-        e.preventDefault();
-        openModal(loginModal);
-    });
+    // Open login modal
+    if (loginBtn) {
+        loginBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (loginModal) {
+                loginModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        });
+    }
     
-    signupBtn.addEventListener('click', function(e) {
-        e.preventDefault();
-        openModal(signupModal);
-    });
+    // Open signup modal
+    if (signupBtn) {
+        signupBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (signupModal) {
+                signupModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        });
+    }
     
-    // Event Listeners for closing modals
+    // Close modals when clicking on close button
     closeButtons.forEach(button => {
         button.addEventListener('click', function() {
-            closeAllModals();
+            closeModals();
         });
     });
     
-    // Event Listeners for switching between modals
-    switchToLogin.addEventListener('click', function(e) {
-        e.preventDefault();
-        closeModal(signupModal);
-        setTimeout(() => {
-            openModal(loginModal);
-        }, 300);
-    });
-    
-    switchToSignup.addEventListener('click', function(e) {
-        e.preventDefault();
-        closeModal(loginModal);
-        setTimeout(() => {
-            openModal(signupModal);
-        }, 300);
-    });
-    
-    // Close modal when clicking outside
+    // Close modals when clicking outside the modal content
     window.addEventListener('click', function(e) {
-        if (e.target === loginModal) {
-            closeModal(loginModal);
-        }
-        if (e.target === signupModal) {
-            closeModal(signupModal);
+        if (e.target === loginModal || e.target === signupModal) {
+            closeModals();
         }
     });
     
-    // Handle login form submission
-    loginForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const email = document.getElementById('loginEmail').value;
-        const password = document.getElementById('loginPassword').value;
-        
-        // Add form validation
-        if (!validateEmail(email)) {
-            showError('loginEmail', 'Please enter a valid email address');
-            return;
-        }
-        
-        if (password.length < 6) {
-            showError('loginPassword', 'Password must be at least 6 characters');
-            return;
-        }
-        
-        // Simulate login (in a real app, this would call an API)
-        simulateLogin(email, password);
-    });
+    // Switch between modals
+    if (switchToSignup) {
+        switchToSignup.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (loginModal && signupModal) {
+                loginModal.style.display = 'none';
+                signupModal.style.display = 'flex';
+            }
+        });
+    }
     
-    // Handle signup form submission
-    signupForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const fullName = document.getElementById('fullName').value;
-        const email = document.getElementById('signupEmail').value;
-        const password = document.getElementById('signupPassword').value;
-        const confirmPassword = document.getElementById('confirmPassword').value;
-        
-        // Add form validation
-        if (fullName.trim() === '') {
-            showError('fullName', 'Please enter your name');
-            return;
-        }
-        
-        if (!validateEmail(email)) {
-            showError('signupEmail', 'Please enter a valid email address');
-            return;
-        }
-        
-        if (password.length < 6) {
-            showError('signupPassword', 'Password must be at least 6 characters');
-            return;
-        }
-        
-        if (password !== confirmPassword) {
-            showError('confirmPassword', 'Passwords do not match');
-            return;
-        }
-        
-        // Simulate signup (in a real app, this would call an API)
-        simulateSignup(fullName, email, password);
-    });
+    if (switchToLogin) {
+        switchToLogin.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (loginModal && signupModal) {
+                signupModal.style.display = 'none';
+                loginModal.style.display = 'flex';
+            }
+        });
+    }
     
-    // Handle social login
-    const googleButtons = document.querySelectorAll('.btn-social.google');
-    googleButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            // In a real app, this would trigger Google OAuth
-            simulateSocialLogin('Google');
+    // Close all modals
+    function closeModals() {
+        if (loginModal) loginModal.style.display = 'none';
+        if (signupModal) signupModal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+}
+
+// Initialize form validation
+function initFormValidation() {
+    // Get form elements
+    const authForms = document.querySelectorAll('.auth-form');
+    
+    authForms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Example validation
+            const isValid = validateForm(form);
+            
+            if (isValid) {
+                // Submit the form (in a real app, this would handle API requests)
+                console.log('Form submitted successfully');
+                
+                // Simulate successful login/signup
+                successfulAuth();
+            }
         });
     });
-});
+}
+
+// Validate form fields
+function validateForm(form) {
+    let isValid = true;
+    const inputs = form.querySelectorAll('input');
+    
+    inputs.forEach(input => {
+        // Clear previous error
+        clearError(input);
+        
+        // Check if empty
+        if (input.required && !input.value.trim()) {
+            showError(input, 'This field is required');
+            isValid = false;
+        }
+        
+        // Email validation
+        if (input.type === 'email' && input.value.trim()) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(input.value)) {
+                showError(input, 'Please enter a valid email address');
+                isValid = false;
+            }
+        }
+        
+        // Password validation
+        if (input.id === 'signupPassword' && input.value.trim()) {
+            if (input.value.length < 8) {
+                showError(input, 'Password must be at least 8 characters');
+                isValid = false;
+            }
+        }
+        
+        // Confirm password validation
+        if (input.id === 'confirmPassword') {
+            const password = document.getElementById('signupPassword');
+            if (password && input.value !== password.value) {
+                showError(input, 'Passwords do not match');
+                isValid = false;
+            }
+        }
+    });
+    
+    return isValid;
+}
+
+// Show error message
+function showError(input, message) {
+    const formGroup = input.closest('.form-group');
+    const error = document.createElement('div');
+    error.className = 'error-message';
+    error.textContent = message;
+    
+    if (formGroup) {
+        formGroup.classList.add('error');
+        formGroup.appendChild(error);
+    }
+    
+    input.setAttribute('aria-invalid', 'true');
+}
+
+// Clear error message
+function clearError(input) {
+    const formGroup = input.closest('.form-group');
+    
+    if (formGroup) {
+        formGroup.classList.remove('error');
+        const error = formGroup.querySelector('.error-message');
+        if (error) {
+            formGroup.removeChild(error);
+        }
+    }
+    
+    input.setAttribute('aria-invalid', 'false');
+}
+
+// Handle successful authentication
+function successfulAuth() {
+    // Close modals
+    const modals = document.querySelectorAll('.modal');
+    modals.forEach(modal => {
+        modal.style.display = 'none';
+    });
+    
+    document.body.style.overflow = 'auto';
+    
+    // In a real app, this would redirect to dashboard or update UI
+    console.log('Authentication successful');
+    
+    // Show success message
+    const successMessage = document.createElement('div');
+    successMessage.className = 'success-notification';
+    successMessage.textContent = 'Successfully logged in!';
+    
+    document.body.appendChild(successMessage);
+    
+    // Remove after 3 seconds
+    setTimeout(() => {
+        document.body.removeChild(successMessage);
+    }, 3000);
+}
 
 // Helper Functions
 function openModal(modal) {
