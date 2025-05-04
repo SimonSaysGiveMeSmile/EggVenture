@@ -43,11 +43,11 @@
             </div>
             
             <nav class="app-nav">
-                <a href="index-new.html" class="app-nav-link">
+                <a href="#" class="app-nav-link active" id="homeTab">
                     <i class="fas fa-home"></i>
                     <span>Home</span>
                 </a>
-                <a href="#" class="app-nav-link active" id="plannerTab">
+                <a href="#" class="app-nav-link" id="plannerTab">
                     <i class="fas fa-calendar-alt"></i>
                     <span>Planner</span>
                 </a>
@@ -76,7 +76,7 @@
                 <div class="user-menu">
                     <a href="profile.html" class="user-avatar-link">
                         <div class="user-avatar">
-                            <img src="src/assets/images/avatar-user.svg" alt="User Avatar">
+                            <img src="profile.jpeg" alt="User Avatar">
                         </div>
                         <span class="user-name">Simon</span>
                         <i class="fas fa-chevron-down"></i>
@@ -107,7 +107,7 @@
                 </div>
 
                 <div class="journey-map">
-                    <h3>Career Journey</h3>
+                    <h3>Career Journey: The Tech Explorer's Path</h3>
                     <div class="journey-path">
                         <div class="journey-node active">
                             <div class="node-icon">
@@ -205,32 +205,14 @@
 
             <!-- Main Content Area -->
             <div class="app-content">
-                <!-- Tab Content - Planner (Default Active) -->
-                <div class="tab-content active" id="plannerContent">
+                <!-- Tab Content - Home (Default Active) -->
+                <div class="tab-content active" id="homeContent">
                     <div class="content-header">
-                        <h1>Your Career Plan</h1>
-                        <button class="btn btn-primary">
-                            <i class="fas fa-magic"></i>
-                            Generate Plan
-                        </button>
+                        <h1>Your Dashboard</h1>
                     </div>
                     
-                    <div class="planner-content">
-                        <div class="planner-top-section">
-                            <div class="plan-progress-card">
-                                <h3>Let's make a list of your dream jobs</h3>
-                                <p>Find companies that match your skills and interests</p>
-                                <button class="btn btn-primary btn-block">
-                                    Discover Jobs
-                                </button>
-                            </div>
-                            
-                            <div class="plan-illustration">
-                                <img src="src/assets/images/job-building.svg" alt="Job Building Illustration">
-                            </div>
-                        </div>
-                        
-                        <!-- User Status Radar Chart Section -->
+                    <div class="home-content">
+                        <!-- User Status Radar Chart Section (Moved from Planner) -->
                         <div class="status-chart-container">
                             <div class="status-chart-header">
                                 <h2>Your Job Readiness Status</h2>
@@ -239,8 +221,8 @@
                                 </button>
                             </div>
                             <div class="status-chart-content">
-                                <div class="radar-chart-wrapper">
-                                    <canvas id="userStatusChart" width="300" height="300"></canvas>
+                                <div class="radar-chart-wrapper" style="width: 100%; max-width: 450px; height: 400px;">
+                                    <canvas id="userStatusChart" width="450" height="400"></canvas>
                                 </div>
                                 <div class="status-legend">
                                     <div class="status-legend-item">
@@ -340,6 +322,59 @@
                             </div>
                         </div>
                         
+                        <!-- Upcoming Deadlines (Moved from Planner) -->
+                        <div class="upcoming-deadlines">
+                            <div class="deadlines-header">
+                                <h2>Upcoming Deadlines</h2>
+                                <span class="view-all">View all</span>
+                            </div>
+                            
+                            <div class="deadline-card">
+                                <div class="deadline-icon">
+                                    <i class="fas fa-gift"></i>
+                                </div>
+                                <div class="deadline-content">
+                                    <h3>Submit Application to Dream Company</h3>
+                                    <button class="btn btn-primary">Apply Now</button>
+                                </div>
+                            </div>
+                            
+                            <div class="empty-state">
+                                <div class="empty-illustration">
+                                    <img src="src/assets/images/job-building.svg" alt="Building Illustration">
+                                </div>
+                                <p>Add some jobs to your list to get started with applications</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab Content - Planner -->
+                <div class="tab-content" id="plannerContent">
+                    <div class="content-header">
+                        <h1>Your Career Plan</h1>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-magic"></i>
+                            Generate Plan
+                        </button>
+                    </div>
+                    
+                    <div class="planner-content">
+                        <div class="planner-top-section">
+                            <div class="plan-progress-card">
+                                <h3>Let's make a list of your dream jobs</h3>
+                                <p>Find companies that match your skills and interests</p>
+                                <button class="btn btn-primary btn-block">
+                                    Discover Jobs
+                                </button>
+                            </div>
+                            
+                            <div class="plan-illustration">
+                                <img src="src/assets/images/job-building.svg" alt="Job Building Illustration">
+                            </div>
+                        </div>
+                        
+                        <!-- AI Recommendations Section (Kept in Planner) -->
                         <div class="recommendations-section">
                             <h2>Recommended For You</h2>
                             <div class="recommendation-cards">
@@ -372,30 +407,6 @@
                                         <a href="#" class="recommendation-link">Start planning <i class="fas fa-arrow-right"></i></a>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                        
-                        <div class="upcoming-deadlines">
-                            <div class="deadlines-header">
-                                <h2>Upcoming Deadlines</h2>
-                                <span class="view-all">View all</span>
-                            </div>
-                            
-                            <div class="deadline-card">
-                                <div class="deadline-icon">
-                                    <i class="fas fa-gift"></i>
-                                </div>
-                                <div class="deadline-content">
-                                    <h3>Submit Application to Dream Company</h3>
-                                    <button class="btn btn-primary">Apply Now</button>
-                                </div>
-                            </div>
-                            
-                            <div class="empty-state">
-                                <div class="empty-illustration">
-                                    <img src="src/assets/images/job-building.svg" alt="Building Illustration">
-                                </div>
-                                <p>Add some jobs to your list to get started with applications</p>
                             </div>
                         </div>
                     </div>
@@ -805,6 +816,45 @@
             const saveRatingsBtn = document.getElementById('saveRatingsBtn');
             const statusRatingsForm = document.getElementById('statusRatingsForm');
             
+            // Make sliders update their values in real-time
+            const sliders = document.querySelectorAll('.status-rating-slider');
+            let chartInstance = null;
+            
+            sliders.forEach(slider => {
+                const category = slider.dataset.category;
+                const displayEl = document.getElementById(`${category}Rating`);
+                
+                slider.addEventListener('input', function() {
+                    if (displayEl) {
+                        displayEl.textContent = this.value;
+                    }
+                    
+                    // Update chart data when slider values change
+                    if (chartInstance) {
+                        const index = {
+                            'technicalSkills': 0,
+                            'interviewPreparation': 1,
+                            'resumeReadiness': 2,
+                            'jobSearchActivity': 3
+                        }[category];
+                        
+                        if (index !== undefined) {
+                            chartInstance.data.datasets[0].data[index] = parseInt(this.value);
+                            chartInstance.update();
+                            
+                            // Update summary values
+                            const summaryItems = document.querySelectorAll('.status-summary-item');
+                            if (summaryItems[index]) {
+                                const valueElement = summaryItems[index].querySelector('.status-summary-value');
+                                if (valueElement) {
+                                    valueElement.textContent = `${this.value}/10`;
+                                }
+                            }
+                        }
+                    }
+                });
+            });
+            
             // Sample data for chart
             const demoData = {
                 userId: 'user1',
@@ -834,7 +884,7 @@
                     console.log('Canvas found, initializing chart directly');
                     try {
                         const ctx = canvas.getContext('2d');
-                        new Chart(ctx, {
+                        chartInstance = new Chart(ctx, {
                             type: 'radar',
                             data: {
                                 labels: [
@@ -908,6 +958,33 @@
             if (saveRatingsBtn) {
                 saveRatingsBtn.addEventListener('click', function() {
                     statusRatingsForm.classList.remove('active');
+                    
+                    // Get current values from sliders
+                    const currentValues = {
+                        userId: 'user1',
+                        technicalSkills: parseInt(document.getElementById('technicalSkillsSlider').value),
+                        interviewPreparation: parseInt(document.getElementById('interviewPrepSlider').value),
+                        resumeReadiness: parseInt(document.getElementById('resumeReadinessSlider').value),
+                        jobSearchActivity: parseInt(document.getElementById('jobSearchSlider').value)
+                    };
+                    
+                    // Show success message
+                    const toast = document.createElement('div');
+                    toast.className = 'toast success-toast';
+                    toast.textContent = 'Your job readiness status has been updated!';
+                    document.body.appendChild(toast);
+                    
+                    setTimeout(() => {
+                        toast.classList.add('show');
+                    }, 100);
+                    
+                    setTimeout(() => {
+                        toast.classList.remove('show');
+                        setTimeout(() => {
+                            document.body.removeChild(toast);
+                        }, 300);
+                    }, 3000);
+                    
                     // The actual saving is handled by the event listeners in statusChart.js
                 });
             }
