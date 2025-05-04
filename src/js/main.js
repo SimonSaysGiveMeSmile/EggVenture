@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (aboutGetStartedBtn) {
         aboutGetStartedBtn.addEventListener('click', function(e) {
             e.preventDefault();
-            window.location.href = 'index-new.html#getStartedBtn';
+            window.location.href = 'index.html#getStartedBtn';
         });
     }
 });
