@@ -332,11 +332,25 @@
     <script src="src/js/app.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Load user profile data from IndexedDB/JSON
+            // Load user profile data from backend JSON
+            loadUserProfileData();
+            
+            // Load and initialize status chart
+            loadUserStatusRatings();
+            
+            // Set up status rating controls
+            setupStatusRatingControls();
+        });
+        
+        // Load user profile data from backend
             function loadUserProfileData() {
-                // In a production app, this would fetch from the API/IndexedDB
                 fetch('users/user1/profile/info.json')
-                    .then(response => response.json())
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
                     .then(profileData => {
                         updateProfileUI(profileData);
                     })
@@ -371,8 +385,8 @@
                     experienceItem.className = 'experience-item';
                     
                     // Format dates for display
-                    const startDate = formatMonthYear(job.startDate);
-                    const endDate = job.endDate === 'present' ? 'Present' : formatMonthYear(job.endDate);
+                const startDate = formatDateString(job.startDate);
+                const endDate = job.endDate === 'present' ? 'Present' : formatDateString(job.endDate);
                     const dateRange = `${startDate} - ${endDate}`;
                     
                     experienceItem.innerHTML = `
@@ -397,8 +411,8 @@
                     educationItem.className = 'education-item';
                     
                     // Format dates for display
-                    const startDate = formatMonthYear(edu.startDate);
-                    const endDate = formatMonthYear(edu.endDate);
+                const startDate = edu.startDate;
+                const endDate = edu.endDate;
                     const dateRange = `${startDate} - ${endDate}`;
                     
                     educationItem.innerHTML = `
@@ -474,19 +488,263 @@
                 portfolioLink.href = `https://${profileData.socialLinks.portfolio}`;
             }
             
-            // Helper function to format date strings from YYYY-MM to readable format
-            function formatMonthYear(dateString) {
-                if (!dateString) return '';
-                
-                const [year, month] = dateString.split('-');
-                const date = new Date(year, parseInt(month) - 1);
-                
-                return date.toLocaleString('default', { month: 'long', year: 'numeric' });
+        // Load user status ratings from backend
+        function loadUserStatusRatings() {
+            fetch('users/user1/status_ratings/current.json')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(statusData => {
+                    updateStatusUI(statusData);
+                    initializeRadarChart(statusData);
+                })
+                .catch(error => {
+                    console.error('Error loading status ratings:', error);
+                });
+        }
+        
+        // Update status UI with data from backend
+        function updateStatusUI(statusData) {
+            // Update status summary items
+            const statusItems = document.querySelectorAll('.status-summary-item');
+            
+            statusItems[0].querySelector('.status-summary-value').textContent = `${statusData.technicalSkills}/10`;
+            statusItems[1].querySelector('.status-summary-value').textContent = `${statusData.interviewPreparation}/10`;
+            statusItems[2].querySelector('.status-summary-value').textContent = `${statusData.resumeReadiness}/10`;
+            statusItems[3].querySelector('.status-summary-value').textContent = `${statusData.jobSearchActivity}/10`;
+            
+            // Update slider controls
+            document.querySelector('[data-category="technicalSkills"]').value = statusData.technicalSkills;
+            document.querySelector('#technicalSkillsRating').textContent = statusData.technicalSkills;
+            
+            document.querySelector('[data-category="interviewPreparation"]').value = statusData.interviewPreparation;
+            document.querySelector('#interviewPreparationRating').textContent = statusData.interviewPreparation;
+            
+            document.querySelector('[data-category="resumeReadiness"]').value = statusData.resumeReadiness;
+            document.querySelector('#resumeReadinessRating').textContent = statusData.resumeReadiness;
+            
+            document.querySelector('[data-category="jobSearchActivity"]').value = statusData.jobSearchActivity;
+            document.querySelector('#jobSearchActivityRating').textContent = statusData.jobSearchActivity;
+        }
+        
+        // Initialize radar chart with user status data
+        function initializeRadarChart(statusData) {
+            const ctx = document.getElementById('userStatusChart').getContext('2d');
+            
+            if (window.userStatusChart) {
+                window.userStatusChart.destroy();
             }
             
-            // Load user data
-            loadUserProfileData();
-        });
+            window.userStatusChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        'Technical Skills', 
+                        'Interview Preparation', 
+                        'Resume Readiness', 
+                        'Job Search Activity'
+                    ],
+                    datasets: [{
+                        data: [
+                            statusData.technicalSkills,
+                            statusData.interviewPreparation,
+                            statusData.resumeReadiness,
+                            statusData.jobSearchActivity
+                        ],
+                        backgroundColor: 'rgba(92, 147, 237, 0.2)',
+                        borderColor: 'rgba(92, 147, 237, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(92, 147, 237, 1)',
+                        pointBorderColor: '#fff'
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: true
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 10,
+                            ticks: {
+                                stepSize: 2
+                            }
+                        }
+                    },
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        }
+        
+        // Set up event listeners for status rating sliders
+        function setupStatusRatingControls() {
+            const sliders = document.querySelectorAll('.status-rating-slider');
+            
+            sliders.forEach(slider => {
+                const category = slider.dataset.category;
+                const displayEl = document.getElementById(`${category}Rating`);
+                
+                slider.addEventListener('input', function() {
+                    if (displayEl) {
+                        displayEl.textContent = this.value;
+                    }
+                    
+                    // Update chart data when slider values change
+                    if (window.userStatusChart) {
+                        const index = {
+                            'technicalSkills': 0,
+                            'interviewPreparation': 1,
+                            'resumeReadiness': 2,
+                            'jobSearchActivity': 3
+                        }[category];
+                        
+                        if (index !== undefined) {
+                            window.userStatusChart.data.datasets[0].data[index] = parseInt(this.value);
+                            window.userStatusChart.update();
+                        }
+                    }
+                });
+            });
+            
+            // Handle form submission
+            document.getElementById('saveRatingsBtn').addEventListener('click', function() {
+                // Get current values from sliders
+                const currentValues = {
+                    userId: 'user1',
+                    technicalSkills: parseInt(document.querySelector('[data-category="technicalSkills"]').value),
+                    interviewPreparation: parseInt(document.querySelector('[data-category="interviewPreparation"]').value),
+                    resumeReadiness: parseInt(document.querySelector('[data-category="resumeReadiness"]').value),
+                    jobSearchActivity: parseInt(document.querySelector('[data-category="jobSearchActivity"]').value),
+                    lastUpdated: new Date().toISOString()
+                };
+                
+                // Save to backend
+                saveUserStatusRatings(currentValues);
+                
+                // Show success message
+                const toast = document.createElement('div');
+                toast.className = 'toast success-toast';
+                toast.textContent = 'Your job readiness status has been updated!';
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.classList.add('show');
+                }, 100);
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    setTimeout(() => {
+                        document.body.removeChild(toast);
+                    }, 300);
+                }, 3000);
+            });
+        }
+        
+        // Save user status ratings to backend
+        function saveUserStatusRatings(statusData) {
+            // First get the current data to preserve history
+            fetch('users/user1/status_ratings/current.json')
+                .then(response => response.json())
+                .then(currentData => {
+                    // Add new entry to history
+                    const newEntry = {
+                        date: statusData.lastUpdated,
+                        technicalSkills: statusData.technicalSkills,
+                        interviewPreparation: statusData.interviewPreparation,
+                        resumeReadiness: statusData.resumeReadiness,
+                        jobSearchActivity: statusData.jobSearchActivity
+                    };
+                    
+                    // Create updated data object with the new values
+                    const updatedData = {
+                        userId: statusData.userId,
+                        technicalSkills: statusData.technicalSkills,
+                        interviewPreparation: statusData.interviewPreparation,
+                        resumeReadiness: statusData.resumeReadiness,
+                        jobSearchActivity: statusData.jobSearchActivity,
+                        lastUpdated: statusData.lastUpdated,
+                        history: [...currentData.history, newEntry]
+                    };
+                    
+                    // Use XMLHttpRequest instead of fetch for better compatibility
+                    const xhr = new XMLHttpRequest();
+                    xhr.open('POST', 'users/user1/status_ratings/current.json', true);
+                    xhr.setRequestHeader('Content-Type', 'application/json');
+                    xhr.onreadystatechange = function() {
+                        if (xhr.readyState === 4) {
+                            if (xhr.status === 200) {
+                                console.log('Status ratings saved successfully');
+                                
+                                // Immediately update the UI to reflect the new values
+                                updateStatusUI(statusData);
+                                
+                                // Also update the global status data to ensure consistency
+                                window.currentStatusData = updatedData;
+                            } else {
+                                console.error('Failed to save status ratings via XHR');
+                                // Display the data for demo purposes
+                                console.log('Status data that would be saved:', JSON.stringify(updatedData, null, 2));
+                                
+                                // Alternative: use localStorage as a fallback
+                                try {
+                                    localStorage.setItem('userStatusRatings', JSON.stringify(updatedData));
+                                    console.log('Status ratings saved to localStorage as fallback');
+                                    
+                                    // Still update the UI to show the changes
+                                    updateStatusUI(statusData);
+                                } catch (e) {
+                                    console.error('Error saving to localStorage:', e);
+                                }
+                                
+                                // Create a downloadable file with the updated data for testing
+                                createDownloadableFile(updatedData, 'user_status_ratings.json');
+                            }
+                        }
+                    };
+                    xhr.send(JSON.stringify(updatedData, null, 2));
+                    
+                    // Return the updated data to ensure the UI updates immediately
+                    return updatedData;
+                })
+                .catch(error => {
+                    console.error('Error saving status ratings:', error);
+                    // For demo purposes, log what would have been saved
+                    console.log('Status data that would be saved:', statusData);
+                });
+        }
+        
+        // Create a downloadable file with the data for testing/demo purposes
+        function createDownloadableFile(data, filename) {
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            
+            console.log(`To download the updated status data, copy and paste this URL in your browser: ${url}`);
+            console.log(`Or, manually copy this JSON and save it to ${filename}:`);
+            console.log(dataStr);
+        }
+        
+        // Helper function to format date strings
+        function formatDateString(dateStr) {
+            if (!dateStr) return '';
+            
+            if (dateStr.includes('-')) {
+                const [year, month] = dateStr.split('-');
+                const date = new Date(year, parseInt(month) - 1);
+                return date.toLocaleString('default', { month: 'long', year: 'numeric' });
+            } else {
+                return dateStr; // If it's just a year
+            }
+        }
     </script>
 </body>
 </html> 

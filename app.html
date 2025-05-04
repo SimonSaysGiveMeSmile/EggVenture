@@ -93,14 +93,14 @@
             <aside class="app-sidebar">
                 <div class="user-profile">
                     <h3>Welcome, Simon</h3>
-                    <div class="profile-completion">
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 100%;"></div>
+                    <div class="upcoming-deadlines-mini">
+               
+                        <div id="sidebar-deadlines-container">
+                            <!-- Sidebar deadlines will be loaded dynamically -->
                         </div>
-                        <p>Your profile is <span class="highlight">100%</span> complete</p>
-                        <a href="#" class="sidebar-link">
-                            <i class="fas fa-user-edit"></i>
-                            <span>Complete your profile</span>
+                        <a href="#" class="sidebar-link" id="view-all-deadlines">
+                            <i class="fas fa-tasks"></i>
+                            <span>View all deadlines</span>
                             <i class="fas fa-arrow-right"></i>
                         </a>
                     </div>
@@ -113,11 +113,19 @@
                             <div class="node-icon">
                                 <i class="fas fa-flag"></i>
                             </div>
+                            <div class="node-info">
+                                <span class="node-title">Goal Setting</span>
+                                <span class="node-status">Completed</span>
+                            </div>
                             <div class="node-line"></div>
                         </div>
                         <div class="journey-node active">
                             <div class="node-icon">
                                 <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="node-info">
+                                <span class="node-title">Resume Building</span>
+                                <span class="node-status">8/10 Complete</span>
                             </div>
                             <div class="node-line"></div>
                         </div>
@@ -125,17 +133,29 @@
                             <div class="node-icon">
                                 <i class="fas fa-clipboard-list"></i>
                             </div>
+                            <div class="node-info">
+                                <span class="node-title">Job Applications</span>
+                                <span class="node-status">4 Applied</span>
+                            </div>
                             <div class="node-line"></div>
                         </div>
                         <div class="journey-node">
                             <div class="node-icon">
                                 <i class="fas fa-handshake"></i>
                             </div>
+                            <div class="node-info">
+                                <span class="node-title">Networking</span>
+                                <span class="node-status">Not Started</span>
+                            </div>
                             <div class="node-line"></div>
                         </div>
                         <div class="journey-node">
                             <div class="node-icon">
                                 <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="node-info">
+                                <span class="node-title">Job Offers</span>
+                                <span class="node-status">Upcoming</span>
                             </div>
                         </div>
                     </div>
@@ -221,14 +241,8 @@
                                 </button>
                             </div>
                             <div class="status-chart-content">
-                                <div class="radar-chart-wrapper" style="width: 100%; max-width: 450px; height: 400px;">
-                                    <canvas id="userStatusChart" width="450" height="400"></canvas>
-                                </div>
-                                <div class="status-legend">
-                                    <div class="status-legend-item">
-                                        <div class="legend-color"></div>
-                                        <span>Your Current Skills</span>
-                                    </div>
+                                <div class="radar-chart-wrapper" style="width: 100%; max-width: 450px; height: 300px;">
+                                    <canvas id="userStatusChart" width="450" height="300"></canvas>
                                 </div>
                             </div>
                             
@@ -322,28 +336,19 @@
                             </div>
                         </div>
                         
-                        <!-- Upcoming Deadlines (Moved from Planner) -->
                         <div class="upcoming-deadlines">
                             <div class="deadlines-header">
-                                <h2>Upcoming Deadlines</h2>
                                 <span class="view-all">View all</span>
                             </div>
                             
-                            <div class="deadline-card">
-                                <div class="deadline-icon">
-                                    <i class="fas fa-gift"></i>
+                            <div id="deadlines-container">
+                                <!-- Deadlines will be loaded dynamically -->
+                                <div class="empty-state" id="no-deadlines" style="display: none;">
+                                    <div class="empty-illustration">
+                                        <img src="src/assets/images/job-building.svg" alt="Building Illustration">
+                                    </div>
+                                    <p>Add some jobs to your list to get started with applications</p>
                                 </div>
-                                <div class="deadline-content">
-                                    <h3>Submit Application to Dream Company</h3>
-                                    <button class="btn btn-primary">Apply Now</button>
-                                </div>
-                            </div>
-                            
-                            <div class="empty-state">
-                                <div class="empty-illustration">
-                                    <img src="src/assets/images/job-building.svg" alt="Building Illustration">
-                                </div>
-                                <p>Add some jobs to your list to get started with applications</p>
                             </div>
                         </div>
                     </div>
@@ -811,6 +816,19 @@
         document.addEventListener('DOMContentLoaded', function() {
             console.log("DOM fully loaded");
             
+            // Load user profile information
+            loadUserProfileInfo();
+            
+            // Load todos from the JSON file
+            fetchTodos();
+            
+            // Set up event listener for "View all deadlines" link
+            document.getElementById('view-all-deadlines').addEventListener('click', function(e) {
+                e.preventDefault();
+                // Scroll to deadlines section
+                document.querySelector('.upcoming-deadlines').scrollIntoView({ behavior: 'smooth' });
+            });
+            
             const updateStatusBtn = document.getElementById('updateStatusBtn');
             const closeStatusForm = document.getElementById('closeStatusForm');
             const saveRatingsBtn = document.getElementById('saveRatingsBtn');
@@ -855,88 +873,150 @@
                 });
             });
             
-            // Sample data for chart
-            const demoData = {
-                userId: 'user1',
-                technicalSkills: 7,
-                interviewPreparation: 5,
-                resumeReadiness: 8,
-                jobSearchActivity: 4
-            };
+            // Load user status data from backend
+            loadUserStatusData();
             
-            // Initial check to ensure Chart is loaded
-            if (typeof Chart === 'undefined') {
-                console.error('Chart.js not loaded properly');
-                
-                // Use fallback if available
-                if (typeof renderFallbackRadarChart === 'function') {
-                    console.log('Using fallback chart renderer');
-                    renderFallbackRadarChart('userStatusChart', demoData);
-                } else {
-                    console.error('Fallback chart renderer not available');
-                }
-            } else {
-                console.log('Chart.js loaded successfully');
-                
-                // Initialize radar chart
-                const canvas = document.getElementById('userStatusChart');
-                if (canvas) {
-                    console.log('Canvas found, initializing chart directly');
-                    try {
-                        const ctx = canvas.getContext('2d');
-                        chartInstance = new Chart(ctx, {
-                            type: 'radar',
-                            data: {
-                                labels: [
-                                    'Technical Skills', 
-                                    'Interview Preparation', 
-                                    'Resume Readiness', 
-                                    'Job Search Activity'
-                                ],
-                                datasets: [{
-                                    label: 'Your Skills',
-                                    data: [
-                                        demoData.technicalSkills, 
-                                        demoData.interviewPreparation, 
-                                        demoData.resumeReadiness, 
-                                        demoData.jobSearchActivity
-                                    ],
-                                    backgroundColor: 'rgba(92, 147, 237, 0.2)',
-                                    borderColor: 'rgba(92, 147, 237, 1)',
-                                    borderWidth: 2,
-                                    pointBackgroundColor: 'rgba(92, 147, 237, 1)',
-                                    pointBorderColor: '#fff'
-                                }]
-                            },
-                            options: {
-                                scales: {
-                                    r: {
-                                        angleLines: {
-                                            display: true
-                                        },
-                                        suggestedMin: 0,
-                                        suggestedMax: 10,
-                                        ticks: {
-                                            stepSize: 2
-                                        }
-                                    }
-                                },
-                                responsive: true,
-                                maintainAspectRatio: false
-                            }
-                        });
-                        console.log('Chart initialized directly in app.html');
-                    } catch (error) {
-                        console.error('Error initializing chart directly:', error);
-                        
-                        // Try fallback if Chart.js initialization fails
-                        if (typeof renderFallbackRadarChart === 'function') {
-                            console.log('Using fallback after Chart.js error');
-                            renderFallbackRadarChart('userStatusChart', demoData);
+            function loadUserStatusData() {
+                fetch('users/user1/status_ratings/current.json')
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Network response was not ok');
                         }
+                        return response.json();
+                    })
+                    .then(data => {
+                        // Use the data to initialize the chart
+                        initializeChart(data);
+                    })
+                    .catch(error => {
+                        console.error('Error loading status data:', error);
+                        
+                        // Fallback data if unable to load from backend
+                        const fallbackData = {
+                            technicalSkills: 7,
+                            interviewPreparation: 5,
+                            resumeReadiness: 8,
+                            jobSearchActivity: 4
+                        };
+                        
+                        initializeChart(fallbackData);
+                    });
+            }
+            
+            function initializeChart(statusData) {
+                // Initial check to ensure Chart is loaded
+                if (typeof Chart === 'undefined') {
+                    console.error('Chart.js not loaded properly');
+                    
+                    // Use fallback if available
+                    if (typeof renderFallbackRadarChart === 'function') {
+                        console.log('Using fallback chart renderer');
+                        renderFallbackRadarChart('userStatusChart', statusData);
+                    } else {
+                        console.error('Fallback chart renderer not available');
                     }
                 } else {
-                    console.error('Canvas element not found for direct initialization');
+                    console.log('Chart.js loaded successfully');
+                    
+                    // Initialize radar chart
+                    const canvas = document.getElementById('userStatusChart');
+                    if (canvas) {
+                        console.log('Canvas found, initializing chart directly');
+                        try {
+                            const ctx = canvas.getContext('2d');
+                            chartInstance = new Chart(ctx, {
+                                type: 'radar',
+                                data: {
+                                    labels: [
+                                        'Technical Skills', 
+                                        'Interview Preparation', 
+                                        'Resume Readiness', 
+                                        'Job Search Activity'
+                                    ],
+                                    datasets: [{
+                                        data: [
+                                            statusData.technicalSkills, 
+                                            statusData.interviewPreparation, 
+                                            statusData.resumeReadiness, 
+                                            statusData.jobSearchActivity
+                                        ],
+                                        backgroundColor: 'rgba(92, 147, 237, 0.2)',
+                                        borderColor: 'rgba(92, 147, 237, 1)',
+                                        borderWidth: 2,
+                                        pointBackgroundColor: 'rgba(92, 147, 237, 1)',
+                                        pointBorderColor: '#fff'
+                                    }]
+                                },
+                                options: {
+                                    plugins: {
+                                        legend: {
+                                            display: false
+                                        },
+                                        title: {
+                                            display: false
+                                        }
+                                    },
+                                    scales: {
+                                        r: {
+                                            angleLines: {
+                                                display: true
+                                            },
+                                            suggestedMin: 0,
+                                            suggestedMax: 10,
+                                            ticks: {
+                                                stepSize: 2
+                                            },
+                                            pointLabels: {
+                                                font: {
+                                                    size: 12
+                                                }
+                                            }
+                                        }
+                                    },
+                                    layout: {
+                                        padding: {
+                                            top: 5,
+                                            bottom: 5
+                                        }
+                                    },
+                                    responsive: true,
+                                    maintainAspectRatio: false
+                                }
+                            });
+                            
+                            // Update the form sliders to match the loaded data
+                            document.getElementById('technicalSkillsSlider').value = statusData.technicalSkills;
+                            document.getElementById('technicalSkillsRating').textContent = statusData.technicalSkills;
+                            
+                            document.getElementById('interviewPrepSlider').value = statusData.interviewPreparation;
+                            document.getElementById('interviewPreparationRating').textContent = statusData.interviewPreparation;
+                            
+                            document.getElementById('resumeReadinessSlider').value = statusData.resumeReadiness;
+                            document.getElementById('resumeReadinessRating').textContent = statusData.resumeReadiness;
+                            
+                            document.getElementById('jobSearchSlider').value = statusData.jobSearchActivity;
+                            document.getElementById('jobSearchActivityRating').textContent = statusData.jobSearchActivity;
+                            
+                            // Update summary values
+                            const summaryItems = document.querySelectorAll('.status-summary-item');
+                            summaryItems[0].querySelector('.status-summary-value').textContent = `${statusData.technicalSkills}/10`;
+                            summaryItems[1].querySelector('.status-summary-value').textContent = `${statusData.interviewPreparation}/10`;
+                            summaryItems[2].querySelector('.status-summary-value').textContent = `${statusData.resumeReadiness}/10`;
+                            summaryItems[3].querySelector('.status-summary-value').textContent = `${statusData.jobSearchActivity}/10`;
+                            
+                            console.log('Chart initialized directly in app.html');
+                        } catch (error) {
+                            console.error('Error initializing chart directly:', error);
+                            
+                            // Try fallback if Chart.js initialization fails
+                            if (typeof renderFallbackRadarChart === 'function') {
+                                console.log('Using fallback after Chart.js error');
+                                renderFallbackRadarChart('userStatusChart', statusData);
+                            }
+                        }
+                    } else {
+                        console.error('Canvas element not found for direct initialization');
+                    }
                 }
             }
             
@@ -965,8 +1045,12 @@
                         technicalSkills: parseInt(document.getElementById('technicalSkillsSlider').value),
                         interviewPreparation: parseInt(document.getElementById('interviewPrepSlider').value),
                         resumeReadiness: parseInt(document.getElementById('resumeReadinessSlider').value),
-                        jobSearchActivity: parseInt(document.getElementById('jobSearchSlider').value)
+                        jobSearchActivity: parseInt(document.getElementById('jobSearchSlider').value),
+                        lastUpdated: new Date().toISOString()
                     };
+                    
+                    // Save status ratings to backend
+                    saveUserStatusRatings(currentValues);
                     
                     // Show success message
                     const toast = document.createElement('div');
@@ -984,11 +1068,280 @@
                             document.body.removeChild(toast);
                         }, 300);
                     }, 3000);
-                    
-                    // The actual saving is handled by the event listeners in statusChart.js
                 });
             }
         });
+        
+        // Load user profile info from backend
+        function loadUserProfileInfo() {
+            fetch('users/user1/profile/info.json')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(profileData => {
+                    // Update user name in header
+                    const userNameElement = document.querySelector('.user-name');
+                    if (userNameElement) {
+                        userNameElement.textContent = profileData.fullName.split(' ')[0]; // First name only
+                    }
+                    
+                    // Update welcome message
+                    const welcomeMessage = document.querySelector('.user-profile h3');
+                    if (welcomeMessage) {
+                        welcomeMessage.textContent = `Welcome, ${profileData.fullName.split(' ')[0]}`;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading profile data:', error);
+                });
+        }
+        
+        // Save user status ratings to backend
+        function saveUserStatusRatings(statusData) {
+            // First get the current data to preserve history
+            fetch('users/user1/status_ratings/current.json')
+                .then(response => response.json())
+                .then(currentData => {
+                    // Add new entry to history
+                    const newEntry = {
+                        date: statusData.lastUpdated,
+                        technicalSkills: statusData.technicalSkills,
+                        interviewPreparation: statusData.interviewPreparation,
+                        resumeReadiness: statusData.resumeReadiness,
+                        jobSearchActivity: statusData.jobSearchActivity
+                    };
+                    
+                    // Create updated data object with the new values
+                    const updatedData = {
+                        userId: statusData.userId,
+                        technicalSkills: statusData.technicalSkills,
+                        interviewPreparation: statusData.interviewPreparation,
+                        resumeReadiness: statusData.resumeReadiness,
+                        jobSearchActivity: statusData.jobSearchActivity,
+                        lastUpdated: statusData.lastUpdated,
+                        history: [...currentData.history, newEntry]
+                    };
+                    
+                    // Use XMLHttpRequest instead of fetch for better compatibility
+                    const xhr = new XMLHttpRequest();
+                    xhr.open('POST', 'users/user1/status_ratings/current.json', true);
+                    xhr.setRequestHeader('Content-Type', 'application/json');
+                    xhr.onreadystatechange = function() {
+                        if (xhr.readyState === 4) {
+                            if (xhr.status === 200) {
+                                console.log('Status ratings saved successfully');
+                                
+                                // Update summary values to reflect the changes
+                                const summaryItems = document.querySelectorAll('.status-summary-item');
+                                summaryItems[0].querySelector('.status-summary-value').textContent = `${statusData.technicalSkills}/10`;
+                                summaryItems[1].querySelector('.status-summary-value').textContent = `${statusData.interviewPreparation}/10`;
+                                summaryItems[2].querySelector('.status-summary-value').textContent = `${statusData.resumeReadiness}/10`;
+                                summaryItems[3].querySelector('.status-summary-value').textContent = `${statusData.jobSearchActivity}/10`;
+                                
+                                // Also update the chart with the new data
+                                if (chartInstance) {
+                                    chartInstance.data.datasets[0].data = [
+                                        statusData.technicalSkills,
+                                        statusData.interviewPreparation,
+                                        statusData.resumeReadiness,
+                                        statusData.jobSearchActivity
+                                    ];
+                                    chartInstance.update();
+                                }
+                            } else {
+                                console.error('Failed to save status ratings via XHR');
+                                // Display the data for demo purposes
+                                console.log('Status data that would be saved:', JSON.stringify(updatedData, null, 2));
+                                
+                                // Alternative: use localStorage as a fallback
+                                try {
+                                    localStorage.setItem('userStatusRatings', JSON.stringify(updatedData));
+                                    console.log('Status ratings saved to localStorage as fallback');
+                                    
+                                    // Still update the UI
+                                    const summaryItems = document.querySelectorAll('.status-summary-item');
+                                    summaryItems[0].querySelector('.status-summary-value').textContent = `${statusData.technicalSkills}/10`;
+                                    summaryItems[1].querySelector('.status-summary-value').textContent = `${statusData.interviewPreparation}/10`;
+                                    summaryItems[2].querySelector('.status-summary-value').textContent = `${statusData.resumeReadiness}/10`;
+                                    summaryItems[3].querySelector('.status-summary-value').textContent = `${statusData.jobSearchActivity}/10`;
+                                    
+                                    // Update chart
+                                    if (chartInstance) {
+                                        chartInstance.data.datasets[0].data = [
+                                            statusData.technicalSkills,
+                                            statusData.interviewPreparation,
+                                            statusData.resumeReadiness,
+                                            statusData.jobSearchActivity
+                                        ];
+                                        chartInstance.update();
+                                    }
+                                } catch (e) {
+                                    console.error('Error saving to localStorage:', e);
+                                }
+                                
+                                // Create a downloadable file with the updated data
+                                createDownloadableFile(updatedData, 'user_status_ratings.json');
+                            }
+                        }
+                    };
+                    xhr.send(JSON.stringify(updatedData, null, 2));
+                })
+                .catch(error => {
+                    console.error('Error saving status ratings:', error);
+                    console.log('Status data that would be saved:', statusData);
+                });
+        }
+        
+        // Create a downloadable file with the data for testing/demo purposes
+        function createDownloadableFile(data, filename) {
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            
+            console.log(`To download the updated status data, copy and paste this URL in your browser: ${url}`);
+            console.log(`Or, manually copy this JSON and save it to ${filename}:`);
+            console.log(dataStr);
+        }
+    </script>
+    
+    <!-- ToDos Manager Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load todos from the JSON file
+            fetchTodos();
+            
+            // Set up event listener for "View all deadlines" link
+            document.getElementById('view-all-deadlines').addEventListener('click', function(e) {
+                e.preventDefault();
+                // Scroll to deadlines section
+                document.querySelector('.upcoming-deadlines').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        
+        // Fetch todos from the user's progress folder
+        function fetchTodos() {
+            fetch('users/user1/progress/todos.json')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data && data.todos && data.todos.length > 0) {
+                        displayTodos(data.todos);
+                    } else {
+                        showEmptyState();
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching todos:', error);
+                    showEmptyState();
+                });
+        }
+        
+        // Display todos in both sidebar and main deadlines sections
+        function displayTodos(todos) {
+            // Sort todos by deadline (nearest first)
+            todos.sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+            
+            // Update main deadlines container
+            const deadlinesContainer = document.getElementById('deadlines-container');
+            deadlinesContainer.innerHTML = ''; // Clear container
+            
+            todos.forEach(todo => {
+                const deadlineCard = createDeadlineCard(todo);
+                deadlinesContainer.appendChild(deadlineCard);
+            });
+            
+            // Update sidebar deadlines container (show only first 3)
+            const sidebarDeadlinesContainer = document.getElementById('sidebar-deadlines-container');
+            sidebarDeadlinesContainer.innerHTML = ''; // Clear container
+            
+            todos.slice(0, 3).forEach(todo => {
+                const deadlineItem = createSidebarDeadlineItem(todo);
+                sidebarDeadlinesContainer.appendChild(deadlineItem);
+            });
+        }
+        
+        // Create a deadline card for the main deadlines section
+        function createDeadlineCard(todo) {
+            const deadlineCard = document.createElement('div');
+            deadlineCard.className = 'deadline-card';
+            deadlineCard.dataset.id = todo.id;
+            
+            const deadlineDate = new Date(todo.deadline);
+            
+            deadlineCard.innerHTML = `
+                <div class="deadline-icon">
+                    <i class="fas fa-${todo.icon || 'calendar-check'}"></i>
+                </div>
+                <div class="deadline-content">
+                    <h3>${todo.title}</h3>
+                    <button class="btn btn-primary" onclick="window.location.href='${todo.actionUrl || '#'}'">
+                        ${todo.actionText || 'View'}
+                    </button>
+                </div>
+            `;
+            
+            return deadlineCard;
+        }
+        
+        // Create a deadline item for the sidebar
+        function createSidebarDeadlineItem(todo) {
+            const deadlineItem = document.createElement('div');
+            deadlineItem.className = 'deadline-item';
+            deadlineItem.dataset.id = todo.id;
+            
+            const deadlineDate = new Date(todo.deadline);
+            const formattedDate = formatDeadlineDate(deadlineDate);
+            
+            deadlineItem.innerHTML = `
+                <div class="deadline-date">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>${formattedDate}</span>
+                </div>
+                <p>${todo.title}</p>
+            `;
+            
+            return deadlineItem;
+        }
+        
+        // Format the deadline date in a human-readable format
+        function formatDeadlineDate(date) {
+            const now = new Date();
+            const tomorrow = new Date(now);
+            tomorrow.setDate(now.getDate() + 1);
+            
+            // Check if deadline is today
+            if (date.toDateString() === now.toDateString()) {
+                return 'Today';
+            }
+            
+            // Check if deadline is tomorrow
+            if (date.toDateString() === tomorrow.toDateString()) {
+                return 'Tomorrow';
+            }
+            
+            // For other dates, return month day format (e.g., "May 10")
+            const options = { month: 'short', day: 'numeric' };
+            return date.toLocaleDateString('en-US', options);
+        }
+        
+        // Show empty state when no todos are available
+        function showEmptyState() {
+            const deadlinesContainer = document.getElementById('deadlines-container');
+            deadlinesContainer.innerHTML = ''; // Clear container
+            
+            const emptyState = document.getElementById('no-deadlines');
+            emptyState.style.display = 'flex';
+            
+            const sidebarDeadlinesContainer = document.getElementById('sidebar-deadlines-container');
+            sidebarDeadlinesContainer.innerHTML = '<p class="no-deadlines-message">No upcoming deadlines</p>';
+        }
     </script>
 </body>
 </html> 

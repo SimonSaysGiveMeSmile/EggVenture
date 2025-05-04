@@ -248,44 +248,73 @@
 .journey-node {
     display: flex;
     align-items: center;
+    margin-bottom: 15px;
+    position: relative;
 }
 
 .node-icon {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    background-color: var(--gray-200);
+    background-color: #e1e4e8;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--text-lighter);
+    color: #6c757d;
+    font-size: 14px;
     position: relative;
     z-index: 2;
 }
 
 .journey-node.active .node-icon {
-    background-color: var(--primary-light);
-    color: var(--white);
+    background-color: #5C93ED;
+    color: white;
 }
 
 .journey-node.current .node-icon {
-    background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
-    color: var(--white);
-    box-shadow: 0 4px 10px rgba(77, 140, 245, 0.3);
-    transform: scale(1.1);
+    background-color: #FFB845;
+    color: white;
 }
 
 .node-line {
+    position: absolute;
+    top: 36px;
+    left: 18px;
     width: 2px;
     height: 30px;
-    background-color: var(--gray-200);
-    margin-left: 19px;
-    position: absolute;
+    background-color: #e1e4e8;
     z-index: 1;
 }
 
 .journey-node.active .node-line {
-    background-color: var(--primary-light);
+    background-color: #5C93ED;
+}
+
+/* New styles for node info */
+.node-info {
+    margin-left: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.node-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.node-status {
+    font-size: 12px;
+    color: #6c757d;
+}
+
+.journey-node.active .node-status {
+    color: #5C93ED;
+}
+
+.journey-node.current .node-status {
+    color: #FFB845;
+    font-weight: 500;
 }
 
 .journey-info {
@@ -1169,4 +1198,84 @@
 
 .tab-content.active {
     animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Upcoming Deadlines Mini (Sidebar) */
+.upcoming-deadlines-mini {
+    margin-top: 15px;
+}
+
+.upcoming-deadlines-mini h4 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: var(--text-color);
+}
+
+.deadline-item {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.deadline-date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.deadline-date i {
+    color: var(--primary-color);
+}
+
+.deadline-item p {
+    font-size: 14px;
+    margin: 0;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.upcoming-deadlines-mini .sidebar-link {
+    margin-top: 10px;
+}
+
+.no-deadlines-message {
+    color: var(--text-light);
+    font-size: 14px;
+    text-align: center;
+    padding: 10px;
+    font-style: italic;
+}
+
+/* Toast Notifications */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    color: white;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.success-toast {
+    background-color: #4CAF50;
+}
+
+.error-toast {
+    background-color: #F44336;
 } 

@@ -1,0 +1,69 @@
+{
+  "todos": [
+    {
+      "id": "todo1",
+      "title": "Submit Application to Dream Company",
+      "description": "Complete and submit the application form for Software Engineer position",
+      "deadline": "2025-05-06T23:59:59",
+      "priority": "high",
+      "category": "application",
+      "status": "pending",
+      "company": "TechVision Inc.",
+      "icon": "gift",
+      "actionText": "Apply Now",
+      "actionUrl": "https://techvision.com/careers/apply"
+    },
+    {
+      "id": "todo2",
+      "title": "Technical Interview with TechCorp",
+      "description": "Prepare for and attend the technical interview for Senior Developer role",
+      "deadline": "2025-05-10T14:30:00",
+      "priority": "high",
+      "category": "interview",
+      "status": "pending",
+      "company": "TechCorp",
+      "icon": "code",
+      "actionText": "Prepare",
+      "actionUrl": "/app.html#interviewPrep"
+    },
+    {
+      "id": "todo3",
+      "title": "Update Resume with Latest Project",
+      "description": "Add details about the AI project completed last month",
+      "deadline": "2025-05-08T12:00:00",
+      "priority": "medium",
+      "category": "resume",
+      "status": "pending",
+      "company": null,
+      "icon": "file-alt",
+      "actionText": "Edit Resume",
+      "actionUrl": "/app.html#resumeContent"
+    },
+    {
+      "id": "todo4",
+      "title": "Networking Event - Tech Meetup",
+      "description": "Attend the local tech meetup to expand professional network",
+      "deadline": "2025-05-15T18:00:00",
+      "priority": "medium",
+      "category": "networking",
+      "status": "pending",
+      "company": null,
+      "icon": "users",
+      "actionText": "View Details",
+      "actionUrl": "https://meetup.com/tech-professionals"
+    },
+    {
+      "id": "todo5",
+      "title": "Follow up with InnoSoft Recruiter",
+      "description": "Send a follow-up email to the recruiter about the application status",
+      "deadline": "2025-05-07T10:00:00",
+      "priority": "medium",
+      "category": "follow-up",
+      "status": "pending",
+      "company": "InnoSoft",
+      "icon": "envelope",
+      "actionText": "Send Email",
+      "actionUrl": "mailto:recruiter@innosoft.com"
+    }
+  ]
+} 
