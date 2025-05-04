@@ -7,12 +7,31 @@
     <link rel="icon" href="src/assets/images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="src/css/styles.css">
     <link rel="stylesheet" href="src/css/app.css">
+    <link rel="stylesheet" href="src/css/statusChart.css">
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js for radar chart - using a stable version -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <!-- Fallback chart rendering script -->
+    <script src="src/js/fallbackChart.js"></script>
 </head>
 <body class="app-body">
+    <!-- Ensure Chart.js is loaded -->
+    <script>
+        if (typeof Chart === 'undefined') {
+            console.error('Chart.js not loaded from head');
+            // Try to load it again
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js';
+            script.async = false;
+            document.head.appendChild(script);
+        } else {
+            console.log('Chart.js already loaded in head');
+        }
+    </script>
+
     <!-- App Header -->
     <header class="app-header">
         <div class="container">
@@ -55,11 +74,13 @@
                 </div>
                 
                 <div class="user-menu">
-                    <div class="user-avatar">
-                        <img src="src/assets/images/avatar-user.svg" alt="User Avatar">
-                    </div>
-                    <span class="user-name">Simon</span>
-                    <i class="fas fa-chevron-down"></i>
+                    <a href="profile.html" class="user-avatar-link">
+                        <div class="user-avatar">
+                            <img src="src/assets/images/avatar-user.svg" alt="User Avatar">
+                        </div>
+                        <span class="user-name">Simon</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </a>
                 </div>
             </div>
         </div>
@@ -156,6 +177,30 @@
                         </li>
                     </ul>
                 </div>
+                
+                <div class="sidebar-section">
+                    <h3>Account</h3>
+                    <ul class="sidebar-list">
+                        <li>
+                            <a href="profile.html" class="sidebar-nav-link">
+                                <i class="fas fa-user-circle"></i>
+                                <span>Profile & Status</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="sidebar-nav-link">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="sidebar-nav-link">
+                                <i class="fas fa-question-circle"></i>
+                                <span>Help & Support</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </aside>
 
             <!-- Main Content Area -->
@@ -182,6 +227,116 @@
                             
                             <div class="plan-illustration">
                                 <img src="src/assets/images/job-building.svg" alt="Job Building Illustration">
+                            </div>
+                        </div>
+                        
+                        <!-- User Status Radar Chart Section -->
+                        <div class="status-chart-container">
+                            <div class="status-chart-header">
+                                <h2>Your Job Readiness Status</h2>
+                                <button class="update-status-btn" id="updateStatusBtn">
+                                    <i class="fas fa-edit"></i> Update Status
+                                </button>
+                            </div>
+                            <div class="status-chart-content">
+                                <div class="radar-chart-wrapper">
+                                    <canvas id="userStatusChart" width="300" height="300"></canvas>
+                                </div>
+                                <div class="status-legend">
+                                    <div class="status-legend-item">
+                                        <div class="legend-color"></div>
+                                        <span>Your Current Skills</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Status Rating Form (initially hidden) -->
+                            <div class="status-ratings-form" id="statusRatingsForm">
+                                <div class="status-form-header">
+                                    <h3>Update Your Job Readiness</h3>
+                                    <button class="close-status-form" id="closeStatusForm">&times;</button>
+                                </div>
+                                
+                                <div class="rating-group">
+                                    <label for="technicalSkillsSlider">Technical Skills</label>
+                                    <div class="rating-slider-container">
+                                        <input type="range" min="0" max="10" value="7" class="status-rating-slider" id="technicalSkillsSlider" data-category="technicalSkills">
+                                        <span class="rating-value" id="technicalSkillsRating">7</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="rating-group">
+                                    <label for="interviewPrepSlider">Interview Preparation</label>
+                                    <div class="rating-slider-container">
+                                        <input type="range" min="0" max="10" value="5" class="status-rating-slider" id="interviewPrepSlider" data-category="interviewPreparation">
+                                        <span class="rating-value" id="interviewPreparationRating">5</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="rating-group">
+                                    <label for="resumeReadinessSlider">Resume Readiness</label>
+                                    <div class="rating-slider-container">
+                                        <input type="range" min="0" max="10" value="8" class="status-rating-slider" id="resumeReadinessSlider" data-category="resumeReadiness">
+                                        <span class="rating-value" id="resumeReadinessRating">8</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="rating-group">
+                                    <label for="jobSearchSlider">Job Search Activity</label>
+                                    <div class="rating-slider-container">
+                                        <input type="range" min="0" max="10" value="4" class="status-rating-slider" id="jobSearchSlider" data-category="jobSearchActivity">
+                                        <span class="rating-value" id="jobSearchActivityRating">4</span>
+                                    </div>
+                                </div>
+                                
+                                <button class="save-ratings-btn" id="saveRatingsBtn">Save Ratings</button>
+                            </div>
+                            
+                            <!-- Status Summary -->
+                            <div class="status-summary">
+                                <div class="status-summary-item">
+                                    <div class="status-summary-header">
+                                        <div class="status-summary-icon">
+                                            <i class="fas fa-code"></i>
+                                        </div>
+                                        <div class="status-summary-title">Technical Skills</div>
+                                    </div>
+                                    <div class="status-summary-value">7/10</div>
+                                    <p class="status-summary-description">Strong foundation, consider adding one more skill</p>
+                                </div>
+                                
+                                <div class="status-summary-item">
+                                    <div class="status-summary-header">
+                                        <div class="status-summary-icon">
+                                            <i class="fas fa-comments"></i>
+                                        </div>
+                                        <div class="status-summary-title">Interview Preparation</div>
+                                    </div>
+                                    <div class="status-summary-value">5/10</div>
+                                    <p class="status-summary-description">Prepare for common technical questions</p>
+                                </div>
+                                
+                                <div class="status-summary-item">
+                                    <div class="status-summary-header">
+                                        <div class="status-summary-icon">
+                                            <i class="fas fa-file-alt"></i>
+                                        </div>
+                                        <div class="status-summary-title">Resume Readiness</div>
+                                    </div>
+                                    <div class="status-summary-value">8/10</div>
+                                    <p class="status-summary-description">Your resume is almost perfect!</p>
+                                </div>
+                                
+                                <div class="status-summary-item">
+                                    <div class="status-summary-header">
+                                        <div class="status-summary-icon">
+                                            <i class="fas fa-search"></i>
+                                        </div>
+                                        <div class="status-summary-title">Job Search Activity</div>
+                                    </div>
+                                    <div class="status-summary-value">4/10</div>
+                                    <p class="status-summary-description">Increase your application rate</p>
+                                </div>
                             </div>
                         </div>
                         
@@ -638,5 +793,125 @@
 
     <!-- Scripts -->
     <script src="src/js/app.js"></script>
+    <script src="src/js/statusChart.js"></script>
+    
+    <script>
+        // Status chart UI functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("DOM fully loaded");
+            
+            const updateStatusBtn = document.getElementById('updateStatusBtn');
+            const closeStatusForm = document.getElementById('closeStatusForm');
+            const saveRatingsBtn = document.getElementById('saveRatingsBtn');
+            const statusRatingsForm = document.getElementById('statusRatingsForm');
+            
+            // Sample data for chart
+            const demoData = {
+                userId: 'user1',
+                technicalSkills: 7,
+                interviewPreparation: 5,
+                resumeReadiness: 8,
+                jobSearchActivity: 4
+            };
+            
+            // Initial check to ensure Chart is loaded
+            if (typeof Chart === 'undefined') {
+                console.error('Chart.js not loaded properly');
+                
+                // Use fallback if available
+                if (typeof renderFallbackRadarChart === 'function') {
+                    console.log('Using fallback chart renderer');
+                    renderFallbackRadarChart('userStatusChart', demoData);
+                } else {
+                    console.error('Fallback chart renderer not available');
+                }
+            } else {
+                console.log('Chart.js loaded successfully');
+                
+                // Initialize radar chart
+                const canvas = document.getElementById('userStatusChart');
+                if (canvas) {
+                    console.log('Canvas found, initializing chart directly');
+                    try {
+                        const ctx = canvas.getContext('2d');
+                        new Chart(ctx, {
+                            type: 'radar',
+                            data: {
+                                labels: [
+                                    'Technical Skills', 
+                                    'Interview Preparation', 
+                                    'Resume Readiness', 
+                                    'Job Search Activity'
+                                ],
+                                datasets: [{
+                                    label: 'Your Skills',
+                                    data: [
+                                        demoData.technicalSkills, 
+                                        demoData.interviewPreparation, 
+                                        demoData.resumeReadiness, 
+                                        demoData.jobSearchActivity
+                                    ],
+                                    backgroundColor: 'rgba(92, 147, 237, 0.2)',
+                                    borderColor: 'rgba(92, 147, 237, 1)',
+                                    borderWidth: 2,
+                                    pointBackgroundColor: 'rgba(92, 147, 237, 1)',
+                                    pointBorderColor: '#fff'
+                                }]
+                            },
+                            options: {
+                                scales: {
+                                    r: {
+                                        angleLines: {
+                                            display: true
+                                        },
+                                        suggestedMin: 0,
+                                        suggestedMax: 10,
+                                        ticks: {
+                                            stepSize: 2
+                                        }
+                                    }
+                                },
+                                responsive: true,
+                                maintainAspectRatio: false
+                            }
+                        });
+                        console.log('Chart initialized directly in app.html');
+                    } catch (error) {
+                        console.error('Error initializing chart directly:', error);
+                        
+                        // Try fallback if Chart.js initialization fails
+                        if (typeof renderFallbackRadarChart === 'function') {
+                            console.log('Using fallback after Chart.js error');
+                            renderFallbackRadarChart('userStatusChart', demoData);
+                        }
+                    }
+                } else {
+                    console.error('Canvas element not found for direct initialization');
+                }
+            }
+            
+            // Show the status ratings form
+            if (updateStatusBtn) {
+                updateStatusBtn.addEventListener('click', function() {
+                    statusRatingsForm.classList.add('active');
+                });
+            }
+            
+            // Hide the status ratings form
+            if (closeStatusForm) {
+                closeStatusForm.addEventListener('click', function() {
+                    statusRatingsForm.classList.remove('active');
+                });
+            }
+            
+            // Handle form submission
+            if (saveRatingsBtn) {
+                saveRatingsBtn.addEventListener('click', function() {
+                    statusRatingsForm.classList.remove('active');
+                    // The actual saving is handled by the event listeners in statusChart.js
+                });
+            }
+        });
+    </script>
 </body>
 </html> 

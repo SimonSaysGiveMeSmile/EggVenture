@@ -420,4 +420,207 @@ function showSuccessMessage(message) {
             toast.remove();
         }, 300);
     }, 3000);
-} 
+}
+
+// Authentication and user management
+document.addEventListener('DOMContentLoaded', function() {
+    // Login and Signup Modal Functionality
+    const loginBtn = document.getElementById('loginBtn');
+    const signupBtn = document.getElementById('signupBtn');
+    const loginModal = document.getElementById('loginModal');
+    const signupModal = document.getElementById('signupModal');
+    const closeModalButtons = document.querySelectorAll('.close-modal');
+    const switchToSignupLink = document.getElementById('switchToSignup');
+    const switchToLoginLink = document.getElementById('switchToLogin');
+    
+    // Open login modal
+    if (loginBtn) {
+        loginBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            loginModal.style.display = 'flex';
+        });
+    }
+    
+    // Open signup modal
+    if (signupBtn) {
+        signupBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            signupModal.style.display = 'flex';
+        });
+    }
+    
+    // Close modals
+    closeModalButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            loginModal.style.display = 'none';
+            signupModal.style.display = 'none';
+        });
+    });
+    
+    // Switch between login and signup modals
+    if (switchToSignupLink) {
+        switchToSignupLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            loginModal.style.display = 'none';
+            signupModal.style.display = 'flex';
+        });
+    }
+    
+    if (switchToLoginLink) {
+        switchToLoginLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            signupModal.style.display = 'none';
+            loginModal.style.display = 'flex';
+        });
+    }
+    
+    // Click outside to close modals
+    window.addEventListener('click', function(e) {
+        if (e.target === loginModal) {
+            loginModal.style.display = 'none';
+        }
+        if (e.target === signupModal) {
+            signupModal.style.display = 'none';
+        }
+    });
+    
+    // Handle login form submission
+    const loginForm = document.querySelector('#loginModal .auth-form');
+    if (loginForm) {
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simple validation
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Mock login - in a real app, this would call a server API
+            simulateLogin(email, password);
+        });
+    }
+    
+    // Handle signup form submission
+    const signupForm = document.querySelector('#signupModal .auth-form');
+    if (signupForm) {
+        signupForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Simple validation
+            if (!fullName || !email || !password || !confirmPassword) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            // Mock signup - in a real app, this would call a server API
+            simulateSignup(fullName, email, password);
+        });
+    }
+    
+    // Simulate login functionality
+    function simulateLogin(email, password) {
+        // In a real app, this would validate against a database
+        console.log('Attempting login with:', email);
+        
+        // For demo, accept any login
+        const userId = 'user1'; // In a real app, this would be retrieved from the database
+        const username = email.split('@')[0]; // Simple username extraction
+        
+        // Store user info in session storage
+        sessionStorage.setItem('currentUserId', userId);
+        sessionStorage.setItem('currentUsername', username);
+        sessionStorage.setItem('isLoggedIn', 'true');
+        
+        // Close the modal
+        loginModal.style.display = 'none';
+        
+        // Redirect to app
+        window.location.href = 'app.html';
+    }
+    
+    // Simulate signup functionality
+    function simulateSignup(fullName, email, password) {
+        // In a real app, this would create a user in the database
+        console.log('Creating new user:', fullName, email);
+        
+        // Create a new user ID - in a real app, this would be generated by the database
+        const userCount = parseInt(localStorage.getItem('userCount') || '0');
+        const newUserCount = userCount + 1;
+        const userId = `user${newUserCount}`;
+        
+        // Store the updated user count
+        localStorage.setItem('userCount', newUserCount.toString());
+        
+        // Create folders for the new user (simulated)
+        createUserFolders(userId, fullName);
+        
+        // Store user info in session storage
+        sessionStorage.setItem('currentUserId', userId);
+        sessionStorage.setItem('currentUsername', fullName);
+        sessionStorage.setItem('isLoggedIn', 'true');
+        
+        // Flag this as a first login
+        localStorage.setItem(`${userId}_firstLogin`, 'true');
+        
+        // Close the modal
+        signupModal.style.display = 'none';
+        
+        // Redirect to onboarding or app
+        startOnboarding();
+    }
+    
+    // Create user folders (simulated)
+    function createUserFolders(userId, username) {
+        console.log(`Creating folders for new user: ${username} (${userId})`);
+        
+        // In a real app, this would make an API call to the server
+        // to create the user's folder structure
+        
+        // For now, we'll just log it and use the UserDataStorage class
+        // when available in the app
+        if (window.JobHatch && window.JobHatch.UserDataStorage) {
+            const storage = new window.JobHatch.UserDataStorage();
+            storage.createUserFolder(userId)
+                .then(() => {
+                    console.log(`Folder structure created for ${username}`);
+                })
+                .catch(error => {
+                    console.error('Error creating user folders:', error);
+                });
+        } else {
+            // Just log for now, the real folder creation will happen when the user
+            // first accesses the app and the UserDataStorage is available
+            console.log(`Folders would be created for ${userId}:`);
+            console.log([
+                `users/${userId}/experiences`,
+                `users/${userId}/resumes`,
+                `users/${userId}/jobs`,
+                `users/${userId}/cover_letters`,
+                `users/${userId}/status_ratings`,
+                `users/${userId}/progress`
+            ]);
+        }
+    }
+    
+    // Start onboarding process
+    function startOnboarding() {
+        // In a real app, this would check if the user has completed onboarding
+        
+        // For the demo, we'll just redirect to the app
+        window.location.href = 'app.html';
+    }
+}); 

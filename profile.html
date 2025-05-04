@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile | JobHatch</title>
+    <link rel="stylesheet" href="src/css/styles.css">
+    <link rel="stylesheet" href="src/css/app.css">
+    <link rel="stylesheet" href="src/css/profile.css">
+    <link rel="stylesheet" href="src/css/statusChart.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="src/js/statusChart.js"></script>
+    <script src="src/js/fallbackChart.js"></script>
+</head>
+<body class="app-layout">
+    <!-- Header -->
+    <header class="app-header">
+        <div class="container">
+            <div class="app-header-left">
+                <a href="app.html" class="app-logo">
+                    <img src="src/assets/images/logo.svg" alt="JobHatch Logo">
+                    <span>JobHatch</span>
+                </a>
+                <nav class="app-nav">
+                    <ul>
+                        <li><a href="app.html">Dashboard</a></li>
+                        <li><a href="#">Jobs</a></li>
+                        <li><a href="#">Resumes</a></li>
+                        <li><a href="#">Resources</a></li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <div class="app-header-right">
+                <div class="notifications">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">2</span>
+                    </button>
+                </div>
+                
+                <div class="user-menu">
+                    <a href="profile.html" class="user-avatar-link">
+                        <div class="user-avatar">
+                            <img src="src/assets/images/avatar-user.svg" alt="User Avatar">
+                        </div>
+                        <span class="user-name">Simon</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+        <div class="container">
+            <!-- Sidebar -->
+            <aside class="app-sidebar">
+                <div class="user-profile">
+                    <h3>Welcome, Simon</h3>
+                    <div class="profile-completion">
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 100%;"></div>
+                        </div>
+                        <p>Your profile is <span class="highlight">100%</span> complete</p>
+                        <a href="#" class="sidebar-link">
+                            <i class="fas fa-user-edit"></i>
+                            <span>Complete your profile</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>Account</h3>
+                    <ul class="sidebar-list">
+                        <li>
+                            <a href="profile.html" class="sidebar-nav-link active">
+                                <i class="fas fa-user-circle"></i>
+                                <span>Profile & Status</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="sidebar-nav-link">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="sidebar-nav-link">
+                                <i class="fas fa-question-circle"></i>
+                                <span>Help & Support</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="app-content">
+                <!-- Profile Header -->
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <div class="profile-picture">
+                            <img src="src/assets/images/avatar-user.svg" alt="Profile Picture">
+                        </div>
+                        <div class="profile-info">
+                            <h1 class="profile-name">Simon Carter</h1>
+                            <p class="profile-title">Software Developer</p>
+                            <div class="profile-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                San Francisco, CA
+                            </div>
+                            <div class="profile-contact">
+                                <div class="contact-item">
+                                    <i class="fas fa-envelope"></i>
+                                    simon.carter@example.com
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-phone"></i>
+                                    +1 (555) 123-4567
+                                </div>
+                            </div>
+                            <div class="profile-actions">
+                                <button class="btn-edit-profile">
+                                    <i class="fas fa-edit"></i>
+                                    Edit Profile
+                                </button>
+                                <button class="btn-share-profile">
+                                    <i class="fas fa-share-alt"></i>
+                                    Share Profile
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Content -->
+                    <div class="profile-content">
+                        <div class="profile-main">
+                            <!-- Profile Summary -->
+                            <div class="profile-section profile-summary">
+                                <h2><i class="fas fa-user"></i> About Me</h2>
+                                <p>Passionate software developer with 3+ years of experience in web development. Looking for opportunities to grow in a collaborative team environment.</p>
+                            </div>
+
+                            <!-- Experience Section -->
+                            <div class="profile-section">
+                                <h2><i class="fas fa-briefcase"></i> Work Experience</h2>
+                                <div class="experience-item">
+                                    <div class="item-header">
+                                        <h3 class="item-title">Junior Developer</h3>
+                                        <span class="item-date">June 2022 - Present</span>
+                                    </div>
+                                    <div class="item-subtitle">Tech Solutions Inc.</div>
+                                    <div class="item-location"><i class="fas fa-map-marker-alt"></i> San Francisco, CA</div>
+                                    <p class="item-description">Developing and maintaining web applications using React and Node.js.</p>
+                                </div>
+                                <div class="experience-item">
+                                    <div class="item-header">
+                                        <h3 class="item-title">Web Development Intern</h3>
+                                        <span class="item-date">May 2021 - Aug 2021</span>
+                                    </div>
+                                    <div class="item-subtitle">Digital Creations</div>
+                                    <div class="item-location"><i class="fas fa-map-marker-alt"></i> Palo Alto, CA</div>
+                                    <p class="item-description">Assisted in front-end development and learned modern web development practices.</p>
+                                </div>
+                            </div>
+
+                            <!-- Education Section -->
+                            <div class="profile-section">
+                                <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                                <div class="education-item">
+                                    <div class="item-header">
+                                        <h3 class="item-title">Bachelor of Science in Computer Science</h3>
+                                        <span class="item-date">2018 - 2022</span>
+                                    </div>
+                                    <div class="item-subtitle">Stanford University</div>
+                                    <div class="item-location"><i class="fas fa-map-marker-alt"></i> Stanford, CA</div>
+                                </div>
+                            </div>
+
+                            <!-- Job Preferences -->
+                            <div class="profile-section">
+                                <h2><i class="fas fa-bullseye"></i> Job Preferences</h2>
+                                <div class="preferences-group">
+                                    <div class="preferences-label">Roles I'm interested in:</div>
+                                    <div class="preferences-value">
+                                        <div class="roles-list">
+                                            <span class="role-tag">Software Developer</span>
+                                            <span class="role-tag">Frontend Developer</span>
+                                            <span class="role-tag">Full Stack Developer</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="preferences-group">
+                                    <div class="preferences-label">Preferred locations:</div>
+                                    <div class="preferences-value">San Francisco, Remote</div>
+                                </div>
+                                <div class="preferences-group">
+                                    <div class="preferences-label">Salary expectation:</div>
+                                    <div class="preferences-value">$90,000 - $120,000</div>
+                                </div>
+                                <div class="preferences-group">
+                                    <div class="preferences-label">Work mode preference:</div>
+                                    <div class="preferences-value">Hybrid</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-sidebar">
+                            <!-- Job Readiness Status -->
+                            <div class="profile-section">
+                                <h2><i class="fas fa-chart-line"></i> Job Readiness</h2>
+                                <div class="status-chart-container">
+                                    <canvas id="userStatusChart" width="250" height="250"></canvas>
+                                </div>
+                                <div class="status-summary">
+                                    <div class="status-summary-item">
+                                        <div class="status-summary-title">Technical Skills</div>
+                                        <div class="status-summary-value">3/10</div>
+                                    </div>
+                                    <div class="status-summary-item">
+                                        <div class="status-summary-title">Interview Preparation</div>
+                                        <div class="status-summary-value">2/10</div>
+                                    </div>
+                                    <div class="status-summary-item">
+                                        <div class="status-summary-title">Resume Readiness</div>
+                                        <div class="status-summary-value">2/10</div>
+                                    </div>
+                                    <div class="status-summary-item">
+                                        <div class="status-summary-title">Job Search Activity</div>
+                                        <div class="status-summary-value">1/10</div>
+                                    </div>
+                                </div>
+                                <div class="status-update-section">
+                                    <h3>Update Your Status</h3>
+                                    <div class="status-rating-control">
+                                        <label>Technical Skills</label>
+                                        <div class="rating-slider-container">
+                                            <input type="range" min="0" max="10" value="3" class="status-rating-slider" data-category="technicalSkills">
+                                            <span id="technicalSkillsRating">3</span>
+                                        </div>
+                                    </div>
+                                    <div class="status-rating-control">
+                                        <label>Interview Preparation</label>
+                                        <div class="rating-slider-container">
+                                            <input type="range" min="0" max="10" value="2" class="status-rating-slider" data-category="interviewPreparation">
+                                            <span id="interviewPreparationRating">2</span>
+                                        </div>
+                                    </div>
+                                    <div class="status-rating-control">
+                                        <label>Resume Readiness</label>
+                                        <div class="rating-slider-container">
+                                            <input type="range" min="0" max="10" value="2" class="status-rating-slider" data-category="resumeReadiness">
+                                            <span id="resumeReadinessRating">2</span>
+                                        </div>
+                                    </div>
+                                    <div class="status-rating-control">
+                                        <label>Job Search Activity</label>
+                                        <div class="rating-slider-container">
+                                            <input type="range" min="0" max="10" value="1" class="status-rating-slider" data-category="jobSearchActivity">
+                                            <span id="jobSearchActivityRating">1</span>
+                                        </div>
+                                    </div>
+                                    <button id="saveRatingsBtn" class="btn-primary btn-save-ratings">Save Changes</button>
+                                </div>
+                            </div>
+
+                            <!-- Skills Section -->
+                            <div class="profile-section">
+                                <h2><i class="fas fa-code"></i> Skills</h2>
+                                <div class="skills-list">
+                                    <span class="skill-tag">JavaScript</span>
+                                    <span class="skill-tag">React</span>
+                                    <span class="skill-tag">Node.js</span>
+                                    <span class="skill-tag">UI/UX Design</span>
+                                    <span class="skill-tag">Problem Solving</span>
+                                </div>
+                            </div>
+
+                            <!-- Languages Section -->
+                            <div class="profile-section">
+                                <h2><i class="fas fa-language"></i> Languages</h2>
+                                <div class="languages-list">
+                                    <div class="language-item">
+                                        <span class="language-name">English</span>
+                                        <span class="language-level">Native</span>
+                                    </div>
+                                    <div class="language-item">
+                                        <span class="language-name">Spanish</span>
+                                        <span class="language-level">Intermediate</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Interests Section -->
+                            <div class="profile-section">
+                                <h2><i class="fas fa-heart"></i> Interests</h2>
+                                <div class="interests-list">
+                                    <span class="interest-tag">Open Source Software</span>
+                                    <span class="interest-tag">Mobile App Development</span>
+                                    <span class="interest-tag">Machine Learning</span>
+                                    <span class="interest-tag">Hiking</span>
+                                    <span class="interest-tag">Photography</span>
+                                </div>
+                            </div>
+
+                            <!-- Social Links -->
+                            <div class="profile-section">
+                                <h2><i class="fas fa-link"></i> Links</h2>
+                                <div class="social-links">
+                                    <a href="https://linkedin.com/in/simoncarter" target="_blank" class="social-link">
+                                        <i class="fab fa-linkedin"></i> LinkedIn
+                                    </a>
+                                    <a href="https://github.com/simoncarter" target="_blank" class="social-link">
+                                        <i class="fab fa-github"></i> GitHub
+                                    </a>
+                                    <a href="https://simoncarter.dev" target="_blank" class="social-link">
+                                        <i class="fas fa-globe"></i> Portfolio
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="src/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load user profile data from IndexedDB/JSON
+            function loadUserProfileData() {
+                // In a production app, this would fetch from the API/IndexedDB
+                fetch('users/user1/profile/info.json')
+                    .then(response => response.json())
+                    .then(profileData => {
+                        updateProfileUI(profileData);
+                    })
+                    .catch(error => {
+                        console.error('Error loading profile data:', error);
+                    });
+            }
+            
+            // Update UI with profile data
+            function updateProfileUI(profileData) {
+                // Update profile header
+                document.querySelector('.profile-name').textContent = profileData.fullName;
+                document.querySelector('.profile-title').textContent = profileData.title;
+                document.querySelector('.profile-location').innerHTML = 
+                    `<i class="fas fa-map-marker-alt"></i> ${profileData.location}`;
+                
+                // Update contact info
+                document.querySelector('.contact-item:nth-child(1)').innerHTML = 
+                    `<i class="fas fa-envelope"></i> ${profileData.email}`;
+                document.querySelector('.contact-item:nth-child(2)').innerHTML = 
+                    `<i class="fas fa-phone"></i> ${profileData.phone}`;
+                
+                // Update summary
+                document.querySelector('.profile-summary p').textContent = profileData.summary;
+                
+                // Update experience section
+                const experienceSection = document.querySelector('.profile-section:nth-child(2)');
+                experienceSection.innerHTML = '<h2><i class="fas fa-briefcase"></i> Work Experience</h2>';
+                
+                profileData.experience.forEach(job => {
+                    const experienceItem = document.createElement('div');
+                    experienceItem.className = 'experience-item';
+                    
+                    // Format dates for display
+                    const startDate = formatMonthYear(job.startDate);
+                    const endDate = job.endDate === 'present' ? 'Present' : formatMonthYear(job.endDate);
+                    const dateRange = `${startDate} - ${endDate}`;
+                    
+                    experienceItem.innerHTML = `
+                        <div class="item-header">
+                            <h3 class="item-title">${job.position}</h3>
+                            <span class="item-date">${dateRange}</span>
+                        </div>
+                        <div class="item-subtitle">${job.company}</div>
+                        <div class="item-location"><i class="fas fa-map-marker-alt"></i> ${job.location}</div>
+                        <p class="item-description">${job.description}</p>
+                    `;
+                    
+                    experienceSection.appendChild(experienceItem);
+                });
+                
+                // Update education section
+                const educationSection = document.querySelector('.profile-section:nth-child(3)');
+                educationSection.innerHTML = '<h2><i class="fas fa-graduation-cap"></i> Education</h2>';
+                
+                profileData.education.forEach(edu => {
+                    const educationItem = document.createElement('div');
+                    educationItem.className = 'education-item';
+                    
+                    // Format dates for display
+                    const startDate = formatMonthYear(edu.startDate);
+                    const endDate = formatMonthYear(edu.endDate);
+                    const dateRange = `${startDate} - ${endDate}`;
+                    
+                    educationItem.innerHTML = `
+                        <div class="item-header">
+                            <h3 class="item-title">${edu.degree}</h3>
+                            <span class="item-date">${dateRange}</span>
+                        </div>
+                        <div class="item-subtitle">${edu.institution}</div>
+                        <div class="item-location"><i class="fas fa-map-marker-alt"></i> ${edu.location}</div>
+                    `;
+                    
+                    educationSection.appendChild(educationItem);
+                });
+                
+                // Update skills
+                const skillsList = document.querySelector('.skills-list');
+                skillsList.innerHTML = '';
+                profileData.skills.forEach(skill => {
+                    const skillTag = document.createElement('span');
+                    skillTag.className = 'skill-tag';
+                    skillTag.textContent = skill;
+                    skillsList.appendChild(skillTag);
+                });
+                
+                // Update languages
+                const languagesList = document.querySelector('.languages-list');
+                languagesList.innerHTML = '';
+                profileData.languages.forEach(language => {
+                    const langItem = document.createElement('div');
+                    langItem.className = 'language-item';
+                    langItem.innerHTML = `
+                        <span class="language-name">${language.name}</span>
+                        <span class="language-level">${language.level}</span>
+                    `;
+                    languagesList.appendChild(langItem);
+                });
+                
+                // Update interests
+                const interestsList = document.querySelector('.interests-list');
+                interestsList.innerHTML = '';
+                profileData.interests.forEach(interest => {
+                    const interestTag = document.createElement('span');
+                    interestTag.className = 'interest-tag';
+                    interestTag.textContent = interest;
+                    interestsList.appendChild(interestTag);
+                });
+                
+                // Update job preferences
+                const rolesList = document.querySelector('.roles-list');
+                rolesList.innerHTML = '';
+                profileData.jobPreferences.roles.forEach(role => {
+                    const roleTag = document.createElement('span');
+                    roleTag.className = 'role-tag';
+                    roleTag.textContent = role;
+                    rolesList.appendChild(roleTag);
+                });
+                
+                document.querySelector('.preferences-group:nth-child(2) .preferences-value').textContent = 
+                    profileData.jobPreferences.locations.join(', ');
+                document.querySelector('.preferences-group:nth-child(3) .preferences-value').textContent = 
+                    profileData.jobPreferences.salary;
+                document.querySelector('.preferences-group:nth-child(4) .preferences-value').textContent = 
+                    profileData.jobPreferences.workMode;
+                
+                // Update social links
+                const linkedinLink = document.querySelector('.social-link:nth-child(1)');
+                linkedinLink.href = `https://${profileData.socialLinks.linkedin}`;
+                
+                const githubLink = document.querySelector('.social-link:nth-child(2)');
+                githubLink.href = `https://${profileData.socialLinks.github}`;
+                
+                const portfolioLink = document.querySelector('.social-link:nth-child(3)');
+                portfolioLink.href = `https://${profileData.socialLinks.portfolio}`;
+            }
+            
+            // Helper function to format date strings from YYYY-MM to readable format
+            function formatMonthYear(dateString) {
+                if (!dateString) return '';
+                
+                const [year, month] = dateString.split('-');
+                const date = new Date(year, parseInt(month) - 1);
+                
+                return date.toLocaleString('default', { month: 'long', year: 'numeric' });
+            }
+            
+            // Load user data
+            loadUserProfileData();
+        });
+    </script>
+</body>
+</html> 

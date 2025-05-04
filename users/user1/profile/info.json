@@ -1,0 +1,66 @@
+{
+  "userId": "user1",
+  "fullName": "Simon Carter",
+  "email": "simon.carter@example.com",
+  "phone": "+1 (555) 123-4567",
+  "location": "San Francisco, CA",
+  "title": "Software Developer",
+  "summary": "Passionate software developer with 3+ years of experience in web development. Looking for opportunities to grow in a collaborative team environment.",
+  "skills": [
+    "JavaScript",
+    "React",
+    "Node.js",
+    "UI/UX Design",
+    "Problem Solving"
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science in Computer Science",
+      "institution": "Stanford University",
+      "location": "Stanford, CA",
+      "startDate": "2018-09",
+      "endDate": "2022-05"
+    }
+  ],
+  "experience": [
+    {
+      "position": "Junior Developer",
+      "company": "Tech Solutions Inc.",
+      "location": "San Francisco, CA",
+      "startDate": "2022-06",
+      "endDate": "present",
+      "description": "Developing and maintaining web applications using React and Node.js."
+    },
+    {
+      "position": "Web Development Intern",
+      "company": "Digital Creations",
+      "location": "Palo Alto, CA",
+      "startDate": "2021-05",
+      "endDate": "2021-08",
+      "description": "Assisted in front-end development and learned modern web development practices."
+    }
+  ],
+  "interests": [
+    "Open Source Software",
+    "Mobile App Development",
+    "Machine Learning",
+    "Hiking",
+    "Photography"
+  ],
+  "languages": [
+    {"name": "English", "level": "Native"},
+    {"name": "Spanish", "level": "Intermediate"}
+  ],
+  "socialLinks": {
+    "linkedin": "linkedin.com/in/simoncarter",
+    "github": "github.com/simoncarter",
+    "portfolio": "simoncarter.dev"
+  },
+  "jobPreferences": {
+    "roles": ["Software Developer", "Frontend Developer", "Full Stack Developer"],
+    "locations": ["San Francisco", "Remote"],
+    "salary": "$90,000 - $120,000",
+    "workMode": "Hybrid"
+  },
+  "lastUpdated": "2025-05-01T08:30:00.000Z"
+} 
