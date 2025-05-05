@@ -1,10 +1,8 @@
 /* Status Radar Chart Styles */
 .status-chart-container {
-    background-color: #fff;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    padding: 20px;
-    margin-bottom: 24px;
+    position: relative;
+    height: 250px;
+    margin-bottom: 20px;
 }
 
 .status-chart-header {
@@ -190,53 +188,29 @@
 
 /* Status Summary */
 .status-summary {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    margin-top: 20px;
-}
-
-.status-summary-item {
-    flex-basis: calc(50% - 10px);
-    padding: 16px;
-    background-color: #f8f9fa;
-    border-radius: 8px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px 10px;
     margin-bottom: 20px;
 }
 
-.status-summary-header {
-    display: flex;
-    align-items: center;
-    margin-bottom: 10px;
-}
-
-.status-summary-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background-color: rgba(92, 147, 237, 0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-right: 12px;
-}
-
-.status-summary-icon i {
-    color: #5C93ED;
-    font-size: 16px;
+.status-summary-item {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid #eee;
 }
 
 .status-summary-title {
-    font-size: 15px;
-    font-weight: 600;
-    color: #333;
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 5px;
 }
 
 .status-summary-value {
-    font-size: 24px;
-    font-weight: 700;
+    font-size: 1.1rem;
+    font-weight: 600;
     color: #5C93ED;
-    margin-bottom: 6px;
 }
 
 .status-summary-description {
@@ -275,10 +249,21 @@
     background-color: #F44336;
 }
 
+/* Trends chart container styles */
+.trends-chart-container {
+    margin-top: 25px;
+}
+
+.trends-chart-wrapper {
+    position: relative;
+    height: 250px;
+    margin-top: 15px;
+}
+
 /* Responsive styles */
 @media (max-width: 768px) {
-    .status-summary-item {
-        flex-basis: 100%;
+    .status-summary {
+        grid-template-columns: 1fr;
     }
     
     .radar-chart-wrapper {

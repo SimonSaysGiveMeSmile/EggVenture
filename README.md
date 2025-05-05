@@ -94,3 +94,74 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 - OpenAI for the GPT API
 - Flask for the backend framework
 - ReportLab for PDF generation
+
+## Deploying to Vercel
+
+The application is designed to be easily deployed to Vercel with serverless functions handling backend operations. Follow these steps to deploy:
+
+### Prerequisites
+
+- A Vercel account (https://vercel.com)
+- Node.js installed locally (version 14.x or higher)
+- Vercel CLI (optional, but recommended for local development)
+
+### Deployment Steps
+
+1. **Install Vercel CLI** (optional but recommended):
+   ```
+   npm install -g vercel
+   ```
+
+2. **Login to Vercel**:
+   ```
+   vercel login
+   ```
+
+3. **Deploy to Vercel**:
+   ```
+   vercel --prod
+   ```
+   
+   Alternatively, you can connect your GitHub repository to Vercel for automatic deployments.
+
+### Local Development
+
+To run the app locally with Vercel dev:
+
+1. Install dependencies:
+   ```
+   npm install
+   ```
+
+2. Start the development server:
+   ```
+   npm run dev
+   ```
+
+3. Open your browser to `http://localhost:3000`
+
+## Backend Architecture for Vercel
+
+The application uses Vercel serverless functions for backend operations:
+
+- `/api/users.js` - Handles user data operations (GET, POST, PUT, DELETE)
+- `/api/process-resume.js` - Handles resume processing
+
+In production, user data is stored in memory during the function execution. For a production environment, consider using:
+
+- Vercel KV Storage
+- MongoDB Atlas
+- Firebase Firestore
+- AWS S3
+
+## Static Files
+
+The static files (HTML, CSS, JS) are served directly by Vercel's CDN.
+
+## Environment Variables
+
+For a production deployment, you might want to set the following environment variables in your Vercel project:
+
+- `NODE_ENV` - Set to `production` for production deployments
+- `DATABASE_URL` - If you integrate a database
+- `STORAGE_URL` - If you use external storage for files

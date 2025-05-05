@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "api/*.js", "use": "@vercel/node" },
+    { "src": "*.html", "use": "@vercel/static" },
+    { "src": "src/**/*", "use": "@vercel/static" },
+    { "src": "users/**/*.json", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/api/$1" },
+    { "src": "/(.*).html", "dest": "/$1.html" },
+    { "src": "/", "dest": "/index.html" },
+    { "src": "/users/(.*)", "headers": { "cache-control": "s-maxage=1, stale-while-revalidate" }, "dest": "/api/users?path=$1" },
+    { "src": "/(.*)", "dest": "/$1" }
+  ]
+} 
