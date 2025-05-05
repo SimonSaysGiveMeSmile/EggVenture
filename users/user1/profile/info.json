@@ -1,79 +1,40 @@
 {
-  "fullName": "Simon Carter",
-  "title": "Software Developer",
+  "userId": "user1",
+  "fullName": "Simon Johnson",
+  "email": "simon.johnson@example.com",
+  "profession": "Software Developer",
   "location": "San Francisco, CA",
-  "email": "simon.carter@example.com",
-  "phone": "+1 (555) 123-4567",
-  "summary": "Passionate software developer with 3+ years of experience in web development. Looking for opportunities to grow in a collaborative team environment.",
-  "isComplete": true,
-  "completionPercentage": 100,
-  "experience": [
-    {
-      "position": "Junior Developer",
-      "company": "Tech Solutions Inc.",
-      "location": "San Francisco, CA",
-      "startDate": "2022-06",
-      "endDate": "present",
-      "description": "Developing and maintaining web applications using React and Node.js."
-    },
-    {
-      "position": "Web Development Intern",
-      "company": "Digital Creations",
-      "location": "Palo Alto, CA",
-      "startDate": "2021-05",
-      "endDate": "2021-08",
-      "description": "Assisted in front-end development and learned modern web development practices."
-    }
-  ],
-  "education": [
-    {
-      "degree": "Bachelor of Science in Computer Science",
-      "institution": "Stanford University",
-      "location": "Stanford, CA",
-      "startDate": "2018",
-      "endDate": "2022"
-    }
-  ],
   "skills": [
     "JavaScript",
     "React",
     "Node.js",
-    "UI/UX Design",
-    "Problem Solving"
+    "HTML/CSS",
+    "Python"
   ],
-  "languages": [
+  "experience": [
     {
-      "name": "English",
-      "level": "Native"
+      "company": "Tech Solutions Inc.",
+      "role": "Junior Developer",
+      "startDate": "2023-01-15",
+      "endDate": null,
+      "current": true,
+      "description": "Developing web applications using modern JavaScript frameworks"
     },
     {
-      "name": "Spanish",
-      "level": "Intermediate"
+      "company": "Digital Creations",
+      "role": "Intern",
+      "startDate": "2022-05-10",
+      "endDate": "2022-12-31",
+      "current": false,
+      "description": "Assisted in front-end development and UI design tasks"
     }
   ],
-  "interests": [
-    "Open Source Software",
-    "Mobile App Development",
-    "Machine Learning",
-    "Hiking",
-    "Photography"
+  "education": [
+    {
+      "institution": "University of California, Berkeley",
+      "degree": "B.S. Computer Science",
+      "graduationDate": "2022-05-01"
+    }
   ],
-  "jobPreferences": {
-    "roles": [
-      "Software Developer",
-      "Frontend Developer",
-      "Full Stack Developer"
-    ],
-    "locations": [
-      "San Francisco",
-      "Remote"
-    ],
-    "salary": "$90,000 - $120,000",
-    "workMode": "Hybrid"
-  },
-  "socialLinks": {
-    "linkedin": "linkedin.com/in/simoncarter",
-    "github": "github.com/simoncarter",
-    "portfolio": "simoncarter.dev"
-  }
+  "lastUpdated": "2025-05-01T10:30:00.000Z"
 } 

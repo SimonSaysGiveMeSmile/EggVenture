@@ -23,6 +23,46 @@ document.addEventListener('DOMContentLoaded', function() {
             document.body.style.overflow = 'hidden';
         });
     }
+
+    // Get all tab links
+    const tabLinks = document.querySelectorAll('.tab-link');
+    
+    // Add click event listener to each tab link
+    tabLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Get the target tab ID
+            const targetTabId = this.getAttribute('data-tab');
+            
+            // Deactivate all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tab links
+            tabLinks.forEach(tabLink => {
+                tabLink.classList.remove('active');
+            });
+            
+            // Activate the clicked tab and tab link
+            document.getElementById(targetTabId).classList.add('active');
+            this.classList.add('active');
+            
+            // Update URL hash for direct linking
+            window.location.hash = targetTabId;
+        });
+    });
+    
+    // Check for hash in URL and activate corresponding tab
+    if (window.location.hash) {
+        const hash = window.location.hash.substring(1);
+        const hashLink = document.querySelector(`.tab-link[data-tab="${hash}"]`);
+        
+        if (hashLink) {
+            hashLink.click();
+        }
+    }
 });
 
 // Preload all important images to ensure they display properly

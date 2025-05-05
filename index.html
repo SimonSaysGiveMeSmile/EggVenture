@@ -23,10 +23,10 @@
             </a>
             <nav class="main-nav">
                 <ul>
-                    <li><a href="index.html" class="active">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="how-it-works.html">How It Works</a></li>
-                    <li><a href="testimonials.html">Testimonials</a></li>
+                    <li><a href="#home" class="tab-link active" data-tab="home">Home</a></li>
+                    <li><a href="#about" class="tab-link" data-tab="about">About</a></li>
+                    <li><a href="#how-it-works" class="tab-link" data-tab="how-it-works">How It Works</a></li>
+                    <li><a href="#testimonials" class="tab-link" data-tab="testimonials">Testimonials</a></li>
                     <li><a href="app.html" class="app-link">App <i class="fas fa-external-link-alt"></i></a></li>
                 </ul>
             </nav>
@@ -37,187 +37,355 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container hero-container">
-            <div class="hero-content">
-                <h1>Hatch your <span class="accent">career</span>.<br>Together.</h1>
-                <p>Plan, execute, and grow your career journey with AI, buddies, and daily wins. Turn job hunting anxiety into achievement.</p>
-                <div class="hero-buttons">
-                    <a href="app.html" class="btn btn-primary" id="getStartedBtn">Get Started</a>
-                    <a href="#" class="btn btn-outline">Learn More</a>
-                </div>
-                <div class="users-count">
-                    <div class="users-avatars">
-                        <img src="src/assets/images/avatar-1.svg" alt="User">
-                        <img src="src/assets/images/avatar-2.svg" alt="User">
-                        <img src="src/assets/images/avatar-3.svg" alt="User">
-                        <img src="src/assets/images/avatar-4.svg" alt="User">
+    <!-- Tab Content - Home (Default Active) -->
+    <div class="tab-content active" id="home">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <h1>Hatch your <span class="accent">career</span>.<br>Together.</h1>
+                    <p>Plan, execute, and grow your career journey with AI, buddies, and daily wins. Turn job hunting anxiety into achievement.</p>
+                    <div class="hero-buttons">
+                        <a href="app.html" class="btn btn-primary" id="getStartedBtn">Get Started</a>
+                        <a href="#how-it-works" class="btn btn-outline tab-link" data-tab="how-it-works">Learn More</a>
                     </div>
-                    <p>Join 1,200+ career builders</p>
-                </div>
-            </div>
-            <div class="hero-image">
-                <img src="src/assets/images/chick.svg" alt="Career Pet Chick" class="main-image">
-                <div class="feature-bubble resume">
-                    <img src="src/assets/images/missions-icon.svg" alt="Document Icon">
-                    <div class="bubble-content">
-                        <p class="bubble-title">Resume Updated</p>
-                        <p class="bubble-subtitle">+25 Career Points</p>
-                    </div>
-                </div>
-                <div class="feature-bubble buddy">
-                    <img src="src/assets/images/buddy-icon.svg" alt="Buddy Icon">
-                    <div class="bubble-content">
-                        <p class="bubble-title">Buddy Matched!</p>
-                        <p class="bubble-subtitle">Meet your accountability partner</p>
-                    </div>
-                </div>
-                <div class="feature-bubble job">
-                    <img src="src/assets/images/mission-icon.svg" alt="Job Icon">
-                    <div class="bubble-content">
-                        <p class="bubble-title">Job Fair Attended</p>
-                        <p class="bubble-subtitle">3 new connections</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- How It Works Section -->
-    <section class="how-it-works">
-        <div class="container">
-            <h2 class="section-title">How <span class="accent">JobHatch</span> Works</h2>
-            <p class="section-subtitle">Our platform combines gamification, community, and AI to make your career journey engaging and effective.</p>
-            
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon ai">
-                        <img src="src/assets/images/ai-icon.svg" alt="AI Icon">
-                    </div>
-                    <h3>AI Career Coach</h3>
-                    <p>Get personalized guidance, feedback on resumes, and interview preparation from your AI assistant.</p>
-                    <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon missions">
-                        <img src="src/assets/images/mission-icon.svg" alt="Mission Icon">
-                    </div>
-                    <h3>Daily Missions</h3>
-                    <p>Complete bite-sized tasks that build your career skills and job search momentum through gamification.</p>
-                    <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon buddy">
-                        <img src="src/assets/images/buddy-icon.svg" alt="Buddy System Icon">
-                    </div>
-                    <h3>Buddy System</h3>
-                    <p>Connect with accountability partners who share your career goals, challenges, and industry focus.</p>
-                    <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Path to Success Section -->
-    <section class="path-to-success">
-        <div class="container">
-            <h2 class="section-title">Your Path to Career Success</h2>
-            <p class="section-subtitle">A step-by-step journey that transforms the job search from overwhelming to achievable.</p>
-            
-            <div class="steps-container">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <div class="step-icon">
-                        <img src="src/assets/images/goals-icon.svg" alt="Goals Icon">
-                    </div>
-                    <h3>Set Goals</h3>
-                    <p>Define your career aspirations and job search targets.</p>
-                </div>
-                
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <div class="step-icon">
-                        <img src="src/assets/images/missions-icon.svg" alt="Missions Icon">
-                    </div>
-                    <h3>Complete Missions</h3>
-                    <p>Daily tasks that build your skills and job search momentum.</p>
-                </div>
-                
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <div class="step-icon">
-                        <img src="src/assets/images/buddies-icon.svg" alt="Buddies Icon">
-                    </div>
-                    <h3>Match with Buddies</h3>
-                    <p>Connect with accountability partners on similar paths.</p>
-                </div>
-                
-                <div class="step">
-                    <div class="step-number">4</div>
-                    <div class="step-icon">
-                        <img src="src/assets/images/pet-icon.svg" alt="Pet Icon">
-                    </div>
-                    <h3>Hatch Pets</h3>
-                    <p>Watch your career pet grow as you make progress.</p>
-                </div>
-                
-                <div class="step">
-                    <div class="step-number">5</div>
-                    <div class="step-icon">
-                        <img src="src/assets/images/success-icon.svg" alt="Success Icon">
-                    </div>
-                    <h3>Achieve Success</h3>
-                    <p>Land interviews, offers, and reach your career goals.</p>
-                </div>
-            </div>
-            
-            <div class="cta-button">
-                <a href="#" class="btn btn-primary">Try Now <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials Section -->
-    <section class="testimonials">
-        <div class="container">
-            <h2 class="section-title">Success Stories</h2>
-            <p class="section-subtitle">Hear from job seekers who transformed their career journey with JobHatch.</p>
-            
-            <div class="testimonial-slider">
-                <div class="testimonial-card active">
-                    <div class="testimonial-content">
-                        <div class="rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
+                    <div class="users-count">
+                        <div class="users-avatars">
+                            <img src="src/assets/images/avatar-1.svg" alt="User">
+                            <img src="src/assets/images/avatar-2.svg" alt="User">
+                            <img src="src/assets/images/avatar-3.svg" alt="User">
+                            <img src="src/assets/images/avatar-4.svg" alt="User">
                         </div>
-                        <p class="quote">"JobHatch transformed my job search. The daily missions kept me accountable, and I found an amazing buddy who helped me stay motivated. I got 3 job offers after using this platform for just 4 weeks!"</p>
-                        <div class="testimonial-author">
-                            <img src="src/assets/images/avatar-1.svg" alt="Sarah Johnson">
-                            <div class="author-info">
-                                <h4>Sarah Johnson</h4>
-                                <p>Junior Software Developer</p>
+                        <p>Join 1,200+ career builders</p>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="src/assets/images/chick.svg" alt="Career Pet Chick" class="main-image">
+                    <div class="feature-bubble resume">
+                        <img src="src/assets/images/missions-icon.svg" alt="Document Icon">
+                        <div class="bubble-content">
+                            <p class="bubble-title">Resume Updated</p>
+                            <p class="bubble-subtitle">+25 Career Points</p>
+                        </div>
+                    </div>
+                    <div class="feature-bubble buddy">
+                        <img src="src/assets/images/buddy-icon.svg" alt="Buddy Icon">
+                        <div class="bubble-content">
+                            <p class="bubble-title">Buddy Matched!</p>
+                            <p class="bubble-subtitle">Meet your accountability partner</p>
+                        </div>
+                    </div>
+                    <div class="feature-bubble job">
+                        <img src="src/assets/images/mission-icon.svg" alt="Job Icon">
+                        <div class="bubble-content">
+                            <p class="bubble-title">Job Fair Attended</p>
+                            <p class="bubble-subtitle">3 new connections</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Tab Content - About -->
+    <div class="tab-content" id="about">
+        <!-- About Hero Section -->
+        <section class="about-hero">
+            <div class="container">
+                <h1 class="section-title">About JobHatch</h1>
+                <p class="hero-description">We're on a mission to transform the job search experience from a source of anxiety to a journey of growth and achievement.</p>
+            </div>
+        </section>
+
+        <!-- Our Story Section -->
+        <section class="our-story">
+            <div class="container">
+                <div class="story-content">
+                    <div class="story-image">
+                        <img src="src/assets/images/team-working.png" alt="Team collaborating on laptops">
+                    </div>
+                    <div class="story-text">
+                        <h2>A Platform Born from Real Struggles</h2>
+                        <p>JobHatch was founded to address the emotional challenges and lack of clear direction that many job seekers face. We observed that job hunting often leads to isolation, anxiety, and uncertainty - especially for early career professionals.</p>
+                        <p>Our founders, who experienced these challenges firsthand during their own career journeys, decided to create a supportive ecosystem that combines gamification, community support, and structured guidance to make job searching more engaging and effective.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission & Values Section -->
+        <section class="mission-values">
+            <div class="container">
+                <h2 class="section-title">Our Mission & Values</h2>
+                
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon support">
+                            <i class="far fa-heart"></i>
+                        </div>
+                        <h3>Support</h3>
+                        <p>Create a supportive community that alleviates the emotional burden of job seeking</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon connection">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Connection</h3>
+                        <p>Foster meaningful connections between job seekers facing similar challenges</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon growth">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Growth</h3>
+                        <p>Transform career development into a rewarding journey of personal growth</p>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon innovation">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Innovation</h3>
+                        <p>Continuously innovate to make career building more engaging and effective</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Meet Our Founders Section -->
+        <section class="founders">
+            <div class="container">
+                <h2 class="section-title">Meet Our Founders</h2>
+                
+                <div class="founders-grid">
+                    <div class="founder-card">
+                        <div class="founder-image">
+                            <img src="src/assets/images/founder-linlin.jpg" alt="Jacqueline Li">
+                        </div>
+                        <h3>Jacqueline Li</h3>
+                        <p class="founder-title">Co-Founder & CEO</p>
+                        <p class="founder-bio">Cornell University graduate with a degree in Information Science. Jacqueline identified the emotional challenges job seekers face and envisioned JobHatch as a solution to transform the job search experience.</p>
+                        <div class="founder-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="founder-card">
+                        <div class="founder-image">
+                            <img src="src/assets/images/founder-simon.jpeg" alt="Simon Tian">
+                        </div>
+                        <h3>Simon Tian</h3>
+                        <p class="founder-title">Co-Founder & CTO</p>
+                        <p class="founder-bio">Cornell University graduate with a degree in Systems Engineering. Simon brings technical expertise and innovative solutions to create an engaging platform that helps job seekers build clear goals and action plans.</p>
+                        <div class="founder-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Join Us Section -->
+        <section class="join-us">
+            <div class="container">
+                <h2 class="section-title">Join Us in Transforming Job Hunting</h2>
+                <p class="section-description">At JobHatch, we believe that job hunting doesn't have to be a lonely and anxious process. Join our community and turn your career journey into an engaging adventure filled with growth, connections, and achievement.</p>
+                
+                <div class="cta-buttons">
+                    <a href="app.html" class="btn btn-primary" id="aboutGetStarted">Get Started</a>
+                    <a href="#how-it-works" class="btn btn-outline tab-link" data-tab="how-it-works">Learn More</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Tab Content - How It Works -->
+    <div class="tab-content" id="how-it-works">
+        <!-- How It Works Section -->
+        <section class="how-it-works">
+            <div class="container">
+                <h2 class="section-title">How <span class="accent">JobHatch</span> Works</h2>
+                <p class="section-subtitle">A quick, fun look at what makes us tick—no long reads, we promise.</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon ai">
+                            <img src="src/assets/images/ai-icon.svg" alt="AI Icon">
+                        </div>
+                        <h3>AI Career Coach</h3>
+                        <h4>Your Personal Job-Hunting GPS</h4>
+                        <p>Tired of wondering what to do or how to prepare? Our AI-powered coach helps you plan your career path, tackle daily missions, and prep for interviews—smartly and systematically.</p>
+                        <div class="feature-tags">
+                            <span class="tag"><i class="fas fa-bullseye"></i> Perfect for: recent grads, career switchers</span>
+                            <span class="tag"><i class="fas fa-key"></i> Core strengths: intelligent, personalized guidance</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon missions">
+                            <img src="src/assets/images/mission-icon.svg" alt="Mission Icon">
+                        </div>
+                        <h3>Gamified Job Search</h3>
+                        <h4>Because job hunting shouldn't be boring</h4>
+                        <p>We turn job hunting into a game—literally. With check-ins, progress bars, leaderboards, and unlockable missions, you'll stay motivated and have fun along the way.</p>
+                        <div class="feature-tags">
+                            <span class="tag"><i class="fas fa-bolt"></i> Great fit for: Gen Z and motivation seekers</span>
+                            <span class="tag"><i class="fas fa-key"></i> Buzzwords: engagement, motivation, achievement</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon buddy">
+                            <img src="src/assets/images/buddy-icon.svg" alt="Buddy System Icon">
+                        </div>
+                        <h3>Community & Support Hub</h3>
+                        <h4>No one should job hunt alone</h4>
+                        <p>Find a buddy. Get a mentor. Share the journey. Our platform creates a feedback loop of mutual support and growth—because job hunting is better together.</p>
+                        <div class="feature-tags">
+                            <span class="tag"><i class="fas fa-handshake"></i> Highlights: accountability partners, mentorship</span>
+                            <span class="tag"><i class="fas fa-heart"></i> Features: emotional check-ins, safe space</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon smart">
+                            <img src="src/assets/images/smart-icon.svg" alt="Smart Icon">
+                        </div>
+                        <h3>Auto-Applier + Smart Matching</h3>
+                        <h4>Work smarter, not harder</h4>
+                        <p>Save time with one-click applications and AI-driven job matching. While this isn't what makes us unique, it's a solid tool to boost efficiency.</p>
+                        <div class="feature-tags">
+                            <span class="tag"><i class="fas fa-tools"></i> Tools included: smart filters, AI-fit scores</span>
+                            <span class="tag"><i class="fas fa-rocket"></i> Feature: turbocharged applying</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Tab Content - Testimonials -->
+    <div class="tab-content" id="testimonials">
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <div class="container">
+                <h2 class="section-title">Success Stories & User Feedback</h2>
+                <p class="section-subtitle">Hear what job seekers are saying about their dream job-seeking platform</p>
+                
+                <div class="testimonial-grid">
+                    <!-- English Testimonials -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="quote">"My dream job-seeking product would be called CareerCraft—a platform that goes far beyond the traditional keyword-based job board. It would use AI to recommend jobs based not only on your resume, but also your values, skills, ideal work environment, and long-term career goals."</p>
+                            <div class="testimonial-author">
+                                <img src="src/assets/images/avatar-1.svg" alt="User Avatar">
+                                <div class="author-info">
+                                    <h4>Job Seeker</h4>
+                                    <p>Recent Graduate</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="quote">"Would be great to see a job search engine with the ability to handle highly specific requests/filters. One of the most time consuming and frustrating parts of the job app process is finding applicable jobs in the first place. Being able to avoid browsing through hundreds of irrelevant postings would be huge."</p>
+                            <div class="testimonial-author">
+                                <img src="src/assets/images/avatar-2.svg" alt="User Avatar">
+                                <div class="author-info">
+                                    <h4>Experienced Professional</h4>
+                                    <p>Tech Industry</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="quote">"Automatic application generation, connection with LinkedIn and other platforms to give me potential networking contacts and automatic email generation. Outreach tracker as well, and a brief pre-coffee chat to save research time. A guide with next steps to optimize my time."</p>
+                            <div class="testimonial-author">
+                                <img src="src/assets/images/avatar-3.svg" alt="User Avatar">
+                                <div class="author-info">
+                                    <h4>Sarah</h4>
+                                    <p>Career Switcher</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chinese Testimonials -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="quote">"自从修改简历，根据每个职位来优化简历，帮忙投递简历，针对性地提供面试辅导"</p>
+                            <p class="quote-translation">"Help with resume optimization for each position, automated application submission, and targeted interview coaching."</p>
+                            <div class="testimonial-author">
+                                <img src="src/assets/images/avatar-4.svg" alt="User Avatar">
+                                <div class="author-info">
+                                    <h4>International User</h4>
+                                    <p>Job Seeker</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="quote">"主要是能"督促"学习吧，帮助持续学习下去。基本都是最后落到"没有时间"而不继续。"</p>
+                            <p class="quote-translation">"A platform that can 'supervise' learning, helping users to continue learning consistently. Most people eventually stop because they 'don't have time'."</p>
+                            <div class="testimonial-author">
+                                <img src="src/assets/images/avatar-5.svg" alt="User Avatar">
+                                <div class="author-info">
+                                    <h4>Li Wei</h4>
+                                    <p>Student</p>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <!-- More testimonials would go here -->
             </div>
-            
-            <div class="slider-controls">
-                <button class="slider-dot active" data-slide="1"></button>
-                <button class="slider-dot" data-slide="2"></button>
-                <button class="slider-dot" data-slide="3"></button>
-            </div>
-        </div>
-    </section>
+        </section>
+    </div>
 
-    <!-- App Access Section -->
+    <!-- App Access Section - Visible in all tabs -->
     <section class="app-access">
         <div class="container">
             <div class="app-access-content">
@@ -266,11 +434,11 @@
                     <div class="footer-column">
                         <h4>Quick Links</h4>
                         <ul>
-                            <li><a href="index.html">Home</a></li>
-                            <li><a href="about.html">About Us</a></li>
-                            <li><a href="#getStartedBtn">Get Started</a></li>
+                            <li><a href="#home" class="tab-link" data-tab="home">Home</a></li>
+                            <li><a href="#about" class="tab-link" data-tab="about">About Us</a></li>
+                            <li><a href="#how-it-works" class="tab-link" data-tab="how-it-works">How It Works</a></li>
+                            <li><a href="#testimonials" class="tab-link" data-tab="testimonials">Testimonials</a></li>
                             <li><a href="app.html">Dashboard</a></li>
-                            <li><a href="#">Find Buddies</a></li>
                         </ul>
                     </div>
                     

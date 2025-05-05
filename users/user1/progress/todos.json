@@ -1,69 +1,50 @@
 {
+  "userId": "user1",
   "todos": [
     {
       "id": "todo1",
-      "title": "Submit Application to Dream Company",
-      "description": "Complete and submit the application form for Software Engineer position",
-      "deadline": "2025-05-06T23:59:59",
+      "title": "Update resume with latest experience",
+      "deadline": "2025-05-12T23:59:59.000Z",
+      "completed": false,
       "priority": "high",
-      "category": "application",
-      "status": "pending",
-      "company": "TechVision Inc.",
-      "icon": "gift",
-      "actionText": "Apply Now",
-      "actionUrl": "https://techvision.com/careers/apply"
+      "category": "resume",
+      "icon": "file-alt",
+      "actionUrl": "#resumeContent",
+      "actionText": "Go to Resume"
     },
     {
       "id": "todo2",
-      "title": "Technical Interview with TechCorp",
-      "description": "Prepare for and attend the technical interview for Senior Developer role",
-      "deadline": "2025-05-10T14:30:00",
-      "priority": "high",
+      "title": "Complete mock interview preparation",
+      "deadline": "2025-05-15T23:59:59.000Z",
+      "completed": false,
+      "priority": "medium",
       "category": "interview",
-      "status": "pending",
-      "company": "TechCorp",
-      "icon": "code",
-      "actionText": "Prepare",
-      "actionUrl": "/app.html#interviewPrep"
+      "icon": "comment",
+      "actionUrl": "#interviewPrep",
+      "actionText": "Practice Now"
     },
     {
       "id": "todo3",
-      "title": "Update Resume with Latest Project",
-      "description": "Add details about the AI project completed last month",
-      "deadline": "2025-05-08T12:00:00",
-      "priority": "medium",
-      "category": "resume",
-      "status": "pending",
-      "company": null,
-      "icon": "file-alt",
-      "actionText": "Edit Resume",
-      "actionUrl": "/app.html#resumeContent"
+      "title": "Apply to TechSolutions Inc. job opening",
+      "deadline": "2025-05-20T23:59:59.000Z",
+      "completed": false,
+      "priority": "high",
+      "category": "application",
+      "icon": "briefcase",
+      "actionUrl": "#jobsContent",
+      "actionText": "Apply"
     },
     {
       "id": "todo4",
-      "title": "Networking Event - Tech Meetup",
-      "description": "Attend the local tech meetup to expand professional network",
-      "deadline": "2025-05-15T18:00:00",
+      "title": "Create custom cover letter template",
+      "deadline": "2025-05-25T23:59:59.000Z",
+      "completed": false,
       "priority": "medium",
-      "category": "networking",
-      "status": "pending",
-      "company": null,
-      "icon": "users",
-      "actionText": "View Details",
-      "actionUrl": "https://meetup.com/tech-professionals"
-    },
-    {
-      "id": "todo5",
-      "title": "Follow up with InnoSoft Recruiter",
-      "description": "Send a follow-up email to the recruiter about the application status",
-      "deadline": "2025-05-07T10:00:00",
-      "priority": "medium",
-      "category": "follow-up",
-      "status": "pending",
-      "company": "InnoSoft",
+      "category": "coverLetter",
       "icon": "envelope",
-      "actionText": "Send Email",
-      "actionUrl": "mailto:recruiter@innosoft.com"
+      "actionUrl": "#resumeContent",
+      "actionText": "Create Now"
     }
-  ]
+  ],
+  "lastUpdated": "2025-05-04T14:30:00.000Z"
 } 

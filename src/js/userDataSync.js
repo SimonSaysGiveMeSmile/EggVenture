@@ -11,10 +11,8 @@ const dataCache = {
     jobs: null
 };
 
-// API base URL - Change this when deploying to Vercel
-const API_BASE_URL = window.location.hostname === 'localhost' 
-    ? '' // For local development, use relative URLs
-    : ''; // For production, it will use relative URLs too (same domain)
+// Base path for data access - change this for production deployment
+const DATA_BASE_PATH = '';
 
 /**
  * Load user profile data from backend
@@ -27,7 +25,7 @@ function loadUserProfile(userId = 'user1') {
         return Promise.resolve(dataCache.profile);
     }
     
-    return fetch(`${API_BASE_URL}/users/${userId}/profile/info.json`)
+    return fetch(`${DATA_BASE_PATH}/users/${userId}/profile/info.json`)
         .then(response => {
             if (!response.ok) {
                 throw new Error(`Failed to load profile data: ${response.status} ${response.statusText}`);
@@ -52,12 +50,12 @@ function loadUserStatusRatings(userId = 'user1') {
         return Promise.resolve(dataCache.statusRatings);
     }
     
-    // Try to load from the new progress folder location first
-    return fetch(`${API_BASE_URL}/users/${userId}/progress/ratings.json`)
+    // Try to load from the primary location
+    return fetch(`${DATA_BASE_PATH}/users/${userId}/progress/ratings.json`)
         .then(response => {
             if (!response.ok) {
-                // If not found, try the old location as fallback
-                return fetch(`${API_BASE_URL}/users/${userId}/status_ratings/current.json`);
+                // If not found, try the fallback location
+                return fetch(`${DATA_BASE_PATH}/users/${userId}/status_ratings/ratings.json`);
             }
             return response;
         })
@@ -85,7 +83,7 @@ function loadUserTodos(userId = 'user1') {
         return Promise.resolve(dataCache.todos);
     }
     
-    return fetch(`${API_BASE_URL}/users/${userId}/progress/todos.json`)
+    return fetch(`${DATA_BASE_PATH}/users/${userId}/progress/todos.json`)
         .then(response => {
             if (!response.ok) {
                 throw new Error(`Failed to load todos: ${response.status} ${response.statusText}`);
@@ -110,7 +108,7 @@ function loadUserJobs(userId = 'user1') {
         return Promise.resolve(dataCache.jobs);
     }
     
-    return fetch(`${API_BASE_URL}/users/${userId}/jobs/tracking.json`)
+    return fetch(`${DATA_BASE_PATH}/users/${userId}/jobs/tracking.json`)
         .then(response => {
             if (!response.ok) {
                 throw new Error(`Failed to load jobs: ${response.status} ${response.statusText}`);
@@ -127,74 +125,36 @@ function loadUserJobs(userId = 'user1') {
 /**
  * Save user status ratings to backend
  * @param {Object} statusData - The status data to save
- * @param {string} userId - The user ID
- * @param {string} [filePath] - Optional custom file path for saving
  * @returns {Promise} - Promise resolving when save is complete
  */
-function saveUserStatusRatings(statusData, userId = 'user1', filePath = null) {
-    // First, load the current data to preserve history
-    return loadUserStatusRatings(userId)
-        .then(currentData => {
-            // Prepare the updated data object
-            const newEntry = {
-                date: statusData.lastUpdated,
-                technicalSkills: statusData.technicalSkills,
-                interviewPreparation: statusData.interviewPreparation,
-                resumeReadiness: statusData.resumeReadiness,
-                jobSearchActivity: statusData.jobSearchActivity
-            };
-            
-            // Get existing history or create a new array
-            const history = currentData.history || [];
-            
-            // Create updated data with all fields explicitly defined
-            const updatedData = {
-                userId: userId,
-                technicalSkills: statusData.technicalSkills,
-                interviewPreparation: statusData.interviewPreparation,
-                resumeReadiness: statusData.resumeReadiness,
-                jobSearchActivity: statusData.jobSearchActivity,
-                lastUpdated: statusData.lastUpdated,
-                history: [...history, newEntry]
-            };
-            
-            // Update cache immediately
-            dataCache.statusRatings = updatedData;
-            
-            // Determine the file path to save to
-            const savePath = filePath || `${userId}/progress/ratings.json`;
-            
-            // Use the API to save the data
-            return fetch(`${API_BASE_URL}/api/users?path=${savePath}`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(updatedData)
-            })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(`Failed to save status ratings: ${response.status} ${response.statusText}`);
-                }
-                return response.json();
-            })
-            .then(() => {
-                // Return the updated data for UI updates
-                return updatedData;
-            })
-            .catch(error => {
-                console.error("Error saving to API:", error);
-                // Fall back to localStorage
-                try {
-                    localStorage.setItem(`userData_${savePath}`, JSON.stringify(updatedData));
-                    console.log(`Data saved to localStorage as fallback for ${savePath}`);
-                    return updatedData;
-                } catch (e) {
-                    console.error('Error saving to localStorage:', e);
-                    throw error;
-                }
-            });
-        });
+function saveUserStatusRatings(statusData) {
+    // Update cache immediately for faster UI updates
+    dataCache.statusRatings = statusData;
+    
+    // In a real app, this would be an API call
+    // For now, we'll simulate successful saving and just return the data
+    console.log('Status ratings saved:', statusData);
+    
+    // Create a downloadable JSON file
+    const jsonData = JSON.stringify(statusData, null, 2);
+    const blob = new Blob([jsonData], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    
+    // Create a downloadable link for the ratings.json file
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'ratings.json';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    
+    // Cleanup
+    setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }, 100);
+    
+    return Promise.resolve(statusData);
 }
 
 /**
@@ -205,4 +165,12 @@ function clearDataCache() {
     dataCache.statusRatings = null;
     dataCache.todos = null;
     dataCache.jobs = null;
-} 
+    console.log('Data cache cleared');
+}
+
+// Make functions globally available
+window.loadUserProfile = loadUserProfile;
+window.loadUserStatusRatings = loadUserStatusRatings;
+window.loadUserTodos = loadUserTodos;
+window.saveUserStatusRatings = saveUserStatusRatings;
+window.clearDataCache = clearDataCache; 

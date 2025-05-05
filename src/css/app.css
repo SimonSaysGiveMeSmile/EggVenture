@@ -1029,33 +1029,43 @@
     gap: 8px;
 }
 
-/* Toast notifications */
+/* Toast Notifications */
 .toast {
     position: fixed;
-    bottom: 24px;
-    right: 24px;
-    background-color: #fff;
-    color: #333;
-    padding: 12px 16px;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    z-index: 1000;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    border-radius: 4px;
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(100px);
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition: transform 0.3s, opacity 0.3s;
+    z-index: 1000;
+    font-weight: 500;
 }
 
 .toast.show {
-    opacity: 1;
     transform: translateY(0);
+    opacity: 1;
 }
 
 .success-toast {
-    border-left: 4px solid #10b981;
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border-left: 4px solid #2e7d32;
 }
 
 .error-toast {
-    border-left: 4px solid #ef4444;
+    background-color: #ffebee;
+    color: #c62828;
+    border-left: 4px solid #c62828;
+}
+
+.info-toast {
+    background-color: #e3f2fd;
+    color: #1565c0;
+    border-left: 4px solid #1565c0;
 }
 
 /* Responsive adjustments */
@@ -1968,4 +1978,67 @@
     .cover-letter-options {
         grid-template-columns: 1fr;
     }
+}
+
+/* Status chart styles */
+.status-chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.status-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.update-status-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.update-status-btn:hover {
+    background-color: var(--primary-dark);
+}
+
+.refresh-chart-btn {
+    background-color: var(--gray-200);
+    color: var(--gray-700);
+    border: none;
+    border-radius: 4px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.3s;
+}
+
+.refresh-chart-btn:hover {
+    background-color: var(--gray-300);
+}
+
+.refresh-chart-btn i {
+    font-size: 14px;
+}
+
+.refresh-chart-btn.refreshing i {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 } 

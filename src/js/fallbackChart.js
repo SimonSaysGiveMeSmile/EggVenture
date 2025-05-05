@@ -1,7 +1,11 @@
-// Fallback chart rendering using canvas API if Chart.js doesn't load properly
+/**
+ * Fallback chart rendering using canvas API 
+ * Used if Chart.js doesn't load properly
+ */
 
+// Main function to render a radar chart using canvas
 function renderFallbackRadarChart(canvasId, data) {
-    console.log('Using fallback radar chart implementation');
+    console.log('Using fallback radar chart implementation with data:', data);
     
     const canvas = document.getElementById(canvasId);
     if (!canvas) {
@@ -47,17 +51,18 @@ function renderFallbackRadarChart(canvasId, data) {
     console.log('Fallback radar chart rendered successfully');
 }
 
+// Draw the background grid
 function drawGrid(ctx, centerX, centerY, radius, numPoints) {
     // Draw circles
-    for (let i = 1; i <= 10; i++) {
+    for (let i = 1; i <= 10; i += 2) {
         const r = (radius / 10) * i;
         ctx.beginPath();
         ctx.arc(centerX, centerY, r, 0, 2 * Math.PI);
-        ctx.strokeStyle = i % 5 === 0 ? 'rgba(0, 0, 0, 0.2)' : 'rgba(0, 0, 0, 0.1)';
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.1)';
         ctx.stroke();
     }
     
-    // Draw lines
+    // Draw axis lines
     for (let i = 0; i < numPoints; i++) {
         const angle = (i * 2 * Math.PI / numPoints) - Math.PI / 2;
         ctx.beginPath();
@@ -71,6 +76,7 @@ function drawGrid(ctx, centerX, centerY, radius, numPoints) {
     }
 }
 
+// Draw the data points and shape
 function drawDataPoints(ctx, centerX, centerY, radius, data, numPoints) {
     // Draw shape
     ctx.beginPath();
@@ -120,10 +126,11 @@ function drawDataPoints(ctx, centerX, centerY, radius, data, numPoints) {
     }
 }
 
+// Draw the labels around the chart
 function drawLabels(ctx, centerX, centerY, radius, labels) {
     const numPoints = labels.length;
     
-    ctx.font = '12px Inter, sans-serif';
+    ctx.font = '12px Arial, sans-serif';
     ctx.fillStyle = '#333';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
