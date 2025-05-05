@@ -1,0 +1,84 @@
+{
+  "applications": [
+    {
+      "id": "job1",
+      "company": "TechVision Inc.",
+      "position": "Software Engineer",
+      "location": "San Francisco, CA",
+      "status": "applied",
+      "dateApplied": "2025-05-01T14:30:00.000Z",
+      "nextStep": "Technical Interview",
+      "nextStepDate": "2025-05-10T14:30:00.000Z",
+      "notes": "Applied through their careers portal. Need to follow up if no response by May 8.",
+      "contactPerson": "Recruiter: Jessica Lee",
+      "contactEmail": "jessica.lee@techvision.com"
+    },
+    {
+      "id": "job2",
+      "company": "InnoSoft",
+      "position": "Frontend Developer",
+      "location": "Remote",
+      "status": "submitted",
+      "dateApplied": "2025-05-03T09:15:00.000Z",
+      "nextStep": "Follow Up",
+      "nextStepDate": "2025-05-07T10:00:00.000Z",
+      "notes": "Sent resume and cover letter through email. Need to follow up next week.",
+      "contactPerson": "HR Manager",
+      "contactEmail": "careers@innosoft.com"
+    },
+    {
+      "id": "job3",
+      "company": "TechCorp",
+      "position": "Senior Developer",
+      "location": "New York, NY (Remote option available)",
+      "status": "interview",
+      "dateApplied": "2025-04-25T11:20:00.000Z",
+      "interviewDate": "2025-05-05T15:00:00.000Z", 
+      "nextStep": "Technical Interview",
+      "nextStepDate": "2025-05-10T14:30:00.000Z",
+      "notes": "Completed initial screening. Technical interview scheduled for May 10.",
+      "contactPerson": "Tech Lead: Mark Johnson",
+      "contactEmail": "mark.johnson@techcorp.com"
+    },
+    {
+      "id": "job4",
+      "company": "DataSphere",
+      "position": "Full Stack Developer",
+      "location": "Chicago, IL",
+      "status": "rejected",
+      "dateApplied": "2025-04-15T10:00:00.000Z",
+      "dateRejected": "2025-04-28T16:45:00.000Z",
+      "notes": "Position filled with internal candidate. They suggested applying again in 3 months.",
+      "contactPerson": "Recruiter: Michael Brown",
+      "contactEmail": "recruitment@datasphere.com"
+    }
+  ],
+  "saved": [
+    {
+      "id": "saved1",
+      "company": "Future Tech",
+      "position": "Product Developer",
+      "location": "Boston, MA",
+      "jobUrl": "https://futuretech.com/careers/product-developer",
+      "deadline": "2025-05-30T23:59:59.000Z",
+      "notes": "Requires 3+ years of experience with React. Good match for my skills."
+    },
+    {
+      "id": "saved2",
+      "company": "Web Solutions",
+      "position": "UI Developer",
+      "location": "Remote",
+      "jobUrl": "https://websolutions.com/jobs/ui-developer",
+      "deadline": "2025-05-15T23:59:59.000Z",
+      "notes": "Focus on frontend development with React and modern CSS frameworks."
+    }
+  ],
+  "stats": {
+    "applied": 4,
+    "interviews": 1,
+    "offers": 0,
+    "rejected": 1,
+    "saved": 2,
+    "lastUpdated": "2025-05-04T16:20:00.000Z"
+  }
+} 

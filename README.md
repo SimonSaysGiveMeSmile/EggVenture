@@ -1,54 +1,96 @@
-# JobHatch
+# JobHatch Resume Processing System
 
-JobHatch is a gamified career platform helping job seekers break through isolation and anxiety with daily wins, AI assistance, and accountability buddies.
+JobHatch is a job search platform that helps users manage their job applications, resumes, and cover letters. This repository includes a new resume processing system with GPT integration for resume improvement.
 
 ## Features
 
-- Interactive onboarding process
-- Career goal setting
-- Virtual career pets that grow with your progress
-- Skill improvement tracking
-- Modern, responsive UI
+- **PDF Resume Upload & Parsing**: Upload your resume PDF and automatically extract job experiences.
+- **Resume Improvement with GPT**: Use AI to enhance your resume with improved descriptions and suggestions.
+- **PDF Generation**: Generate professional PDF resumes with your improved content.
+- **Cover Letter Enhancement**: Upload cover letters and improve them using GPT.
+- **Experience Management**: View, edit, and manage your work experiences.
 
-## Getting Started
+## Installation & Setup
 
-To run the project locally:
+### Prerequisites
 
-1. Clone this repository
-2. Open `index.html` in your browser
+- Python 3.8 or higher
+- Node.js and npm (if using npm scripts)
+- Web browser
 
-## Project Structure
+### Setup Instructions
 
-```
-JobHatch/
-├── index.html               # Main HTML file
-├── src/
-│   ├── css/                 # CSS styles
-│   │   ├── styles.css       # Main styles
-│   │   ├── modal.css        # Modal styles
-│   │   └── onboarding.css   # Onboarding styles
-│   ├── js/                  # JavaScript files
-│   │   ├── main.js          # Main functionality
-│   │   ├── auth.js          # Authentication
-│   │   └── onboarding.js    # Onboarding process
-│   ├── assets/              # Assets
-│   │   └── images/          # Images and icons
-│   └── components/          # Component templates
-└── README.md                # Project documentation
-```
+1. Clone the repository:
+   ```
+   git clone <repository-url>
+   cd JobHatch
+   ```
 
-## Technologies Used
+2. Start the application:
+   ```
+   python start.py
+   ```
 
-- HTML5
-- CSS3
-- JavaScript (ES6+)
-- SVG for illustrations
-- Responsive design principles
+This will:
+- Install required Python dependencies
+- Start the backend server (Flask)
+- Start a simple HTTP server for the frontend
+- Open your browser to the application
 
-## Features to Implement Next
+## Usage
 
-- User dashboard
-- Daily mission system
-- Buddy matching algorithm
-- Career pet evolution
-- AI-powered resume feedback
+### Resume Management
+
+1. Navigate to the "Resume" tab in the application
+2. Click on "Upload Existing" to upload your resume PDF
+3. Review the parsed job experiences
+4. Click "Improve Resume with AI" to enhance your resume
+5. Review the AI suggestions and download your improved resume
+
+### Cover Letter Management
+
+1. Navigate to the "Cover Letters" tab
+2. Upload an existing cover letter or write one from scratch
+3. Use the AI enhancement feature to improve your cover letter
+4. Download the improved PDF
+
+## Architecture
+
+The system consists of:
+
+- **Frontend**: HTML, CSS, and JavaScript for the user interface
+- **Backend**: Python Flask server for processing and AI integration
+- **Storage**: Local file system organized by user
+- **AI**: GPT integration for resume and cover letter improvement
+
+## Technical Details
+
+### Backend Components
+
+- `server.py`: Main Flask server that handles API requests
+- `parser.py`: PDF parsing functionality using pdfplumber and PyPDF2
+- `resume_editor.py`: Resume improvement with GPT integration
+- `api_handler.py`: API endpoints for frontend-backend communication
+
+### Frontend Components
+
+- `resume_service.js`: JavaScript service for API communication
+- `resume_handler.js`: JavaScript handlers for UI interactions
+
+## Development
+
+For development or customization:
+
+1. Backend code is in the `server/` directory
+2. Frontend code is in the `src/` directory
+3. User data is stored in the `users/` directory
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## Acknowledgments
+
+- OpenAI for the GPT API
+- Flask for the backend framework
+- ReportLab for PDF generation
