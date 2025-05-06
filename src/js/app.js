@@ -25,6 +25,104 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
+    // Notification Dropdown Functionality
+    const notificationBtn = document.getElementById('notificationBtn');
+    const notificationDropdown = document.getElementById('notificationDropdown');
+    const markAllReadBtn = document.getElementById('markAllRead');
+    const notificationDismissBtns = document.querySelectorAll('.notification-dismiss');
+    
+    // Toggle notification dropdown
+    if (notificationBtn && notificationDropdown) {
+        notificationBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            notificationDropdown.classList.toggle('show');
+            
+            // Check if there are unread notifications
+            const unreadItems = document.querySelectorAll('.notification-item.unread');
+            const badge = document.querySelector('.notification-badge');
+            
+            if (unreadItems.length === 0 && badge) {
+                badge.style.display = 'none';
+            }
+        });
+        
+        // Close dropdown when clicking elsewhere
+        document.addEventListener('click', function(e) {
+            if (notificationDropdown.classList.contains('show') &&
+                !notificationDropdown.contains(e.target) &&
+                e.target !== notificationBtn) {
+                notificationDropdown.classList.remove('show');
+            }
+        });
+        
+        // Mark all notifications as read
+        if (markAllReadBtn) {
+            markAllReadBtn.addEventListener('click', function() {
+                const unreadItems = document.querySelectorAll('.notification-item.unread');
+                unreadItems.forEach(item => {
+                    item.classList.remove('unread');
+                });
+                
+                // Hide notification badge
+                const badge = document.querySelector('.notification-badge');
+                if (badge) {
+                    badge.style.display = 'none';
+                }
+            });
+        }
+        
+        // Dismiss individual notifications
+        notificationDismissBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const item = this.closest('.notification-item');
+                if (item) {
+                    // Animate removal
+                    item.style.opacity = '0';
+                    item.style.height = item.offsetHeight + 'px';
+                    item.style.padding = '0 20px';
+                    item.style.margin = '0';
+                    item.style.overflow = 'hidden';
+                    
+                    setTimeout(() => {
+                        item.style.height = '0';
+                        item.style.padding = '0 20px';
+                        item.style.border = 'none';
+                        
+                        setTimeout(() => {
+                            item.remove();
+                            
+                            // Update badge count
+                            const unreadItems = document.querySelectorAll('.notification-item.unread');
+                            const badge = document.querySelector('.notification-badge');
+                            
+                            if (badge) {
+                                if (unreadItems.length === 0) {
+                                    badge.style.display = 'none';
+                                } else {
+                                    badge.textContent = unreadItems.length;
+                                }
+                            }
+                            
+                            // If no more notifications, show empty state
+                            const remainingItems = document.querySelectorAll('.notification-item');
+                            if (remainingItems.length === 0) {
+                                const emptyState = document.createElement('div');
+                                emptyState.className = 'notification-empty';
+                                emptyState.innerHTML = `
+                                    <div class="empty-notification-icon">
+                                        <i class="fas fa-bell-slash"></i>
+                                    </div>
+                                    <p>No new notifications</p>
+                                `;
+                                document.querySelector('.notification-list').appendChild(emptyState);
+                            }
+                        }, 300);
+                    }, 50);
+                }
+            });
+        });
+    }
+    
     // User registration handling (for new users)
     function registerNewUser(userId, username) {
         // Check if JobHatch object exists

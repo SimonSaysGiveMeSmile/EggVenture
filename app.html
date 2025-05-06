@@ -69,16 +69,65 @@
             
             <div class="app-header-right">
                 <div class="notifications">
-                    <button class="notification-btn">
+                    <button class="notification-btn" id="notificationBtn">
                         <i class="fas fa-bell"></i>
                         <span class="notification-badge">2</span>
                     </button>
+                    
+                    <!-- Notification Dropdown -->
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-header">
+                            <h4>Notifications</h4>
+                            <button class="mark-all-read" id="markAllRead">Mark all as read</button>
+                        </div>
+                        <div class="notification-list">
+                            <div class="notification-item unread">
+                                <div class="notification-icon">
+                                    <i class="fas fa-briefcase"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p>New job matching your profile at <strong>Tech Solutions Inc.</strong></p>
+                                    <span class="notification-time">2 hours ago</span>
+                                </div>
+                                <button class="notification-dismiss">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="notification-icon">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p>Upcoming deadline: <strong>Complete mock interview preparation</strong></p>
+                                    <span class="notification-time">Yesterday</span>
+                                </div>
+                                <button class="notification-dismiss">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p>You've earned <strong>50 points</strong> for updating your resume!</p>
+                                    <span class="notification-time">3 days ago</span>
+                                </div>
+                                <button class="notification-dismiss">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="notification-footer">
+                            <a href="#" class="view-all-notifications">View all notifications</a>
+                        </div>
+                    </div>
                 </div>
                 
                 <div class="user-menu">
                     <a href="profile.html" class="user-avatar-link">
                         <div class="user-avatar">
-                            <img src="profile.jpeg" alt="User Avatar">
+                            <img src="users/user1/profile/profile.jpeg" alt="User Avatar">
                         </div>
                         <span class="user-name">Simon</span>
                         <i class="fas fa-chevron-down"></i>
