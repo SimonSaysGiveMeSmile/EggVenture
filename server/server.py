@@ -1,4 +1,5 @@
 from flask import Flask, request, jsonify, send_file
+from flask_cors import CORS
 import os
 import json
 from werkzeug.utils import secure_filename
@@ -8,6 +9,7 @@ from resume_editor import ResumeEditor
 from api_handler import APIHandler
 
 app = Flask(__name__)
+CORS(app)
 app.config['UPLOAD_FOLDER'] = 'users'
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max upload size
 
@@ -54,6 +56,17 @@ def generate_improved_cover_letter():
 @app.route('/api/coverletter/download/<user_id>/<filename>', methods=['GET'])
 def download_cover_letter(user_id, filename):
     return api_handler.download_cover_letter(user_id, filename)
+
+# Basic Auth endpoint
+@app.route('/api/login', methods=['POST'])
+def login():
+    data = request.get_json()
+    username = data.get('username')
+    password = data.get('password')
+    if username == 'admin@admin.com' and password == 'password':
+        return jsonify({'success': True, 'message': 'Login successful'}), 200
+    else:
+        return jsonify({'success': False, 'message': 'Invalid credentials'}), 401
 
 # Health check endpoint
 @app.route('/api/status', methods=['GET'])
