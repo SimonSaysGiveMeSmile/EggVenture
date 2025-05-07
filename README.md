@@ -1,6 +1,122 @@
-# JobHatch Resume Processing System
+# JobHatch
 
-JobHatch is a job search platform that helps users manage their job applications, resumes, and cover letters. This repository includes a new resume processing system with GPT integration for resume improvement.
+JobHatch is a comprehensive career development platform that helps job seekers break through isolation and anxiety with daily wins, gamification, and community support.
+
+## Updated Project Structure
+
+The project is now organized into two self-contained components:
+
+1. **Frontend** - A React application in the `frontend/` directory (port 3000)
+2. **Backend** - A Flask API server in the `backend/` directory (port 8000)
+
+Each component has its own README.md with specific instructions on how to run it.
+
+## Quick Start
+
+### Backend
+```bash
+cd backend
+pip install -r requirements.txt
+python app.py
+```
+
+### Frontend
+```bash
+cd frontend
+npm install
+npm start
+```
+
+Then access the application at http://localhost:3000
+
+## Project Structure
+
+The project is organized into two main components:
+
+### Frontend (Port 3000)
+- React-based application
+- Located in the `frontend/` directory
+- Handles UI rendering and user interactions
+- Communicates with the backend via RESTful API calls
+
+### Backend (Port 8000)
+- Flask-based Python API server
+- Located in the `backend/` directory
+- Provides API endpoints for data retrieval and storage
+- Manages user data and application state
+
+### Data Storage
+- User data is stored in the `users/` directory
+- Follows a structured format for profiles, progress, and todos
+
+## Communication Flow
+
+1. The frontend makes API calls to the backend endpoints
+2. The backend processes these requests and returns data
+3. The frontend receives and displays the data to users
+4. For user interactions, the frontend sends updates to the backend
+5. The backend saves these updates to the appropriate files
+
+## Setup and Development
+
+### Prerequisites
+- Node.js (v14+) for the frontend
+- Python (v3.8+) for the backend
+- npm or yarn for frontend package management
+- pip for Python package management
+
+### Development Setup
+
+#### Windows
+```bash
+# Run the setup script
+dev-setup.bat
+```
+
+#### Unix/Mac
+```bash
+# Make the script executable
+chmod +x dev-setup.sh
+
+# Run the setup script
+./dev-setup.sh
+```
+
+Or manually:
+
+```bash
+# Terminal 1 - Backend
+cd backend
+pip install -r requirements.txt
+python app.py
+
+# Terminal 2 - Frontend
+cd frontend
+npm install
+npm start
+```
+
+### Accessing the Application
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:8000
+
+## API Endpoints
+
+The backend exposes the following API endpoints:
+
+- `GET /api/health` - Health check endpoint
+- `GET /api/user/:userId/profile` - Get user profile data
+- `GET /api/user/:userId/progress/ratings` - Get user ratings data
+- `POST /api/user/:userId/progress/ratings` - Update user ratings data
+- `GET /api/user/:userId/progress/todos` - Get user todos data
+
+## Project Details
+
+JobHatch gamifies career development through:
+- AI-powered coaching and guidance
+- Gamified job search with missions and progress tracking
+- Community support with accountability partners
+- Intelligent job matching and application tools
 
 ## Features
 

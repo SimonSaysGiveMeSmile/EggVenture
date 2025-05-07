@@ -1,0 +1,74 @@
+{
+  "userId": "user1",
+  "fullName": "Simon Johnson",
+  "title": "Software Developer",
+  "profession": "Software Developer",
+  "location": "San Francisco, CA",
+  "email": "simon.johnson@example.com",
+  "phone": "(123) 456-7890",
+  "bio": "Experienced software engineer with a passion for building user-friendly applications.",
+  "completionPercentage": 60,
+  "experience": [
+    {
+      "company": "Tech Solutions Inc.",
+      "role": "Junior Developer",
+      "startDate": "2023-01-15",
+      "endDate": null,
+      "current": true,
+      "description": "Developing web applications using modern JavaScript frameworks"
+    },
+    {
+      "company": "Digital Creations",
+      "role": "Intern",
+      "startDate": "2022-05-10",
+      "endDate": "2022-12-31",
+      "current": false,
+      "description": "Assisted in front-end development and UI design tasks"
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of California, Berkeley",
+      "degree": "B.S. Computer Science",
+      "graduationDate": "2022-05-01"
+    }
+  ],
+  "skills": [
+    "JavaScript",
+    "React",
+    "Node.js",
+    "HTML/CSS",
+    "Python"
+  ],
+  "languages": [
+    {
+      "language": "English",
+      "proficiency": "Native"
+    },
+    {
+      "language": "Spanish",
+      "proficiency": "Intermediate"
+    }
+  ],
+  "interests": [
+    "Web Development",
+    "Mobile Apps",
+    "UI/UX Design",
+    "Open Source"
+  ],
+  "jobPreferences": {
+    "roles": [
+      "Frontend Developer",
+      "Full Stack Developer",
+      "UI Developer"
+    ],
+    "locations": "Remote",
+    "salary": "$80,000 - $120,000",
+    "workMode": "Hybrid"
+  },
+  "links": {
+    "linkedin": "https://linkedin.com",
+    "github": "https://github.com",
+    "portfolio": "https://portfolio.com"
+  }
+}

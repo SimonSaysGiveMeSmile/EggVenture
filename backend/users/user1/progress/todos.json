@@ -1,0 +1,25 @@
+{
+  "todos": [
+    {
+      "id": "todo1",
+      "title": "Update resume with latest experience",
+      "deadline": "2025-05-08T07:32:03.727875",
+      "completed": false,
+      "priority": "high"
+    },
+    {
+      "id": "todo2",
+      "title": "Complete mock interview preparation",
+      "deadline": "2025-05-14T07:32:03.727875",
+      "completed": false,
+      "priority": "medium"
+    },
+    {
+      "id": "todo3",
+      "title": "Apply to TechSolutions Inc. job opening",
+      "deadline": "2025-06-06T07:32:03.727875",
+      "completed": false,
+      "priority": "high"
+    }
+  ]
+}

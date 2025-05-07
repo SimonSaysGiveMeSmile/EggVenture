@@ -1,0 +1,24 @@
+{
+  "userId": "user1",
+  "technicalSkills": 3,
+  "interviewPreparation": 2,
+  "resumeReadiness": 2,
+  "jobSearchActivity": 1,
+  "lastUpdated": "2025-05-07T07:32:03.726876",
+  "history": [
+    {
+      "date": "2025-04-30T07:32:03.726876",
+      "technicalSkills": 2,
+      "interviewPreparation": 1,
+      "resumeReadiness": 1,
+      "jobSearchActivity": 0
+    },
+    {
+      "date": "2025-05-07T07:32:03.726876",
+      "technicalSkills": 3,
+      "interviewPreparation": 2,
+      "resumeReadiness": 2,
+      "jobSearchActivity": 1
+    }
+  ]
+}
