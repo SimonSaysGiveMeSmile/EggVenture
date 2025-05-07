@@ -751,8 +751,8 @@
                         }
                         
                         return data;
-                    })
-                    .catch(error => {
+                })
+                .catch(error => {
                         console.error('Error loading profile data:', error);
                         showErrorToast('Could not load profile data. Using fallback data.');
                         
@@ -1221,16 +1221,16 @@
             }
             
             // Update status UI with data
-            function updateStatusUI(statusData) {
-                // Update status summary items
-                const statusItems = document.querySelectorAll('.status-summary-item');
+        function updateStatusUI(statusData) {
+            // Update status summary items
+            const statusItems = document.querySelectorAll('.status-summary-item');
                 const sidebarStatusItems = document.querySelectorAll('.sidebar-status-item .status-value');
-                
+            
                 if (statusItems.length >= 4) {
-                    statusItems[0].querySelector('.status-summary-value').textContent = `${statusData.technicalSkills}/10`;
-                    statusItems[1].querySelector('.status-summary-value').textContent = `${statusData.interviewPreparation}/10`;
-                    statusItems[2].querySelector('.status-summary-value').textContent = `${statusData.resumeReadiness}/10`;
-                    statusItems[3].querySelector('.status-summary-value').textContent = `${statusData.jobSearchActivity}/10`;
+            statusItems[0].querySelector('.status-summary-value').textContent = `${statusData.technicalSkills}/10`;
+            statusItems[1].querySelector('.status-summary-value').textContent = `${statusData.interviewPreparation}/10`;
+            statusItems[2].querySelector('.status-summary-value').textContent = `${statusData.resumeReadiness}/10`;
+            statusItems[3].querySelector('.status-summary-value').textContent = `${statusData.jobSearchActivity}/10`;
                 }
                 
                 if (sidebarStatusItems.length >= 4) {
@@ -1345,46 +1345,46 @@
             }
 
             // Set up status rating controls
-            function setupStatusRatingControls() {
-                const sliders = document.querySelectorAll('.status-rating-slider');
+        function setupStatusRatingControls() {
+            const sliders = document.querySelectorAll('.status-rating-slider');
+            
+            sliders.forEach(slider => {
+                const category = slider.dataset.category;
+                const displayEl = document.getElementById(`${category}Rating`);
                 
-                sliders.forEach(slider => {
-                    const category = slider.dataset.category;
-                    const displayEl = document.getElementById(`${category}Rating`);
-                    
-                    slider.addEventListener('input', function() {
-                        if (displayEl) {
-                            displayEl.textContent = this.value;
-                        }
-                    });
+                slider.addEventListener('input', function() {
+                    if (displayEl) {
+                        displayEl.textContent = this.value;
+                    }
                 });
-                
-                // Handle form submission
+            });
+            
+            // Handle form submission
                 const saveRatingsBtn = document.getElementById('saveRatingsBtn');
                 if (saveRatingsBtn) {
                     saveRatingsBtn.addEventListener('click', function() {
-                        // Get current values from sliders
-                        const currentValues = {
-                            userId: 'user1',
-                            technicalSkills: parseInt(document.querySelector('[data-category="technicalSkills"]').value),
-                            interviewPreparation: parseInt(document.querySelector('[data-category="interviewPreparation"]').value),
-                            resumeReadiness: parseInt(document.querySelector('[data-category="resumeReadiness"]').value),
-                            jobSearchActivity: parseInt(document.querySelector('[data-category="jobSearchActivity"]').value),
-                            lastUpdated: new Date().toISOString()
-                        };
-                        
+                // Get current values from sliders
+                const currentValues = {
+                    userId: 'user1',
+                    technicalSkills: parseInt(document.querySelector('[data-category="technicalSkills"]').value),
+                    interviewPreparation: parseInt(document.querySelector('[data-category="interviewPreparation"]').value),
+                    resumeReadiness: parseInt(document.querySelector('[data-category="resumeReadiness"]').value),
+                    jobSearchActivity: parseInt(document.querySelector('[data-category="jobSearchActivity"]').value),
+                    lastUpdated: new Date().toISOString()
+                };
+                
                         // Save to backend
                         saveUserStatusRatings(currentValues)
                             .then(() => {
-                                // Show success message
-                                showSuccessToast('Your progress has been updated!');
-                            })
-                            .catch(error => {
-                                console.error('Error saving status ratings:', error);
-                                // Show error message
-                                showErrorToast('Error updating progress. Please try again.');
-                            });
+                        // Show success message
+                        showSuccessToast('Your progress has been updated!');
+                    })
+                    .catch(error => {
+                        console.error('Error saving status ratings:', error);
+                        // Show error message
+                        showErrorToast('Error updating progress. Please try again.');
                     });
+            });
                 }
             }
             
@@ -1521,45 +1521,45 @@
                         }
                     });
                 }
-            }
+        }
+        
+        // Helper function to show success toast
+        function showSuccessToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast success-toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
             
-            // Helper function to show success toast
-            function showSuccessToast(message) {
-                const toast = document.createElement('div');
-                toast.className = 'toast success-toast';
-                toast.textContent = message;
-                document.body.appendChild(toast);
-                
-                setTimeout(() => {
-                    toast.classList.add('show');
-                }, 100);
-                
-                setTimeout(() => {
-                    toast.classList.remove('show');
-                    setTimeout(() => {
-                        document.body.removeChild(toast);
-                    }, 300);
-                }, 3000);
-            }
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 100);
             
-            // Helper function to show error toast
-            function showErrorToast(message) {
-                const toast = document.createElement('div');
-                toast.className = 'toast error-toast';
-                toast.textContent = message;
-                document.body.appendChild(toast);
-                
+            setTimeout(() => {
+                toast.classList.remove('show');
                 setTimeout(() => {
-                    toast.classList.add('show');
-                }, 100);
-                
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+        
+        // Helper function to show error toast
+        function showErrorToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast error-toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
                 setTimeout(() => {
-                    toast.classList.remove('show');
-                    setTimeout(() => {
-                        document.body.removeChild(toast);
-                    }, 300);
-                }, 3000);
-            }
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
             
             // After the DOM is loaded, hide the duplicate progress section at the bottom
             const progressSections = document.querySelectorAll('h2 i.fa-chart-line');

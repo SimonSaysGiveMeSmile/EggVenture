@@ -452,24 +452,632 @@
                 <!-- Tab Content - Planner -->
                 <div class="tab-content" id="plannerContent">
                     <div class="content-header">
-                        <h1>Your Career Plan</h1>
-                        <button class="btn btn-primary">
+                        <h1>Career Planner</h1>
+                        <div class="planner-header-actions">
+                            <button class="btn btn-primary" id="generatePlanBtn">
                             <i class="fas fa-magic"></i>
                             Generate Plan
                         </button>
+                            <button class="btn btn-outline-primary regenerate-btn" id="regeneratePlanBtn">
+                                <i class="fas fa-sync-alt"></i>
+                                Regenerate Plan
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Planner tab navigation similar to the reference image -->
+                    <div class="planner-tabs">
+                        <div class="planner-tab active">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Planner</span>
+                        </div>
+                        <div class="planner-tab">
+                            <i class="fas fa-star"></i>
+                            <span>Shortlisted Colleges</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Regenerate plan button (like in the reference image) -->
+                    <div class="regenerate-plan-banner">
+                        <div class="regenerate-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <span>REGENERATE PLAN</span>
                     </div>
                     
                     <div class="planner-content">
+                        <div class="plan-empty-state" id="planEmptyState">
                             <div class="plan-progress-card">
-                                <h3>Let's make a list of your dream jobs</h3>
-                                <p>Find companies that match your skills and interests</p>
-                                <button class="btn btn-primary btn-block">
-                                    Discover Jobs
+                                <h3>Let's make a personalized career plan</h3>
+                                <p>We'll analyze your skills, experiences, and goals to craft your adventure map</p>
+                                <button class="btn btn-primary btn-block" id="startPlanBtn">
+                                    Start Your Journey
                                 </button>
                             </div>
                             
                             <div class="plan-illustration">
                                 <img src="src/assets/images/job-building.svg" alt="Job Building Illustration">
+                            </div>
+                        </div>
+                        
+                        <!-- Career Plan Generation Form -->
+                        <div class="plan-generator-form" id="planGeneratorForm" style="display: none;">
+                            <div class="form-header">
+                                <h2>Career Adventure Planner</h2>
+                                <button type="button" class="close-form-btn" id="closePlanFormBtn">&times;</button>
+                            </div>
+                            
+                            <div class="form-content">
+                                <div class="egg-character-header">
+                                    <svg width="80" height="70" viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg">
+                                        <defs>
+                                            <linearGradient id="eggFormGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#FFF5DD"/>
+                                                <stop offset="100%" stop-color="#FFE8A3"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <!-- Egg character -->
+                                        <ellipse cx="40" cy="35" rx="18" ry="24" fill="url(#eggFormGradient)" stroke="#FFB84D" stroke-width="1.5"/>
+                                        <circle cx="33" cy="30" r="3" fill="#333"/>
+                                        <circle cx="47" cy="30" r="3" fill="#333"/>
+                                        <path d="M37,40 Q40,44 43,40" stroke="#333" stroke-width="2" fill="none"/>
+                                        <!-- Graduation cap -->
+                                        <rect x="28" y="20" width="24" height="4" fill="#334155"/>
+                                        <path d="M40,14 L50,20 L30,20 Z" fill="#334155"/>
+                                        <rect x="38" y="20" width="4" height="6" fill="#334155"/>
+                                        <circle cx="40" cy="12" r="2" fill="#FFB84D"/>
+                                    </svg>
+                                    <p class="form-intro-text">Tell us about your career dreams and challenges, and we'll create a personalized adventure map just for you!</p>
+                                </div>
+
+                                <div class="form-section">
+                                    <h3>Career Goals</h3>
+                                    <div class="form-group">
+                                        <label for="shortTermGoal">Short-term Goal (3-6 months)</label>
+                                        <input type="text" id="shortTermGoal" placeholder="e.g., Learn a new framework, Improve interview skills">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="longTermGoal">Long-term Goal (1-3 years)</label>
+                                        <input type="text" id="longTermGoal" placeholder="e.g., Become a senior developer, Change careers to UX design">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-section">
+                                    <h3>Dream Position</h3>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="dreamRole">Dream Role/Position</label>
+                                            <input type="text" id="dreamRole" placeholder="e.g., Senior Frontend Developer">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="dreamCompany">Dream Company/Environment (optional)</label>
+                                            <input type="text" id="dreamCompany" placeholder="e.g., Google, Remote startup">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-section">
+                                    <h3>Career Challenges & Preferences</h3>
+                                    <div class="form-group">
+                                        <label for="careerChallenges">Current Challenges or Obstacles</label>
+                                        <textarea id="careerChallenges" rows="3" placeholder="e.g., Lack of experience with certain technologies, networking difficulties"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="workPreferences">Work Preferences & Values</label>
+                                        <textarea id="workPreferences" rows="3" placeholder="e.g., Work-life balance, creative environment, opportunity for growth"></textarea>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-section">
+                                    <h3>Skills Assessment</h3>
+                                    <div class="skills-rating-container">
+                                        <div class="skill-rating-item">
+                                            <span class="skill-label">Technical Skills</span>
+                                            <div class="skill-rating">
+                                                <span class="rating-value" id="technicalRating">3</span>
+                                                <div class="rating-bar">
+                                                    <div class="rating-fill" style="width: 60%"></div>
+                                                </div>
+                                                <span class="rating-max">/5</span>
+                                            </div>
+                                        </div>
+                                        <div class="skill-rating-item">
+                                            <span class="skill-label">Interview Preparation</span>
+                                            <div class="skill-rating">
+                                                <span class="rating-value" id="interviewRating">2</span>
+                                                <div class="rating-bar">
+                                                    <div class="rating-fill" style="width: 40%"></div>
+                                                </div>
+                                                <span class="rating-max">/5</span>
+                                            </div>
+                                        </div>
+                                        <div class="skill-rating-item">
+                                            <span class="skill-label">Resume Readiness</span>
+                                            <div class="skill-rating">
+                                                <span class="rating-value" id="resumeRating">2</span>
+                                                <div class="rating-bar">
+                                                    <div class="rating-fill" style="width: 40%"></div>
+                                                </div>
+                                                <span class="rating-max">/5</span>
+                                            </div>
+                                        </div>
+                                        <div class="skill-rating-item">
+                                            <span class="skill-label">Job Search Activity</span>
+                                            <div class="skill-rating">
+                                                <span class="rating-value" id="jobSearchRating">1</span>
+                                                <div class="rating-bar">
+                                                    <div class="rating-fill" style="width: 20%"></div>
+                                                </div>
+                                                <span class="rating-max">/5</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="form-note">These ratings are based on your current progress and will help us tailor your plan.</p>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-outline" id="cancelPlanBtn">Cancel</button>
+                                    <button type="button" class="btn btn-primary" id="createPlanBtn">
+                                        <i class="fas fa-magic"></i> Create My Plan
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Loading State -->
+                        <div class="plan-loading" id="planLoading" style="display: none;">
+                            <div class="loading-animation">
+                                <svg width="180" height="180" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="pathGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#5C93ED"/>
+                                            <stop offset="100%" stop-color="#8AB4F8"/>
+                                        </linearGradient>
+                                        <linearGradient id="eggLoadingGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#FFF5DD"/>
+                                            <stop offset="100%" stop-color="#FFE8A3"/>
+                                        </linearGradient>
+                                        <linearGradient id="mountainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#E9F2FF"/>
+                                            <stop offset="100%" stop-color="#C7DEFF"/>
+                                        </linearGradient>
+                                    </defs>
+                                    
+                                    <!-- Background mountains -->
+                                    <path d="M0,140 L30,100 L60,130 L90,80 L120,110 L150,70 L180,120 L180,180 L0,180 Z" 
+                                          fill="url(#mountainGradient)" opacity="0.5"/>
+                                          
+                                    <!-- Mountain path -->
+                                    <path d="M10,140 Q40,100 70,120 Q100,140 130,80 Q160,20 180,40" 
+                                          stroke="url(#pathGradient)" 
+                                          stroke-width="4" 
+                                          fill="none" 
+                                          stroke-linecap="round"
+                                          stroke-dasharray="300"
+                                          stroke-dashoffset="300">
+                                        <animate attributeName="stroke-dashoffset" 
+                                                 from="300" 
+                                                 to="0" 
+                                                 dur="2s" 
+                                                 repeatCount="indefinite"/>
+                                    </path>
+                                    
+                                    <!-- Checkpoints with pulsing animation -->
+                                    <circle cx="10" cy="140" r="5" fill="#5C93ED">
+                                        <animate attributeName="r" values="5; 7; 5" dur="2s" repeatCount="indefinite"/>
+                                        <animate attributeName="opacity" values="1; 0.6; 1" dur="2s" repeatCount="indefinite"/>
+                                    </circle>
+                                    
+                                    <circle cx="70" cy="120" r="5" fill="#5C93ED">
+                                        <animate attributeName="r" values="5; 7; 5" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+                                        <animate attributeName="opacity" values="1; 0.6; 1" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+                                    </circle>
+                                    
+                                    <circle cx="130" cy="80" r="5" fill="#5C93ED">
+                                        <animate attributeName="r" values="5; 7; 5" dur="2s" repeatCount="indefinite" begin="1s"/>
+                                        <animate attributeName="opacity" values="1; 0.6; 1" dur="2s" repeatCount="indefinite" begin="1s"/>
+                                    </circle>
+                                    
+                                    <circle cx="180" cy="40" r="5" fill="#5C93ED">
+                                        <animate attributeName="r" values="5; 7; 5" dur="2s" repeatCount="indefinite" begin="1.5s"/>
+                                        <animate attributeName="opacity" values="1; 0.6; 1" dur="2s" repeatCount="indefinite" begin="1.5s"/>
+                                    </circle>
+                                    
+                                    <!-- Moving chick/egg -->
+                                    <g transform="translate(-20, -20)">
+                                        <animateMotion dur="2s" repeatCount="indefinite"
+                                                       path="M10,140 Q40,100 70,120 Q100,140 130,80 Q160,20 180,40">
+                                            <mpath xlink:href="#motionPath"/>
+                                        </animateMotion>
+                                        <ellipse cx="20" cy="20" rx="15" ry="18" fill="url(#eggLoadingGradient)" stroke="#FFB84D" stroke-width="1.5"/>
+                                        <circle cx="15" cy="17" r="2.5" fill="#333"/>
+                                        <circle cx="25" cy="17" r="2.5" fill="#333"/>
+                                        <path d="M17,23 Q20,27 23,23" stroke="#333" stroke-width="1.5" fill="none"/>
+                                        <path d="M10,12 Q15,7 20,12" stroke="#FF9D42" stroke-width="2" fill="none"/>
+                                    </g>
+                                    
+                                    <!-- Hidden path for animation -->
+                                    <path id="motionPath" d="M10,140 Q40,100 70,120 Q100,140 130,80 Q160,20 180,40" 
+                                          stroke="none" fill="none"/>
+                                </svg>
+                            </div>
+                            <h3>Mapping Your Career Adventure...</h3>
+                            <p>Our AI is analyzing your profile and creating a personalized plan</p>
+                            <div class="loading-tasks">
+                                <div class="loading-task">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Analyzing your skills and experience</span>
+                                </div>
+                                <div class="loading-task in-progress">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    <span>Identifying optimal career paths</span>
+                                </div>
+                                <div class="loading-task pending">
+                                    <i class="far fa-circle"></i>
+                                    <span>Creating your personalized adventure map</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Career Plan Display -->
+                        <div class="career-plan-container" id="careerPlanContainer" style="display: none;">
+                            <div class="plan-header">
+                                <h2 id="planTitle">Your Career Adventure Map</h2>
+                                <div class="plan-actions">
+                                    <button class="btn btn-outline" id="editPlanBtn">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn btn-outline" id="savePlanPDFBtn">
+                                        <i class="fas fa-download"></i> Save as PDF
+                                    </button>
+                                    <button class="btn btn-primary" id="sharePlanBtn">
+                                        <i class="fas fa-share-alt"></i> Share
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="plan-content">
+                                <div class="plan-summary">
+                                    <div class="summary-icon">
+                                        <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                                            <defs>
+                                                <linearGradient id="eggGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                    <stop offset="0%" stop-color="#FFF5DD"/>
+                                                    <stop offset="100%" stop-color="#FFE8A3"/>
+                                                </linearGradient>
+                                                <linearGradient id="mountainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                    <stop offset="0%" stop-color="#5C93ED"/>
+                                                    <stop offset="100%" stop-color="#8AB4F8"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <!-- Mountains background -->
+                                            <path d="M0,60 L20,30 L30,40 L40,20 L60,50 L80,30 L80,80 L0,80 Z" fill="url(#mountainGradient)" opacity="0.3"/>
+                                            <!-- Map path -->
+                                            <path d="M10,60 Q20,50 30,55 Q40,60 50,40 Q60,20 70,30" stroke="#5C93ED" stroke-width="2" fill="none" stroke-dasharray="3,3"/>
+                                            <!-- Egg/chick character -->
+                                            <ellipse cx="40" cy="35" rx="15" ry="20" fill="url(#eggGradient)" stroke="#FFB84D" stroke-width="1"/>
+                                            <circle cx="35" cy="30" r="2.5" fill="#333"/>
+                                            <circle cx="45" cy="30" r="2.5" fill="#333"/>
+                                            <path d="M37,38 Q40,42 43,38" stroke="#333" stroke-width="1.5" fill="none"/>
+                                            <!-- Small flag on path -->
+                                            <rect x="10" y="45" width="1.5" height="15" fill="#333"/>
+                                            <path d="M11,45 L18,48 L11,51 Z" fill="#FF5C5C"/>
+                                            <!-- Current position flag -->
+                                            <rect x="29" y="40" width="1.5" height="15" fill="#333"/>
+                                            <path d="M30,40 L37,43 L30,46 Z" fill="#5C93ED"/>
+                                            <!-- Goal flag -->
+                                            <rect x="69" y="15" width="1.5" height="15" fill="#333"/>
+                                            <path d="M70,15 L77,18 L70,21 Z" fill="#80D25B"/>
+                                        </svg>
+                                    </div>
+                                    <div class="summary-content">
+                                        <h3 id="planSummaryTitle">Your Next Software Development Adventure</h3>
+                                        <p id="planSummaryText">Based on your skills and goals, we've crafted a personalized plan to guide your career journey from Junior Developer to Senior Software Engineer.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="plan-sections">
+                                    <div class="plan-section" id="shortTermSection">
+                                        <div class="section-header">
+                                            <div class="section-icon">
+                                                <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                                                    <circle cx="20" cy="20" r="18" fill="#F3F4F6" stroke="#5C93ED" stroke-width="2"/>
+                                                    <path d="M20,10 L20,20 L28,25" stroke="#5C93ED" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                                                </svg>
+                                            </div>
+                                            <h3>Short-term Goals (3-6 months)</h3>
+                                        </div>
+                                        <div class="section-content">
+                                            <ul class="plan-goals-list" id="shortTermGoalsList">
+                                                <!-- Short-term goals will be inserted here -->
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="plan-section" id="midTermSection">
+                                        <div class="section-header">
+                                            <div class="section-icon">
+                                                <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                                                    <rect x="5" y="10" width="30" height="20" rx="2" fill="#F3F4F6" stroke="#5C93ED" stroke-width="2"/>
+                                                    <path d="M12,15 L28,15 M12,20 L20,20 M12,25 L24,25" stroke="#5C93ED" stroke-width="2" stroke-linecap="round"/>
+                                                </svg>
+                                            </div>
+                                            <h3>Mid-term Goals (6-12 months)</h3>
+                                        </div>
+                                        <div class="section-content">
+                                            <ul class="plan-goals-list" id="midTermGoalsList">
+                                                <!-- Mid-term goals will be inserted here -->
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="plan-section" id="longTermSection">
+                                        <div class="section-header">
+                                            <div class="section-icon">
+                                                <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M20,5 L35,30 L5,30 Z" fill="#F3F4F6" stroke="#5C93ED" stroke-width="2"/>
+                                                    <circle cx="20" cy="15" r="3" fill="#5C93ED"/>
+                                                </svg>
+                                            </div>
+                                            <h3>Long-term Goals (1-3 years)</h3>
+                                        </div>
+                                        <div class="section-content">
+                                            <ul class="plan-goals-list" id="longTermGoalsList">
+                                                <!-- Long-term goals will be inserted here -->
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="plan-section" id="skillsGapSection">
+                                        <div class="section-header">
+                                            <div class="section-icon">
+                                                <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                                                    <circle cx="20" cy="20" r="15" fill="#F3F4F6" stroke="#5C93ED" stroke-width="2"/>
+                                                    <path d="M15,15 L25,25 M25,15 L15,25" stroke="#5C93ED" stroke-width="2" stroke-linecap="round"/>
+                                                </svg>
+                                            </div>
+                                            <h3>Skills Gap Analysis</h3>
+                                        </div>
+                                        <div class="section-content">
+                                            <div class="skills-gap-chart">
+                                                <canvas id="skillsGapChart" width="500" height="200"></canvas>
+                                            </div>
+                                            <div class="skills-gap-recommendations" id="skillsGapRecommendations">
+                                                <!-- Skills gap recommendations will be inserted here -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="plan-section" id="actionItemsSection">
+                                        <div class="section-header">
+                                            <div class="section-icon">
+                                                <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                                                    <rect x="8" y="8" width="24" height="24" rx="2" fill="#F3F4F6" stroke="#5C93ED" stroke-width="2"/>
+                                                    <path d="M13,17 L16,21 L27,14" stroke="#5C93ED" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                                                </svg>
+                                            </div>
+                                            <h3>Action Items</h3>
+                                        </div>
+                                        <div class="section-content">
+                                            <div class="action-items" id="actionItemsList">
+                                                <!-- Action items will be inserted here -->
+                                            </div>
+                                            <button class="btn btn-outline" id="addToTodosBtn">
+                                                <i class="fas fa-plus"></i> Add to My Todos
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="plan-section" id="resourcesSection">
+                                        <div class="section-header">
+                                            <div class="section-icon">
+                                                <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M10,10 L30,10 L30,30 L10,30 Z" fill="#F3F4F6" stroke="#5C93ED" stroke-width="2"/>
+                                                    <path d="M15,15 L25,15 M15,20 L25,20 M15,25 L25,25" stroke="#5C93ED" stroke-width="1.5" stroke-linecap="round"/>
+                                                </svg>
+                                            </div>
+                                            <h3>Recommended Resources</h3>
+                                        </div>
+                                        <div class="section-content">
+                                            <div class="resources-list" id="resourcesList">
+                                                <!-- Resources will be inserted here -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="plan-adventure-map">
+                                    <h3>Your Career Adventure Map</h3>
+                                    <div class="adventure-map-container">
+                                        <svg width="800" height="300" viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" id="careerPathMap">
+                                            <defs>
+                                                <linearGradient id="mapGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                    <stop offset="0%" stop-color="#5C93ED"/>
+                                                    <stop offset="100%" stop-color="#8AB4F8"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <!-- Background elements -->
+                                            <rect x="0" y="0" width="800" height="300" fill="#F8FAFC" rx="8"/>
+                                            
+                                            <!-- Mountains -->
+                                            <path d="M0,250 L50,180 L80,220 L120,150 L180,220 L250,120 L300,180 L350,100 L400,150 L450,80 L500,150 L550,60 L600,150 L650,100 L700,180 L750,120 L800,200 L800,300 L0,300 Z" fill="#EBF2FD"/>
+                                            
+                                            <!-- Path -->
+                                            <path d="M50,250 Q100,230 150,250 Q200,270 250,230 Q300,190 350,210 Q400,230 450,180 Q500,130 550,150 Q600,170 650,120 Q700,70 750,100" 
+                                                  stroke="url(#mapGradient)" 
+                                                  stroke-width="4" 
+                                                  fill="none" 
+                                                  stroke-linecap="round"/>
+                                            
+                                            <!-- Start point -->
+                                            <circle cx="50" cy="250" r="8" fill="#5C93ED"/>
+                                            <text x="50" y="280" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">Now</text>
+                                            
+                                            <!-- Path points will be dynamically added here -->
+                                            
+                                            <!-- Current position -->
+                                            <g id="currentPositionMarker">
+                                                <circle cx="50" cy="250" r="10" fill="#FFF5DD" stroke="#FFB84D" stroke-width="2"/>
+                                                <circle cx="45" cy="247" r="2" fill="#333"/>
+                                                <circle cx="55" cy="247" r="2" fill="#333"/>
+                                                <path d="M47,253 Q50,257 53,253" stroke="#333" stroke-width="1.5" fill="none"/>
+                                            </g>
+                                            
+                                            <!-- End goal -->
+                                            <circle cx="750" cy="100" r="8" fill="#80D25B"/>
+                                            <text x="750" y="85" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">Goal</text>
+                                            
+                                            <!-- Legend -->
+                                            <rect x="620" y="20" width="160" height="60" rx="4" fill="white" stroke="#E5E7EB" stroke-width="1"/>
+                                            <text x="640" y="40" font-family="Inter, sans-serif" font-size="12" fill="#333">Current Position</text>
+                                            <circle cx="630" cy="37" r="6" fill="#FFF5DD" stroke="#FFB84D" stroke-width="1.5"/>
+                                            
+                                            <text x="640" y="60" font-family="Inter, sans-serif" font-size="12" fill="#333">Milestone</text>
+                                            <circle cx="630" cy="57" r="6" fill="#5C93ED"/>
+                                            
+                                            <text x="640" y="80" font-family="Inter, sans-serif" font-size="12" fill="#333">Career Goal</text>
+                                            <circle cx="630" cy="77" r="6" fill="#80D25B"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- After the career plan container, but before the end of planner-content, I'll add a deadlines section -->
+                        <div class="career-deadlines-container" id="careerDeadlinesContainer">
+                            <h3 class="section-title">Career Deadlines</h3>
+                            <div class="deadlines-list">
+                                <div class="deadline-date-card">
+                                    <div class="date-number">5</div>
+                                    <div class="date-month">Jan, Sunday</div>
+                                </div>
+                                <div class="deadline-details">
+                                    <div class="deadline-checkbox">
+                                        <input type="checkbox" id="deadline-1">
+                                        <label for="deadline-1"></label>
+                                    </div>
+                                    <div class="deadline-info">
+                                        <div class="deadline-icon art-icon">
+                                            <i class="fas fa-palette"></i>
+                                        </div>
+                                        <div class="deadline-title">UX Design Certification Deadline</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="deadlines-list">
+                                <div class="deadline-date-card">
+                                    <div class="date-number">31</div>
+                                    <div class="date-month">Jul, Thursday</div>
+                                </div>
+                                <div class="deadline-details">
+                                    <div class="deadline-checkbox">
+                                        <input type="checkbox" id="deadline-2">
+                                        <label for="deadline-2"></label>
+                                    </div>
+                                    <div class="deadline-info">
+                                        <div class="deadline-icon mountain-icon">
+                                            <i class="fas fa-mountain"></i>
+                                        </div>
+                                        <div class="deadline-title">Frontend Developer Portfolio Completion</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="deadlines-list">
+                                <div class="deadline-date-card">
+                                    <div class="date-number">14</div>
+                                    <div class="date-month">Aug, Friday</div>
+                                </div>
+                                <div class="deadline-details">
+                                    <div class="deadline-checkbox">
+                                        <input type="checkbox" id="deadline-3">
+                                        <label for="deadline-3"></label>
+                                    </div>
+                                    <div class="deadline-info">
+                                        <div class="deadline-icon document-icon">
+                                            <i class="fas fa-file-alt"></i>
+                                        </div>
+                                        <div class="deadline-title">Technical Resume Update Draft 1</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="deadlines-list">
+                                <div class="deadline-date-card">
+                                    <div class="date-number">6</div>
+                                    <div class="date-month">Nov, Thursday</div>
+                                </div>
+                                <div class="deadline-details">
+                                    <div class="deadline-checkbox">
+                                        <input type="checkbox" id="deadline-4">
+                                        <label for="deadline-4"></label>
+                                    </div>
+                                    <div class="deadline-info">
+                                        <div class="deadline-icon document-icon">
+                                            <i class="fas fa-file-alt"></i>
+                                        </div>
+                                        <div class="deadline-title">Technical Resume Update Draft 2</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="deadlines-list">
+                                <div class="deadline-date-card">
+                                    <div class="date-number">10</div>
+                                    <div class="date-month">Jan, Saturday</div>
+                                </div>
+                                <div class="deadline-details">
+                                    <div class="deadline-checkbox">
+                                        <input type="checkbox" id="deadline-5">
+                                        <label for="deadline-5"></label>
+                                    </div>
+                                    <div class="deadline-info">
+                                        <div class="deadline-icon document-icon">
+                                            <i class="fas fa-file-alt"></i>
+                                        </div>
+                                        <div class="deadline-title">Technical Resume Update Draft 3</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="deadlines-list">
+                                <div class="deadline-date-card">
+                                    <div class="date-number">30</div>
+                                    <div class="date-month">Jan, Friday</div>
+                                </div>
+                                <div class="deadline-details">
+                                    <div class="deadline-checkbox">
+                                        <input type="checkbox" id="deadline-6">
+                                        <label for="deadline-6"></label>
+                                    </div>
+                                    <div class="deadline-info">
+                                        <div class="deadline-icon document-icon">
+                                            <i class="fas fa-file-alt"></i>
+                                        </div>
+                                        <div class="deadline-title">Technical Resume Update Draft 4</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="deadlines-list">
+                                <div class="deadline-date-card">
+                                    <div class="date-number">1</div>
+                                    <div class="date-month">Feb, Sunday</div>
+                                </div>
+                                <div class="deadline-details">
+                                    <div class="deadline-checkbox">
+                                        <input type="checkbox" id="deadline-7">
+                                        <label for="deadline-7"></label>
+                                    </div>
+                                    <div class="deadline-info">
+                                        <div class="deadline-icon document-icon">
+                                            <i class="fas fa-briefcase"></i>
+                                        </div>
+                                        <div class="deadline-title">Job Application Deadline</div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1187,1537 +1795,6 @@
     <script src="src/js/app.js"></script>
     <script src="src/js/statusChart.js"></script>
     <script src="src/js/resume_handler.js"></script>
-    
-    <script>
-        // Status chart UI functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            console.log("DOM fully loaded");
-            
-            // Load user profile information
-            loadUserProfileInfo();
-            
-            // Load todos from the JSON file
-            fetchTodos();
-            
-            // Set up event listener for "View all deadlines" link
-            document.getElementById('view-all-deadlines').addEventListener('click', function(e) {
-                e.preventDefault();
-                // Scroll to deadlines section
-                document.querySelector('.upcoming-deadlines').scrollIntoView({ behavior: 'smooth' });
-            });
-            
-            const updateStatusBtn = document.getElementById('updateStatusBtn');
-            const refreshChartBtn = document.getElementById('refreshChartBtn');
-            const closeStatusForm = document.getElementById('closeStatusForm');
-            const saveRatingsBtn = document.getElementById('saveRatingsBtn');
-            const statusRatingsForm = document.getElementById('statusRatingsForm');
-            
-            // Add event listener for refresh button
-            if (refreshChartBtn) {
-                refreshChartBtn.addEventListener('click', function() {
-                    refreshChart();
-                });
-            }
-            
-            // Make sliders update their values in real-time
-            const sliders = document.querySelectorAll('.status-rating-slider');
-            let chartInstance = null;
-            
-            sliders.forEach(slider => {
-                const category = slider.dataset.category;
-                const displayEl = document.getElementById(`${category}Rating`);
-                
-                slider.addEventListener('input', function() {
-                    if (displayEl) {
-                        displayEl.textContent = this.value;
-                    }
-                    
-                    // Update chart data when slider values change
-                    if (chartInstance) {
-                        const index = {
-                            'technicalSkills': 0,
-                            'interviewPreparation': 1,
-                            'resumeReadiness': 2,
-                            'jobSearchActivity': 3
-                        }[category];
-                        
-                        if (index !== undefined) {
-                            chartInstance.data.datasets[0].data[index] = parseInt(this.value);
-                            chartInstance.update();
-                            
-                            // Update summary values
-                            const summaryItems = document.querySelectorAll('.status-summary-item');
-                            if (summaryItems[index]) {
-                                const valueElement = summaryItems[index].querySelector('.status-summary-value');
-                                if (valueElement) {
-                                    valueElement.textContent = `${this.value}/10`;
-                                }
-                            }
-                        }
-                    }
-                });
-            });
-            
-            // Load user status data from backend
-            loadUserStatusData();
-            
-            function loadUserStatusData() {
-                // First try to load from the file system
-                fetch('users/user1/progress/ratings.json')
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error(`Failed to fetch ratings.json: ${response.status}`);
-                        }
-                        return response.json();
-                    })
-                    .then(data => {
-                        console.log('Successfully loaded ratings from direct fetch:', data);
-                        initializeChart(data);
-                    })
-                    .catch(error => {
-                        console.error('Error loading status data from direct fetch:', error);
-                        
-                        // Fallback to using the loadUserStatusRatings helper function
-                        if (typeof loadUserStatusRatings === 'function') {
-                            return loadUserStatusRatings()
-                                .then(data => {
-                                    console.log('Successfully loaded ratings from loadUserStatusRatings():', data);
-                                    initializeChart(data);
-                                })
-                                .catch(err => {
-                                    console.error('Failed to load data from loadUserStatusRatings():', err);
-                                    
-                                    // Ultimate fallback data if all else fails
-                                    const fallbackData = {
-                                        userId: 'user1',
-                                        technicalSkills: 3,
-                                        interviewPreparation: 2,
-                                        resumeReadiness: 2,
-                                        jobSearchActivity: 1,
-                                        lastUpdated: new Date().toISOString()
-                                    };
-                                    
-                                    initializeChart(fallbackData);
-                                });
-                        } else {
-                            // Ultimate fallback data if all else fails
-                            const fallbackData = {
-                                userId: 'user1',
-                                technicalSkills: 3,
-                                interviewPreparation: 2,
-                                resumeReadiness: 2,
-                                jobSearchActivity: 1,
-                                lastUpdated: new Date().toISOString()
-                            };
-                            
-                            initializeChart(fallbackData);
-                        }
-                    });
-            }
-            
-            function initializeChart(statusData) {
-                // Make sure Chart is defined and wait for DOM to be ready
-                if (typeof Chart === 'undefined') {
-                    console.error('Chart.js not loaded properly');
-                    
-                    // Use fallback if available
-                    if (typeof renderFallbackRadarChart === 'function') {
-                        console.log('Using fallback chart renderer');
-                        renderFallbackRadarChart('userStatusChart', statusData);
-                    } else {
-                        console.error('Fallback chart renderer not available');
-                    }
-                    return;
-                }
-                
-                console.log('Chart.js loaded successfully, data:', statusData);
-                
-                // Get the canvas element
-                const canvas = document.getElementById('userStatusChart');
-                if (!canvas) {
-                    console.error('Canvas element not found');
-                    return;
-                }
-                
-                // Check if chart instance already exists and destroy it
-                if (window.chartInstance) {
-                    window.chartInstance.destroy();
-                }
-                
-                try {
-                    const ctx = canvas.getContext('2d');
-                    
-                    // Create new chart instance
-                    window.chartInstance = new Chart(ctx, {
-                        type: 'radar',
-                        data: {
-                            labels: [
-                                'Technical Skills', 
-                                'Interview Preparation', 
-                                'Resume Readiness', 
-                                'Job Search Activity'
-                            ],
-                            datasets: [{
-                                label: 'Your Skills',
-                                data: [
-                                    statusData.technicalSkills, 
-                                    statusData.interviewPreparation, 
-                                    statusData.resumeReadiness, 
-                                    statusData.jobSearchActivity
-                                ],
-                                backgroundColor: 'rgba(92, 147, 237, 0.2)',
-                                borderColor: 'rgba(92, 147, 237, 1)',
-                                borderWidth: 2,
-                                pointBackgroundColor: 'rgba(92, 147, 237, 1)',
-                                pointBorderColor: '#fff',
-                                pointHoverBackgroundColor: '#fff',
-                                pointHoverBorderColor: 'rgba(92, 147, 237, 1)'
-                            }]
-                        },
-                        options: {
-                            plugins: {
-                                legend: {
-                                    display: false
-                                },
-                                title: {
-                                    display: false
-                                }
-                            },
-                            scales: {
-                                r: {
-                                    angleLines: {
-                                        display: true
-                                    },
-                                    suggestedMin: 0,
-                                    suggestedMax: 10,
-                                    ticks: {
-                                        stepSize: 2,
-                                        backdropColor: 'transparent'
-                                    },
-                                    pointLabels: {
-                                        font: {
-                                            size: 12
-                                        }
-                                    }
-                                }
-                            },
-                            responsive: true,
-                            maintainAspectRatio: false
-                        }
-                    });
-                    
-                    console.log('Chart initialized successfully');
-                    
-                    // Update form sliders to match the loaded data
-                    document.getElementById('technicalSkillsSlider').value = statusData.technicalSkills;
-                    document.getElementById('technicalSkillsRating').textContent = statusData.technicalSkills;
-                    
-                    document.getElementById('interviewPrepSlider').value = statusData.interviewPreparation;
-                    document.getElementById('interviewPreparationRating').textContent = statusData.interviewPreparation;
-                    
-                    document.getElementById('resumeReadinessSlider').value = statusData.resumeReadiness;
-                    document.getElementById('resumeReadinessRating').textContent = statusData.resumeReadiness;
-                    
-                    document.getElementById('jobSearchSlider').value = statusData.jobSearchActivity;
-                    document.getElementById('jobSearchActivityRating').textContent = statusData.jobSearchActivity;
-                    
-                    // Update summary values
-                    const summaryItems = document.querySelectorAll('.status-summary-item');
-                    summaryItems[0].querySelector('.status-summary-value').textContent = `${statusData.technicalSkills}/10`;
-                    summaryItems[1].querySelector('.status-summary-value').textContent = `${statusData.interviewPreparation}/10`;
-                    summaryItems[2].querySelector('.status-summary-value').textContent = `${statusData.resumeReadiness}/10`;
-                    summaryItems[3].querySelector('.status-summary-value').textContent = `${statusData.jobSearchActivity}/10`;
-                    
-                } catch (error) {
-                    console.error('Error initializing chart:', error);
-                    
-                    // Try fallback if Chart.js initialization fails
-                    if (typeof renderFallbackRadarChart === 'function') {
-                        console.log('Using fallback after Chart.js error');
-                        renderFallbackRadarChart('userStatusChart', statusData);
-                    }
-                }
-            }
-            
-            // Show the status ratings form
-            if (updateStatusBtn) {
-                updateStatusBtn.addEventListener('click', function() {
-                    statusRatingsForm.classList.add('active');
-                });
-            }
-            
-            // Hide the status ratings form
-            if (closeStatusForm) {
-                closeStatusForm.addEventListener('click', function() {
-                    statusRatingsForm.classList.remove('active');
-                });
-            }
-            
-            // Handle form submission
-            if (saveRatingsBtn) {
-                saveRatingsBtn.addEventListener('click', function() {
-                    statusRatingsForm.classList.remove('active');
-                    
-                    // Get current values from sliders
-                    const currentValues = {
-                        userId: 'user1',
-                        technicalSkills: parseInt(document.getElementById('technicalSkillsSlider').value),
-                        interviewPreparation: parseInt(document.getElementById('interviewPrepSlider').value),
-                        resumeReadiness: parseInt(document.getElementById('resumeReadinessSlider').value),
-                        jobSearchActivity: parseInt(document.getElementById('jobSearchSlider').value),
-                        lastUpdated: new Date().toISOString()
-                    };
-                    
-                    // Save status ratings to backend
-                    saveUserStatusRatings(currentValues)
-                        .then(updatedData => {
-                            console.log('Status ratings updated successfully:', updatedData);
-                            
-                            // Update the chart with the saved data
-                            if (chartInstance) {
-                                chartInstance.data.datasets[0].data = [
-                                    updatedData.technicalSkills,
-                                    updatedData.interviewPreparation,
-                                    updatedData.resumeReadiness,
-                                    updatedData.jobSearchActivity
-                                ];
-                                chartInstance.update();
-                            }
-
-                            // Update summary values
-                            const summaryItems = document.querySelectorAll('.status-summary-item');
-                            summaryItems[0].querySelector('.status-summary-value').textContent = `${updatedData.technicalSkills}/10`;
-                            summaryItems[1].querySelector('.status-summary-value').textContent = `${updatedData.interviewPreparation}/10`;
-                            summaryItems[2].querySelector('.status-summary-value').textContent = `${updatedData.resumeReadiness}/10`;
-                            summaryItems[3].querySelector('.status-summary-value').textContent = `${updatedData.jobSearchActivity}/10`;
-                            
-                            // Show success message
-                            const toast = document.createElement('div');
-                            toast.className = 'toast success-toast';
-                            toast.textContent = 'Your job readiness status has been updated!';
-                            document.body.appendChild(toast);
-                            
-                            setTimeout(() => {
-                                toast.classList.add('show');
-                            }, 100);
-                            
-                            setTimeout(() => {
-                                toast.classList.remove('show');
-                                setTimeout(() => {
-                                    document.body.removeChild(toast);
-                                }, 300);
-                            }, 3000);
-                        })
-                        .catch(error => {
-                            console.error('Error saving status ratings:', error);
-                            
-                            // Display error message
-                            const toast = document.createElement('div');
-                            toast.className = 'toast error-toast';
-                            toast.textContent = 'Failed to save your status. Please try again later.';
-                            document.body.appendChild(toast);
-                            
-                            setTimeout(() => {
-                                toast.classList.add('show');
-                            }, 100);
-                            
-                            setTimeout(() => {
-                                toast.classList.remove('show');
-                                setTimeout(() => {
-                                    document.body.removeChild(toast);
-                                }, 300);
-                            }, 3000);
-                        });
-                });
-            }
-        });
-        
-        // Load user profile info from backend
-        function loadUserProfileInfo() {
-            loadUserProfile()
-                .then(profileData => {
-                    // Update user name in header
-                    const userNameElement = document.querySelector('.user-name');
-                    if (userNameElement) {
-                        userNameElement.textContent = profileData.fullName.split(' ')[0]; // First name only
-                    }
-                    
-                    // Update welcome message
-                    const welcomeMessage = document.querySelector('.user-profile h3');
-                    if (welcomeMessage) {
-                        welcomeMessage.textContent = `Welcome, ${profileData.fullName.split(' ')[0]}`;
-                    }
-                })
-                .catch(error => {
-                    console.error('Error loading profile data:', error);
-                });
-        }
-        
-        // Save user status ratings to backend
-        function saveUserStatusRatings(statusData) {
-            // Create a downloadable JSON file in the correct location
-            const jsonData = JSON.stringify(statusData, null, 2);
-            const blob = new Blob([jsonData], {type: 'application/json'});
-            const url = URL.createObjectURL(blob);
-            
-            // Create a downloadable link for the ratings.json file
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'ratings.json';
-            a.style.display = 'none';
-            document.body.appendChild(a);
-            a.click();
-            
-            // Log the update operation
-            console.log('Status ratings updated:', statusData);
-            
-            // Update cache immediately
-            if (typeof dataCache !== 'undefined') {
-                dataCache.statusRatings = statusData;
-            }
-            
-            // Update UI elements with new values
-            const summaryItems = document.querySelectorAll('.status-summary-item');
-            summaryItems[0].querySelector('.status-summary-value').textContent = `${statusData.technicalSkills}/10`;
-            summaryItems[1].querySelector('.status-summary-value').textContent = `${statusData.interviewPreparation}/10`;
-            summaryItems[2].querySelector('.status-summary-value').textContent = `${statusData.resumeReadiness}/10`;
-            summaryItems[3].querySelector('.status-summary-value').textContent = `${statusData.jobSearchActivity}/10`;
-            
-            // Also update the chart with the new data
-            if (window.chartInstance) {
-                window.chartInstance.data.datasets[0].data = [
-                    statusData.technicalSkills,
-                    statusData.interviewPreparation,
-                    statusData.resumeReadiness,
-                    statusData.jobSearchActivity
-                ];
-                window.chartInstance.update();
-            }
-            
-            // Show success message
-            const toast = document.createElement('div');
-            toast.className = 'toast success-toast';
-            toast.textContent = 'Your job readiness status has been updated!';
-            document.body.appendChild(toast);
-            
-            setTimeout(() => {
-                toast.classList.add('show');
-            }, 100);
-            
-            setTimeout(() => {
-                toast.classList.remove('show');
-                setTimeout(() => {
-                    document.body.removeChild(toast);
-                }, 300);
-            }, 3000);
-            
-            // Return a promise that resolves with the updated data
-            return Promise.resolve(statusData);
-        }
-        
-        // Create a downloadable file with the data for testing/demo purposes
-        function createDownloadableFile(data, filename) {
-            const dataStr = JSON.stringify(data, null, 2);
-            const dataBlob = new Blob([dataStr], { type: 'application/json' });
-            const url = URL.createObjectURL(dataBlob);
-            
-            // Create a temporary link and trigger download
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename || 'data.json';
-            document.body.appendChild(a);
-            a.click();
-            
-            // Clean up
-            setTimeout(() => {
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-            }, 100);
-            
-            console.log(`Data saved and downloadable as ${filename}:`);
-            console.log(dataStr);
-            
-            return url;
-        }
-        
-        // Function to refresh the chart with latest data from backend
-        function refreshChart() {
-            // Show visual indication that refresh is happening
-            const refreshBtn = document.getElementById('refreshChartBtn');
-            if (refreshBtn) {
-                refreshBtn.classList.add('refreshing');
-                refreshBtn.disabled = true;
-            }
-            
-            // Force clear any data cache
-            if (typeof clearDataCache === 'function') {
-                clearDataCache();
-            }
-            
-            // Load fresh data from backend
-            fetch('users/user1/progress/ratings.json?t=' + new Date().getTime())
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error(`Failed to fetch ratings.json: ${response.status}`);
-                    }
-                    return response.json();
-                })
-                .then(data => {
-                    console.log('Successfully loaded fresh ratings:', data);
-                    
-                    // Update the chart with fresh data
-                    if (window.chartInstance) {
-                        window.chartInstance.data.datasets[0].data = [
-                            data.technicalSkills,
-                            data.interviewPreparation,
-                            data.resumeReadiness,
-                            data.jobSearchActivity
-                        ];
-                        window.chartInstance.update();
-                        
-                        // Update summary values
-                        const summaryItems = document.querySelectorAll('.status-summary-item');
-                        summaryItems[0].querySelector('.status-summary-value').textContent = `${data.technicalSkills}/10`;
-                        summaryItems[1].querySelector('.status-summary-value').textContent = `${data.interviewPreparation}/10`;
-                        summaryItems[2].querySelector('.status-summary-value').textContent = `${data.resumeReadiness}/10`;
-                        summaryItems[3].querySelector('.status-summary-value').textContent = `${data.jobSearchActivity}/10`;
-                        
-                        // Update form sliders to match the refreshed data
-                        document.getElementById('technicalSkillsSlider').value = data.technicalSkills;
-                        document.getElementById('technicalSkillsRating').textContent = data.technicalSkills;
-                        
-                        document.getElementById('interviewPrepSlider').value = data.interviewPreparation;
-                        document.getElementById('interviewPreparationRating').textContent = data.interviewPreparation;
-                        
-                        document.getElementById('resumeReadinessSlider').value = data.resumeReadiness;
-                        document.getElementById('resumeReadinessRating').textContent = data.resumeReadiness;
-                        
-                        document.getElementById('jobSearchSlider').value = data.jobSearchActivity;
-                        document.getElementById('jobSearchActivityRating').textContent = data.jobSearchActivity;
-                    } else {
-                        // If no chart instance exists, initialize it
-                        initializeChart(data);
-                    }
-                    
-                    // Show success toast
-                    const toast = document.createElement('div');
-                    toast.className = 'toast info-toast';
-                    toast.textContent = 'Chart refreshed with latest data';
-                    document.body.appendChild(toast);
-                    
-                    setTimeout(() => {
-                        toast.classList.add('show');
-                    }, 100);
-                    
-                    setTimeout(() => {
-                        toast.classList.remove('show');
-                        setTimeout(() => {
-                            document.body.removeChild(toast);
-                        }, 300);
-                    }, 3000);
-                })
-                .catch(error => {
-                    console.error('Error refreshing chart:', error);
-                    
-                    // Show error toast
-                    const toast = document.createElement('div');
-                    toast.className = 'toast error-toast';
-                    toast.textContent = 'Failed to refresh chart. Please try again.';
-                    document.body.appendChild(toast);
-                    
-                    setTimeout(() => {
-                        toast.classList.add('show');
-                    }, 100);
-                    
-                    setTimeout(() => {
-                        toast.classList.remove('show');
-                        setTimeout(() => {
-                            document.body.removeChild(toast);
-                        }, 300);
-                    }, 3000);
-                })
-                .finally(() => {
-                    // Remove refreshing indicator
-                    if (refreshBtn) {
-                        setTimeout(() => {
-                            refreshBtn.classList.remove('refreshing');
-                            refreshBtn.disabled = false;
-                        }, 1000);
-                    }
-                });
-        }
-    </script>
-    
-    <!-- ToDos Manager Script -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Load todos from the JSON file
-            fetchTodos();
-            
-            // Set up event listener for "View all deadlines" link
-            document.getElementById('view-all-deadlines').addEventListener('click', function(e) {
-                e.preventDefault();
-                // Scroll to deadlines section
-                document.querySelector('.upcoming-deadlines').scrollIntoView({ behavior: 'smooth' });
-            });
-        });
-        
-        // Fetch todos from the user's progress folder
-        function fetchTodos() {
-            loadUserTodos()
-                .then(data => {
-                    if (data && data.todos && data.todos.length > 0) {
-                        displayTodos(data.todos);
-                    } else {
-                        showEmptyState();
-                    }
-                })
-                .catch(error => {
-                    console.error('Error fetching todos:', error);
-                    showEmptyState();
-                });
-        }
-        
-        // Display todos in both sidebar and main deadlines sections
-        function displayTodos(todos) {
-            // Sort todos by deadline (nearest first)
-            todos.sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
-            
-            // Update main deadlines container
-            const deadlinesContainer = document.getElementById('deadlines-container');
-            deadlinesContainer.innerHTML = ''; // Clear container
-            
-            todos.forEach(todo => {
-                const deadlineCard = createDeadlineCard(todo);
-                deadlinesContainer.appendChild(deadlineCard);
-            });
-            
-            // Update sidebar deadlines container (show only first 3)
-            const sidebarDeadlinesContainer = document.getElementById('sidebar-deadlines-container');
-            sidebarDeadlinesContainer.innerHTML = ''; // Clear container
-            
-            todos.slice(0, 3).forEach(todo => {
-                const deadlineItem = createSidebarDeadlineItem(todo);
-                sidebarDeadlinesContainer.appendChild(deadlineItem);
-            });
-        }
-        
-        // Create a deadline card for the main deadlines section
-        function createDeadlineCard(todo) {
-            const deadlineCard = document.createElement('div');
-            deadlineCard.className = 'deadline-card';
-            deadlineCard.dataset.id = todo.id;
-            
-            const deadlineDate = new Date(todo.deadline);
-            
-            deadlineCard.innerHTML = `
-                <div class="deadline-icon">
-                    <i class="fas fa-${todo.icon || 'calendar-check'}"></i>
-                </div>
-                <div class="deadline-content">
-                    <h3>${todo.title}</h3>
-                    <button class="btn btn-primary" onclick="window.location.href='${todo.actionUrl || '#'}'">
-                        ${todo.actionText || 'View'}
-                    </button>
-                </div>
-            `;
-            
-            return deadlineCard;
-        }
-        
-        // Create a deadline item for the sidebar
-        function createSidebarDeadlineItem(todo) {
-            const deadlineItem = document.createElement('div');
-            deadlineItem.className = 'deadline-item';
-            deadlineItem.dataset.id = todo.id;
-            
-            const deadlineDate = new Date(todo.deadline);
-            const formattedDate = formatDeadlineDate(deadlineDate);
-            
-            deadlineItem.innerHTML = `
-                <div class="deadline-date">
-                    <i class="fas fa-calendar-alt"></i>
-                    <span>${formattedDate}</span>
-                </div>
-                <p>${todo.title}</p>
-            `;
-            
-            return deadlineItem;
-        }
-        
-        // Format the deadline date in a human-readable format
-        function formatDeadlineDate(date) {
-            const now = new Date();
-            const tomorrow = new Date(now);
-            tomorrow.setDate(now.getDate() + 1);
-            
-            // Check if deadline is today
-            if (date.toDateString() === now.toDateString()) {
-                return 'Today';
-            }
-            
-            // Check if deadline is tomorrow
-            if (date.toDateString() === tomorrow.toDateString()) {
-                return 'Tomorrow';
-            }
-            
-            // For other dates, return month day format (e.g., "May 10")
-            const options = { month: 'short', day: 'numeric' };
-            return date.toLocaleDateString('en-US', options);
-        }
-        
-        // Show empty state when no todos are available
-        function showEmptyState() {
-            const deadlinesContainer = document.getElementById('deadlines-container');
-            deadlinesContainer.innerHTML = ''; // Clear container
-            
-            const emptyState = document.getElementById('no-deadlines');
-            emptyState.style.display = 'flex';
-            
-            const sidebarDeadlinesContainer = document.getElementById('sidebar-deadlines-container');
-            sidebarDeadlinesContainer.innerHTML = '<p class="no-deadlines-message">No upcoming deadlines</p>';
-        }
-    </script>
-    
-    <!-- Resume Builder Script -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Cache DOM elements
-            const uploadResumeOption = document.getElementById('uploadResumeOption');
-            const resumeFileInput = document.getElementById('resumeFileInput');
-            const resumeParserSection = document.getElementById('resumeParserSection');
-            const parsedResumeContainer = document.getElementById('parsedResumeContainer');
-            const parsedExperiencesList = document.getElementById('parsedExperiencesList');
-            const parserProgressBar = document.getElementById('parserProgressBar');
-            const parserStatusText = document.getElementById('parserStatusText');
-            const reuploadResumeBtn = document.getElementById('reuploadResumeBtn');
-            const editParsedResumeBtn = document.getElementById('editParsedResumeBtn');
-            const resumeEditorSection = document.getElementById('resumeEditorSection');
-            const cancelEditBtn = document.getElementById('cancelEditBtn');
-            const saveResumeBtn = document.getElementById('saveResumeBtn');
-            const experiencesList = document.getElementById('experiencesList');
-            const educationList = document.getElementById('educationList');
-            const skillsList = document.getElementById('skillsList');
-            const skillInput = document.getElementById('skillInput');
-            const addSkillBtn = document.getElementById('addSkillBtn');
-            const addExperienceBtn = document.getElementById('addExperienceBtn');
-            const addEducationBtn = document.getElementById('addEducationBtn');
-            const createResumeBtn = document.getElementById('createResumeBtn');
-            const newResumeBtn = document.getElementById('newResumeBtn');
-            const noResumesState = document.getElementById('noResumesState');
-            const resumesList = document.getElementById('resumesList');
-            const freeWriteOption = document.getElementById('freeWriteOption');
-            const aiGeneratorOption = document.getElementById('aiGeneratorOption');
-            
-            // Tab switching elements
-            const resumeTabBtn = document.getElementById('resumeTabBtn');
-            const coverLetterTabBtn = document.getElementById('coverLetterTabBtn');
-            const resumeTabContent = document.getElementById('resumeTabContent');
-            const coverLetterTabContent = document.getElementById('coverLetterTabContent');
-            
-            // Cover letter elements
-            const writeCoverLetterOption = document.getElementById('writeCoverLetterOption');
-            const uploadCoverLetterOption = document.getElementById('uploadCoverLetterOption');
-            const aiCoverLetterOption = document.getElementById('aiCoverLetterOption');
-            const coverLetterFileInput = document.getElementById('coverLetterFileInput');
-            const coverLetterEditor = document.getElementById('coverLetterEditor');
-            const cancelCoverLetterBtn = document.getElementById('cancelCoverLetterBtn');
-            const saveCoverLetterBtn = document.getElementById('saveCoverLetterBtn');
-            const createCoverLetterBtn = document.getElementById('createCoverLetterBtn');
-            const noCoverLettersState = document.getElementById('noCoverLettersState');
-            const coverLettersList = document.getElementById('coverLettersList');
-            
-            // Resume/Cover Letter tab switching
-            if (resumeTabBtn) {
-                resumeTabBtn.addEventListener('click', function() {
-                    activateTab('resume');
-                });
-            }
-            
-            if (coverLetterTabBtn) {
-                coverLetterTabBtn.addEventListener('click', function() {
-                    activateTab('coverLetter');
-                });
-            }
-            
-            // Function to activate the selected tab
-            function activateTab(tabType) {
-                // Update tab buttons
-                if (resumeTabBtn) resumeTabBtn.classList.toggle('active', tabType === 'resume');
-                if (coverLetterTabBtn) coverLetterTabBtn.classList.toggle('active', tabType === 'coverLetter');
-                
-                // Update tab content
-                if (resumeTabContent) resumeTabContent.classList.toggle('active', tabType === 'resume');
-                if (coverLetterTabContent) coverLetterTabContent.classList.toggle('active', tabType === 'coverLetter');
-                
-                // Update New Resume button text
-                if (newResumeBtn) {
-                    newResumeBtn.innerHTML = tabType === 'resume' ? 
-                        '<i class="fas fa-plus"></i> New Resume' : 
-                        '<i class="fas fa-plus"></i> New Cover Letter';
-                }
-            }
-            
-            // Cover Letter Event Listeners
-            if (writeCoverLetterOption) {
-                writeCoverLetterOption.addEventListener('click', function() {
-                    showCoverLetterEditor();
-                });
-            }
-            
-            if (uploadCoverLetterOption) {
-                uploadCoverLetterOption.addEventListener('click', function() {
-                    if (coverLetterFileInput) {
-                        coverLetterFileInput.click();
-                    }
-                });
-            }
-            
-            if (createCoverLetterBtn) {
-                createCoverLetterBtn.addEventListener('click', function() {
-                    showCoverLetterEditor();
-                });
-            }
-            
-            // Function to show cover letter editor
-            function showCoverLetterEditor() {
-                if (coverLetterEditor) {
-                    coverLetterEditor.style.display = 'block';
-                }
-            }
-            
-            // Function to hide cover letter editor
-            function hideCoverLetterEditor() {
-                if (coverLetterEditor) {
-                    coverLetterEditor.style.display = 'none';
-                }
-            }
-            
-            // Function to save cover letter
-            function saveCoverLetter() {
-                // In a real app, would save cover letter data
-                
-                // For demo, add a sample cover letter to the list
-                addCoverLetterToList({
-                    title: document.getElementById('coverLetterTitle')?.value || 'Software Engineer Position',
-                    company: document.getElementById('coverLetterCompany')?.value || 'Tech Innovations Inc.',
-                    date: new Date().toISOString()
-                });
-                
-                // Hide editor
-                hideCoverLetterEditor();
-                
-                // Show success message
-                showToast('Cover letter saved successfully!', 'success');
-            }
-            
-            // Function to add a cover letter to the list
-            function addCoverLetterToList(coverLetterData) {
-                // Hide empty state
-                if (noCoverLettersState) {
-                    noCoverLettersState.style.display = 'none';
-                }
-                
-                // Show cover letters list
-                if (coverLettersList) {
-                    coverLettersList.style.display = 'block';
-                    
-                    // Create a unique ID for the cover letter
-                    const coverLetterId = 'coverletter_' + Date.now();
-                    
-                    // Create cover letter item
-                    const coverLetterItem = document.createElement('div');
-                    coverLetterItem.className = 'cover-letter-item';
-                    coverLetterItem.dataset.id = coverLetterId;
-                    
-                    const date = new Date(coverLetterData.date);
-                    const formattedDate = date.toLocaleDateString('en-US', { 
-                        year: 'numeric', 
-                        month: 'short', 
-                        day: 'numeric' 
-                    });
-                    
-                    coverLetterItem.innerHTML = `
-                        <div class="cover-letter-item-icon">
-                            <i class="fas fa-envelope-open-text"></i>
-                        </div>
-                        <div class="cover-letter-item-info">
-                            <h3>${coverLetterData.title}</h3>
-                            <p>${coverLetterData.company}</p>
-                            <span class="cover-letter-date">
-                                <i class="fas fa-calendar-alt"></i> Created on ${formattedDate}
-                            </span>
-                        </div>
-                        <div class="cover-letter-item-actions">
-                            <button class="btn btn-sm btn-outline edit-cover-letter-btn">
-                                <i class="fas fa-edit"></i> Edit
-                            </button>
-                            <button class="btn btn-sm btn-primary view-cover-letter-btn">
-                                <i class="fas fa-eye"></i> View
-                            </button>
-                            <button class="btn btn-sm btn-outline download-cover-letter-btn">
-                                <i class="fas fa-download"></i>
-                            </button>
-                        </div>
-                    `;
-                    
-                    // Add event listeners
-                    const editBtn = coverLetterItem.querySelector('.edit-cover-letter-btn');
-                    if (editBtn) {
-                        editBtn.addEventListener('click', function() {
-                            showCoverLetterEditor();
-                        });
-                    }
-                    
-                    const viewBtn = coverLetterItem.querySelector('.view-cover-letter-btn');
-                    if (viewBtn) {
-                        viewBtn.addEventListener('click', function() {
-                            // In a real app, would show preview
-                            alert('Cover letter preview would open here');
-                        });
-                    }
-                    
-                    const downloadBtn = coverLetterItem.querySelector('.download-cover-letter-btn');
-                    if (downloadBtn) {
-                        downloadBtn.addEventListener('click', function() {
-                            // In a real app, would generate PDF download
-                            alert('Cover letter download would start here');
-                        });
-                    }
-                    
-                    // Add to list
-                    coverLettersList.appendChild(coverLetterItem);
-                }
-            }
-            
-            // Helper function to show toast notifications
-            function showToast(message, type = 'success') {
-                const toast = document.createElement('div');
-                toast.className = `toast ${type}-toast`;
-                toast.textContent = message;
-                document.body.appendChild(toast);
-                
-                setTimeout(() => {
-                    toast.classList.add('show');
-                }, 100);
-                
-                setTimeout(() => {
-                    toast.classList.remove('show');
-                    setTimeout(() => {
-                        document.body.removeChild(toast);
-                    }, 300);
-                }, 3000);
-            }
-
-            // Set up event listeners
-            if (uploadResumeOption) {
-                uploadResumeOption.addEventListener('click', function() {
-                    if (resumeFileInput) {
-                        resumeFileInput.click();
-                    }
-                });
-            }
-            
-            if (resumeFileInput) {
-                resumeFileInput.addEventListener('change', function(e) {
-                    if (e.target.files.length > 0) {
-                        const file = e.target.files[0];
-                        uploadAndParseResume(file);
-                    }
-                });
-            }
-            
-            if (reuploadResumeBtn) {
-                reuploadResumeBtn.addEventListener('click', function() {
-                    if (resumeFileInput) {
-                        resumeFileInput.value = '';
-                        resumeFileInput.click();
-                    }
-                });
-            }
-            
-            if (editParsedResumeBtn) {
-                editParsedResumeBtn.addEventListener('click', function() {
-                    showResumeEditor();
-                });
-            }
-            
-            if (cancelEditBtn) {
-                cancelEditBtn.addEventListener('click', function() {
-                    hideResumeEditor();
-                });
-            }
-            
-            if (saveResumeBtn) {
-                saveResumeBtn.addEventListener('click', function() {
-                    saveResume();
-                });
-            }
-            
-            if (createResumeBtn) {
-                createResumeBtn.addEventListener('click', function() {
-                    showResumeEditor();
-                });
-            }
-            
-            if (newResumeBtn) {
-                newResumeBtn.addEventListener('click', function() {
-                    showResumeEditor();
-                });
-            }
-            
-            if (freeWriteOption) {
-                freeWriteOption.addEventListener('click', function() {
-                    showResumeEditor();
-                });
-            }
-            
-            if (aiGeneratorOption) {
-                aiGeneratorOption.addEventListener('click', function() {
-                    // In a real app, this would trigger AI resume generation
-                    showAIGenerationProcess();
-                });
-            }
-            
-            if (addExperienceBtn) {
-                addExperienceBtn.addEventListener('click', function() {
-                    addExperienceField();
-                });
-            }
-            
-            if (addEducationBtn) {
-                addEducationBtn.addEventListener('click', function() {
-                    addEducationField();
-                });
-            }
-            
-            if (addSkillBtn) {
-                addSkillBtn.addEventListener('click', function() {
-                    addSkill();
-                });
-            }
-            
-            if (skillInput) {
-                skillInput.addEventListener('keypress', function(e) {
-                    if (e.key === 'Enter') {
-                        e.preventDefault();
-                        addSkill();
-                    }
-                });
-            }
-            
-            // Function to upload and parse a resume
-            function uploadAndParseResume(file) {
-                // Show the parser section
-                if (resumeParserSection) {
-                    resumeParserSection.style.display = 'block';
-                }
-                
-                // Hide parsed container initially
-                if (parsedResumeContainer) {
-                    parsedResumeContainer.style.display = 'none';
-                }
-                
-                // Simulate parsing progress
-                let progress = 0;
-                const interval = setInterval(function() {
-                    progress += 5;
-                    if (parserProgressBar) {
-                        parserProgressBar.style.width = progress + '%';
-                    }
-                    
-                    if (progress >= 100) {
-                        clearInterval(interval);
-                        setTimeout(function() {
-                            if (parserStatusText) {
-                                parserStatusText.textContent = 'Resume parsed successfully!';
-                            }
-                            if (parsedResumeContainer) {
-                                parsedResumeContainer.style.display = 'block';
-                            }
-                            
-                            // In a real application, we would extract actual data from the PDF
-                            // For demo purposes, we'll use mock data
-                            displayParsedExperiences(getMockResumeData());
-                        }, 500);
-                    }
-                }, 150);
-            }
-            
-            // Function to display parsed experiences
-            function displayParsedExperiences(resumeData) {
-                if (parsedExperiencesList) {
-                    parsedExperiencesList.innerHTML = '';
-                    
-                    // Add work experiences
-                    if (resumeData.experiences && resumeData.experiences.length > 0) {
-                        const experiencesSection = document.createElement('div');
-                        experiencesSection.className = 'parsed-section';
-                        
-                        const sectionTitle = document.createElement('h3');
-                        sectionTitle.textContent = 'Work Experience';
-                        experiencesSection.appendChild(sectionTitle);
-                        
-                        resumeData.experiences.forEach(experience => {
-                            const expItem = document.createElement('div');
-                            expItem.className = 'parsed-item';
-                            
-                            expItem.innerHTML = `
-                                <div class="parsed-item-header">
-                                    <h4>${experience.title} at ${experience.company}</h4>
-                                    <span class="parsed-item-date">${experience.startDate} - ${experience.endDate}</span>
-                                </div>
-                                <p>${experience.description}</p>
-                            `;
-                            
-                            experiencesSection.appendChild(expItem);
-                        });
-                        
-                        parsedExperiencesList.appendChild(experiencesSection);
-                    }
-                    
-                    // Add education
-                    if (resumeData.education && resumeData.education.length > 0) {
-                        const educationSection = document.createElement('div');
-                        educationSection.className = 'parsed-section';
-                        
-                        const sectionTitle = document.createElement('h3');
-                        sectionTitle.textContent = 'Education';
-                        educationSection.appendChild(sectionTitle);
-                        
-                        resumeData.education.forEach(edu => {
-                            const eduItem = document.createElement('div');
-                            eduItem.className = 'parsed-item';
-                            
-                            eduItem.innerHTML = `
-                                <div class="parsed-item-header">
-                                    <h4>${edu.degree} at ${edu.institution}</h4>
-                                    <span class="parsed-item-date">${edu.year}</span>
-                                </div>
-                                <p>${edu.description || ''}</p>
-                            `;
-                            
-                            educationSection.appendChild(eduItem);
-                        });
-                        
-                        parsedExperiencesList.appendChild(educationSection);
-                    }
-                    
-                    // Add skills
-                    if (resumeData.skills && resumeData.skills.length > 0) {
-                        const skillsSection = document.createElement('div');
-                        skillsSection.className = 'parsed-section';
-                        
-                        const sectionTitle = document.createElement('h3');
-                        sectionTitle.textContent = 'Skills';
-                        skillsSection.appendChild(sectionTitle);
-                        
-                        const skillsContainer = document.createElement('div');
-                        skillsContainer.className = 'parsed-skills';
-                        
-                        resumeData.skills.forEach(skill => {
-                            const skillTag = document.createElement('span');
-                            skillTag.className = 'skill-tag';
-                            skillTag.textContent = skill;
-                            skillsContainer.appendChild(skillTag);
-                        });
-                        
-                        skillsSection.appendChild(skillsContainer);
-                        parsedExperiencesList.appendChild(skillsSection);
-                    }
-                }
-            }
-            
-            // Function to get mock resume data (in a real app, this would come from parsing)
-            function getMockResumeData() {
-                return {
-                    personalInfo: {
-                        name: "Simon Johnson",
-                        title: "Frontend Developer",
-                        email: "simon.johnson@example.com",
-                        phone: "(555) 123-4567",
-                        location: "San Francisco, CA"
-                    },
-                    summary: "Experienced frontend developer with 5+ years of experience creating responsive web applications. Proficient in React, JavaScript, and CSS, with a strong focus on user experience and performance optimization.",
-                    experiences: [
-                        {
-                            title: "Senior Frontend Developer",
-                            company: "TechCorp Inc.",
-                            location: "San Francisco, CA",
-                            startDate: "Jan 2020",
-                            endDate: "Present",
-                            description: "Lead frontend development for the company's main product, implementing new features and improving performance. Reduced load time by 40% through code optimization and lazy loading."
-                        },
-                        {
-                            title: "Frontend Developer",
-                            company: "WebSolutions",
-                            location: "San Francisco, CA",
-                            startDate: "Mar 2017",
-                            endDate: "Dec 2019",
-                            description: "Developed and maintained multiple client websites using React, Redux, and modern CSS practices. Collaborated with designers to implement pixel-perfect interfaces."
-                        },
-                        {
-                            title: "Junior Web Developer",
-                            company: "CreativeTech",
-                            location: "Portland, OR",
-                            startDate: "Jun 2015",
-                            endDate: "Feb 2017",
-                            description: "Built responsive websites for small businesses using HTML, CSS, and JavaScript. Assisted in migrating legacy systems to modern frameworks."
-                        }
-                    ],
-                    education: [
-                        {
-                            degree: "Bachelor of Science in Computer Science",
-                            institution: "University of California, Berkeley",
-                            location: "Berkeley, CA",
-                            year: "2011 - 2015",
-                            description: "Graduated with honors. Coursework included Web Development, Algorithms, and Database Systems."
-                        }
-                    ],
-                    skills: [
-                        "JavaScript", "React", "Redux", "HTML5", "CSS3", "Responsive Design", 
-                        "TypeScript", "Node.js", "Git", "Webpack", "Jest", "Performance Optimization"
-                    ]
-                };
-            }
-            
-            // Function to show resume editor
-            function showResumeEditor() {
-                // Hide parser section if visible
-                if (resumeParserSection) {
-                    resumeParserSection.style.display = 'none';
-                }
-                
-                // Show editor section
-                if (resumeEditorSection) {
-                    resumeEditorSection.style.display = 'block';
-                }
-                
-                // If we're coming from parsed resume, pre-fill the form
-                const resumeData = getMockResumeData();
-                
-                // Populate personal info
-                document.getElementById('resumeName').value = resumeData.personalInfo.name;
-                document.getElementById('resumeTitle').value = resumeData.personalInfo.title;
-                document.getElementById('resumeEmail').value = resumeData.personalInfo.email;
-                document.getElementById('resumePhone').value = resumeData.personalInfo.phone;
-                document.getElementById('resumeLocation').value = resumeData.personalInfo.location;
-                
-                // Populate summary
-                document.getElementById('resumeSummary').value = resumeData.summary;
-                
-                // Clear existing lists
-                experiencesList.innerHTML = '';
-                educationList.innerHTML = '';
-                skillsList.innerHTML = '';
-                
-                // Populate experiences
-                resumeData.experiences.forEach(exp => {
-                    addExperienceField(exp);
-                });
-                
-                // Populate education
-                resumeData.education.forEach(edu => {
-                    addEducationField(edu);
-                });
-                
-                // Populate skills
-                resumeData.skills.forEach(skill => {
-                    addSkillTag(skill);
-                });
-            }
-            
-            // Function to hide resume editor
-            function hideResumeEditor() {
-                if (resumeEditorSection) {
-                    resumeEditorSection.style.display = 'none';
-                }
-                
-                // Show parser section if we came from there
-                if (parsedResumeContainer && parsedResumeContainer.style.display === 'block') {
-                    resumeParserSection.style.display = 'block';
-                }
-            }
-            
-            // Function to add a new experience field
-            function addExperienceField(experience = null) {
-                const expItem = document.createElement('div');
-                expItem.className = 'form-item experience-item';
-                
-                expItem.innerHTML = `
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Job Title</label>
-                            <input type="text" class="exp-title" placeholder="e.g. Frontend Developer" value="${experience ? experience.title : ''}">
-                        </div>
-                        <div class="form-group">
-                            <label>Company</label>
-                            <input type="text" class="exp-company" placeholder="e.g. Tech Company Inc." value="${experience ? experience.company : ''}">
-                        </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Start Date</label>
-                            <input type="text" class="exp-start-date" placeholder="e.g. Jan 2020" value="${experience ? experience.startDate : ''}">
-                        </div>
-                        <div class="form-group">
-                            <label>End Date</label>
-                            <input type="text" class="exp-end-date" placeholder="e.g. Present" value="${experience ? experience.endDate : ''}">
-                        </div>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label>Description</label>
-                        <textarea class="exp-description" rows="3" placeholder="Describe your responsibilities and achievements...">${experience ? experience.description : ''}</textarea>
-                    </div>
-                    
-                    <button type="button" class="btn btn-sm btn-text remove-item-btn">
-                        <i class="fas fa-trash"></i> Remove
-                    </button>
-                `;
-                
-                // Add event listener to remove button
-                const removeBtn = expItem.querySelector('.remove-item-btn');
-                removeBtn.addEventListener('click', function() {
-                    experiencesList.removeChild(expItem);
-                });
-                
-                experiencesList.appendChild(expItem);
-            }
-            
-            // Function to add a new education field
-            function addEducationField(education = null) {
-                const eduItem = document.createElement('div');
-                eduItem.className = 'form-item education-item';
-                
-                eduItem.innerHTML = `
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>Degree</label>
-                            <input type="text" class="edu-degree" placeholder="e.g. Bachelor of Science in Computer Science" value="${education ? education.degree : ''}">
-                        </div>
-                        <div class="form-group">
-                            <label>Institution</label>
-                            <input type="text" class="edu-institution" placeholder="e.g. University of California" value="${education ? education.institution : ''}">
-                        </div>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label>Years</label>
-                        <input type="text" class="edu-year" placeholder="e.g. 2015 - 2019" value="${education ? education.year : ''}">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label>Description (Optional)</label>
-                        <textarea class="edu-description" rows="2" placeholder="Additional information about your education...">${education ? (education.description || '') : ''}</textarea>
-                    </div>
-                    
-                    <button type="button" class="btn btn-sm btn-text remove-item-btn">
-                        <i class="fas fa-trash"></i> Remove
-                    </button>
-                `;
-                
-                // Add event listener to remove button
-                const removeBtn = eduItem.querySelector('.remove-item-btn');
-                removeBtn.addEventListener('click', function() {
-                    educationList.removeChild(eduItem);
-                });
-                
-                educationList.appendChild(eduItem);
-            }
-            
-            // Function to add a skill
-            function addSkill() {
-                const skillValue = skillInput.value.trim();
-                
-                if (skillValue) {
-                    // Add skill tag
-                    addSkillTag(skillValue);
-                    
-                    // Clear input
-                    skillInput.value = '';
-                    skillInput.focus();
-                }
-            }
-            
-            // Function to add a skill tag
-            function addSkillTag(skill) {
-                const skillTag = document.createElement('div');
-                skillTag.className = 'skill-tag';
-                
-                skillTag.innerHTML = `
-                    <span>${skill}</span>
-                    <button type="button" class="remove-skill-btn">
-                        <i class="fas fa-times"></i>
-                    </button>
-                `;
-                
-                // Add event listener to remove button
-                const removeBtn = skillTag.querySelector('.remove-skill-btn');
-                removeBtn.addEventListener('click', function() {
-                    skillsList.removeChild(skillTag);
-                });
-                
-                skillsList.appendChild(skillTag);
-            }
-            
-            // Function to save the resume
-            function saveResume() {
-                // Gather all form data
-                const resumeData = {
-                    personalInfo: {
-                        name: document.getElementById('resumeName').value,
-                        title: document.getElementById('resumeTitle').value,
-                        email: document.getElementById('resumeEmail').value,
-                        phone: document.getElementById('resumePhone').value,
-                        location: document.getElementById('resumeLocation').value
-                    },
-                    summary: document.getElementById('resumeSummary').value,
-                    experiences: [],
-                    education: [],
-                    skills: []
-                };
-                
-                // Gather experiences
-                const experienceItems = document.querySelectorAll('.experience-item');
-                experienceItems.forEach(item => {
-                    resumeData.experiences.push({
-                        title: item.querySelector('.exp-title').value,
-                        company: item.querySelector('.exp-company').value,
-                        startDate: item.querySelector('.exp-start-date').value,
-                        endDate: item.querySelector('.exp-end-date').value,
-                        description: item.querySelector('.exp-description').value
-                    });
-                });
-                
-                // Gather education
-                const educationItems = document.querySelectorAll('.education-item');
-                educationItems.forEach(item => {
-                    resumeData.education.push({
-                        degree: item.querySelector('.edu-degree').value,
-                        institution: item.querySelector('.edu-institution').value,
-                        year: item.querySelector('.edu-year').value,
-                        description: item.querySelector('.edu-description').value
-                    });
-                });
-                
-                // Gather skills
-                const skillTags = document.querySelectorAll('.skill-tag span');
-                skillTags.forEach(tag => {
-                    resumeData.skills.push(tag.textContent);
-                });
-                
-                // In a real app, we would save this data to the server
-                console.log('Resume data saved:', resumeData);
-                
-                // Hide the editor
-                hideResumeEditor();
-                
-                // Show a success message
-                const toast = document.createElement('div');
-                toast.className = 'toast success-toast';
-                toast.textContent = 'Your resume has been saved!';
-                document.body.appendChild(toast);
-                
-                setTimeout(() => {
-                    toast.classList.add('show');
-                }, 100);
-                
-                setTimeout(() => {
-                    toast.classList.remove('show');
-                    setTimeout(() => {
-                        document.body.removeChild(toast);
-                    }, 300);
-                }, 3000);
-                
-                // Add the resume to the list
-                addResumeToList(resumeData);
-            }
-            
-            // Function to add a resume to the list
-            function addResumeToList(resumeData) {
-                // Hide empty state
-                if (noResumesState) {
-                    noResumesState.style.display = 'none';
-                }
-                
-                // Show resume list
-                if (resumesList) {
-                    resumesList.style.display = 'block';
-                    
-                    // Create a unique ID for the resume
-                    const resumeId = 'resume_' + Date.now();
-                    
-                    // Create resume item
-                    const resumeItem = document.createElement('div');
-                    resumeItem.className = 'resume-item';
-                    resumeItem.dataset.id = resumeId;
-                    
-                    resumeItem.innerHTML = `
-                        <div class="resume-item-icon">
-                            <i class="fas fa-file-alt"></i>
-                        </div>
-                        <div class="resume-item-info">
-                            <h3>${resumeData.personalInfo.name}'s Resume</h3>
-                            <p>${resumeData.personalInfo.title}</p>
-                            <span class="resume-date">Created on ${new Date().toLocaleDateString()}</span>
-                        </div>
-                        <div class="resume-item-actions">
-                            <button class="btn btn-sm btn-outline edit-resume-btn">
-                                <i class="fas fa-edit"></i> Edit
-                            </button>
-                            <button class="btn btn-sm btn-primary view-resume-btn">
-                                <i class="fas fa-eye"></i> View
-                            </button>
-                            <button class="btn btn-sm btn-outline download-resume-btn">
-                                <i class="fas fa-download"></i> Download
-                            </button>
-                        </div>
-                    `;
-                    
-                    // Add event listeners
-                    const editBtn = resumeItem.querySelector('.edit-resume-btn');
-                    editBtn.addEventListener('click', function() {
-                        showResumeEditor();
-                    });
-                    
-                    const viewBtn = resumeItem.querySelector('.view-resume-btn');
-                    viewBtn.addEventListener('click', function() {
-                        // In a real app, this would open a preview
-                        alert('Resume preview would open here');
-                    });
-                    
-                    const downloadBtn = resumeItem.querySelector('.download-resume-btn');
-                    downloadBtn.addEventListener('click', function() {
-                        // In a real app, this would generate a PDF
-                        // For demo, we'll create a downloadable JSON
-                        const dataStr = JSON.stringify(resumeData, null, 2);
-                        const dataBlob = new Blob([dataStr], { type: 'application/json' });
-                        const url = URL.createObjectURL(dataBlob);
-                        
-                        const a = document.createElement('a');
-                        a.href = url;
-                        a.download = `${resumeData.personalInfo.name.replace(/\s+/g, '_')}_Resume.json`;
-                        document.body.appendChild(a);
-                        a.click();
-                        document.body.removeChild(a);
-                    });
-                    
-                    // Add to list
-                    resumesList.appendChild(resumeItem);
-                }
-            }
-            
-            // Function to simulate AI generation process
-            function showAIGenerationProcess() {
-                // In a real app, this would connect to an AI service
-                alert('AI Resume Generation would start here');
-                
-                // For demo purposes, we'll just show the editor with pre-filled data
-                showResumeEditor();
-            }
-        });
-    </script>
+    <script src="src/js/careerPlanner.js"></script>
 </body>
 </html> 
