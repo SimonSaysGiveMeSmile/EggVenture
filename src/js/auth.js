@@ -484,23 +484,35 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
     
-    // Handle login form submission
+    // --- LOGIN FORM SUBMISSION HANDLER  ---
     const loginForm = document.querySelector('#loginModal .auth-form');
     if (loginForm) {
-        loginForm.addEventListener('submit', function(e) {
+        loginForm.addEventListener('submit', async function(e) {
             e.preventDefault();
-            
             const email = document.getElementById('loginEmail').value;
             const password = document.getElementById('loginPassword').value;
             
-            // Simple validation
-            if (!email || !password) {
-                alert('Please fill in all fields');
-                return;
+            // For this demo, use username 'admin' and password 'password'
+            // Replace with real API call
+            try {
+                const res = await fetch('http://localhost:5001/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username: email, password })
+                });
+                const result = await res.json();
+                if (res.ok && result.success) {
+                    closeAllModals();
+                    showSuccessMessage('Successfully logged in!');
+                    // Optionally redirect or update UI here
+                } else {
+                    showError('loginEmail', 'Invalid credentials. Try admin/password.');
+                }
+            } catch (err) {
+                showError('loginEmail', 'Server error. Try again later.');
             }
-            
-            // Mock login - in a real app, this would call a server API
-            simulateLogin(email, password);
         });
     }
     
