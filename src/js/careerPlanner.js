@@ -53,6 +53,283 @@ document.addEventListener('DOMContentLoaded', function() {
     let userRatings = null;
     let userTodos = null;
     
+    // Career Planner Functionality
+    const pathSvg = document.getElementById('careerPath');
+    const currentPositionMarker = document.getElementById('currentPositionMarker');
+    const milestone1 = document.getElementById('milestone1Details');
+    const milestone2 = document.getElementById('milestone2Details');
+    const milestone3 = document.getElementById('milestone3Details');
+    
+    // Sample career path data - would come from an API in production
+    const careerPathData = {
+        currentPosition: {
+            title: "Junior Software Developer",
+            description: "You're at the beginning of your software development journey with foundational skills.",
+            skills: ["JavaScript", "HTML/CSS", "Basic React", "Problem Solving"]
+        },
+        milestones: [
+            {
+                title: "Mid-Level Developer",
+                position: { x: 300, y: 230 },
+                timeframe: "1-2 years",
+                description: "Gain more advanced front-end skills and expand your back-end knowledge.",
+                keySkills: ["Advanced React", "Node.js", "Database Design", "Testing"],
+                recommendations: [
+                    "Complete at least 3 full-stack projects",
+                    "Contribute to open source",
+                    "Learn a testing framework like Jest"
+                ]
+            },
+            {
+                title: "Senior Developer",
+                position: { x: 500, y: 180 },
+                timeframe: "3-4 years",
+                description: "Develop architectural expertise and leadership skills.",
+                keySkills: ["System Architecture", "Team Leadership", "Performance Optimization", "CI/CD"],
+                recommendations: [
+                    "Lead a medium-sized project",
+                    "Mentor junior developers",
+                    "Become proficient in cloud services"
+                ]
+            },
+            {
+                title: "Lead Engineer",
+                position: { x: 700, y: 120 },
+                timeframe: "5+ years",
+                description: "Guide technical direction and mentor other developers.",
+                keySkills: ["Technical Leadership", "Project Management", "System Design", "Strategic Planning"],
+                recommendations: [
+                    "Define technical roadmaps",
+                    "Evaluate emerging technologies",
+                    "Drive architectural decisions"
+                ]
+            }
+        ],
+        goal: {
+            title: "Software Engineering Manager",
+            description: "Leading teams to deliver high-quality software solutions."
+        }
+    };
+    
+    // Animation helpers
+    function animateValue(element, start, end, duration) {
+        const range = end - start;
+        const startTime = performance.now();
+        
+        function updateValue(currentTime) {
+            const elapsedTime = currentTime - startTime;
+            const progress = Math.min(elapsedTime / duration, 1);
+            const currentValue = Math.floor(start + (range * progress));
+            element.textContent = currentValue;
+            
+            if (progress < 1) {
+                requestAnimationFrame(updateValue);
+            }
+        }
+        
+        requestAnimationFrame(updateValue);
+    }
+    
+    // Position the egg character along the SVG path
+    function positionMarkerAlongPath(pathElement, marker, position) {
+        // Position is 0-1 (0 = start, 1 = end)
+        const pathLength = pathElement.getTotalLength();
+        const point = pathElement.getPointAtLength(pathLength * position);
+        
+        // Position the marker at this point
+        marker.setAttribute('transform', `translate(${point.x - 50}, ${point.y - 250})`);
+        
+        // Optional: Calculate angle for rotation
+        const pointBefore = pathElement.getPointAtLength(Math.max(0, pathLength * position - 10));
+        const pointAfter = pathElement.getPointAtLength(Math.min(pathLength, pathLength * position + 10));
+        const angle = Math.atan2(pointAfter.y - pointBefore.y, pointAfter.x - pointBefore.x) * 180 / Math.PI;
+        
+        // Apply rotation to make character face direction of travel
+        const eggFace = marker.querySelector('#eggFace');
+        if (eggFace) {
+            if (angle > 0) {
+                eggFace.style.transform = 'scaleX(-1)';
+            } else {
+                eggFace.style.transform = 'scaleX(1)';
+            }
+        }
+    }
+    
+    // Add milestones to SVG
+    function addMilestones() {
+        const milestoneGroup = pathSvg.querySelector('g:nth-child(11)');
+        
+        careerPathData.milestones.forEach((milestone, index) => {
+            // Create milestone marker
+            const milestoneCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            milestoneCircle.setAttribute("cx", milestone.position.x);
+            milestoneCircle.setAttribute("cy", milestone.position.y);
+            milestoneCircle.setAttribute("r", "8");
+            milestoneCircle.setAttribute("fill", "#5C93ED");
+            
+            // Add pulse animation
+            const animate = document.createElementNS("http://www.w3.org/2000/svg", "animate");
+            animate.setAttribute("attributeName", "r");
+            animate.setAttribute("values", "7;9;7");
+            animate.setAttribute("dur", "3s");
+            animate.setAttribute("repeatCount", "indefinite");
+            animate.setAttribute("begin", `${index}s`);
+            milestoneCircle.appendChild(animate);
+            
+            // Create milestone text
+            const milestoneText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            milestoneText.setAttribute("x", milestone.position.x);
+            milestoneText.setAttribute("y", milestone.position.y + 25);
+            milestoneText.setAttribute("font-family", "Inter, sans-serif");
+            milestoneText.setAttribute("font-size", "12");
+            milestoneText.setAttribute("text-anchor", "middle");
+            milestoneText.setAttribute("fill", "#334155");
+            milestoneText.textContent = milestone.title;
+            
+            // Add to SVG
+            milestoneGroup.appendChild(milestoneCircle);
+            milestoneGroup.appendChild(milestoneText);
+        });
+    }
+    
+    // Generate career plan
+    function generateCareerPlan() {
+        // Show loading state
+        planLoading.style.display = 'flex';
+        planContent.style.display = 'none';
+        
+        // Simulate API call with setTimeout
+        setTimeout(() => {
+            // Hide loading, show content
+            planLoading.style.display = 'none';
+            planContent.style.display = 'block';
+            
+            // Update summary
+            planSummaryTitle.textContent = `From ${careerPathData.currentPosition.title} to ${careerPathData.goal.title}`;
+            planSummaryText.textContent = `Based on your skills and interests, we've mapped your journey from ${careerPathData.currentPosition.title} to ${careerPathData.goal.title} with key milestones along the way.`;
+            
+            // Add milestones to path
+            addMilestones();
+            
+            // Add current position marker to start of path
+            const pathElement = pathSvg.querySelector('path:nth-child(11)');
+            positionMarkerAlongPath(pathElement, currentPositionMarker, 0);
+            
+            // Animate progress metrics
+            animateValue(document.getElementById('timeEstimate'), 0, 5, 1500);
+            animateValue(document.getElementById('skillsGap'), 0, 12, 1500);
+            
+            // Start the character movement animation
+            animateCharacterAlongPath();
+            
+            // Populate milestone details
+            populateMilestoneDetails();
+            
+            // Add character reaction to hover
+            setupCharacterReactions();
+            
+        }, 2000); // 2 second loading time
+    }
+    
+    // Animate character along the path
+    function animateCharacterAlongPath() {
+        const pathElement = pathSvg.querySelector('path:nth-child(11)');
+        let position = 0;
+        
+        function animate() {
+            // Move character
+            positionMarkerAlongPath(pathElement, currentPositionMarker, position);
+            
+            // Increment position (loop for demo purposes)
+            position += 0.001;
+            if (position > 1) position = 0;
+            
+            // Continue animation
+            requestAnimationFrame(animate);
+        }
+        
+        animate();
+    }
+    
+    // Populate milestone details
+    function populateMilestoneDetails() {
+        const milestones = careerPathData.milestones;
+        
+        // Milestone 1
+        milestone1.querySelector('h4').textContent = milestones[0].title;
+        milestone1.querySelector('.milestone-timeframe').textContent = milestones[0].timeframe;
+        milestone1.querySelector('p').textContent = milestones[0].description;
+        populateList(milestone1.querySelector('.milestone-skills'), milestones[0].keySkills);
+        populateList(milestone1.querySelector('.milestone-actions'), milestones[0].recommendations);
+        
+        // Milestone 2
+        milestone2.querySelector('h4').textContent = milestones[1].title;
+        milestone2.querySelector('.milestone-timeframe').textContent = milestones[1].timeframe;
+        milestone2.querySelector('p').textContent = milestones[1].description;
+        populateList(milestone2.querySelector('.milestone-skills'), milestones[1].keySkills);
+        populateList(milestone2.querySelector('.milestone-actions'), milestones[1].recommendations);
+        
+        // Milestone 3
+        milestone3.querySelector('h4').textContent = milestones[2].title;
+        milestone3.querySelector('.milestone-timeframe').textContent = milestones[2].timeframe;
+        milestone3.querySelector('p').textContent = milestones[2].description;
+        populateList(milestone3.querySelector('.milestone-skills'), milestones[2].keySkills);
+        populateList(milestone3.querySelector('.milestone-actions'), milestones[2].recommendations);
+    }
+    
+    // Helper to populate a list
+    function populateList(listElement, items) {
+        listElement.innerHTML = '';
+        items.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = item;
+            listElement.appendChild(li);
+        });
+    }
+    
+    // Setup character reactions on milestone hover
+    function setupCharacterReactions() {
+        const milestoneCards = document.querySelectorAll('.milestone-card');
+        const eggFace = currentPositionMarker.querySelector('#eggFace');
+        
+        milestoneCards.forEach((card, index) => {
+            card.addEventListener('mouseenter', () => {
+                // Move character to this milestone's position
+                const pathElement = pathSvg.querySelector('path:nth-child(11)');
+                const position = (index + 1) * 0.25; // Position along path (0.25, 0.5, 0.75)
+                positionMarkerAlongPath(pathElement, currentPositionMarker, position);
+                
+                // Change expression based on milestone
+                const mouth = eggFace.querySelector('ellipse:nth-child(3)');
+                if (mouth) {
+                    switch(index) {
+                        case 0: // Excited
+                            mouth.setAttribute('ry', '2');
+                            mouth.setAttribute('rx', '3');
+                            break;
+                        case 1: // Big smile
+                            mouth.setAttribute('ry', '3');
+                            mouth.setAttribute('rx', '4');
+                            break;
+                        case 2: // Amazed
+                            mouth.setAttribute('ry', '4');
+                            mouth.setAttribute('rx', '3');
+                            break;
+                    }
+                }
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                // Reset mouth to default
+                const mouth = eggFace.querySelector('ellipse:nth-child(3)');
+                if (mouth) {
+                    mouth.setAttribute('ry', '2');
+                    mouth.setAttribute('rx', '3');
+                }
+            });
+        });
+    }
+    
     // Event Listeners
     if (generatePlanBtn) {
         generatePlanBtn.addEventListener('click', function() {
@@ -211,9 +488,6 @@ document.addEventListener('DOMContentLoaded', function() {
         // Load user profile data
         loadUserData()
             .then(() => {
-                // Display user ratings in the skills assessment section
-                updateSkillsRatingsDisplay();
-                
                 // Auto-fill form with user data if available
                 prefillFormWithUserData();
                 
@@ -224,53 +498,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 console.error('Error initializing career planner:', error);
                 showErrorMessage('Failed to load your data. Please try again later.');
             });
-    }
-    
-    /**
-     * Update skills ratings display with the user's current ratings
-     */
-    function updateSkillsRatingsDisplay() {
-        if (!userRatings) return;
-        
-        // Update technical skills rating
-        const technicalRating = document.getElementById('technicalRating');
-        if (technicalRating) {
-            technicalRating.textContent = userRatings.technicalSkills;
-            const ratingFill = technicalRating.closest('.skill-rating-item').querySelector('.rating-fill');
-            if (ratingFill) {
-                ratingFill.style.width = `${(userRatings.technicalSkills / 5) * 100}%`;
-            }
-        }
-        
-        // Update interview preparation rating
-        const interviewRating = document.getElementById('interviewRating');
-        if (interviewRating) {
-            interviewRating.textContent = userRatings.interviewPreparation;
-            const ratingFill = interviewRating.closest('.skill-rating-item').querySelector('.rating-fill');
-            if (ratingFill) {
-                ratingFill.style.width = `${(userRatings.interviewPreparation / 5) * 100}%`;
-            }
-        }
-        
-        // Update resume readiness rating
-        const resumeRating = document.getElementById('resumeRating');
-        if (resumeRating) {
-            resumeRating.textContent = userRatings.resumeReadiness;
-            const ratingFill = resumeRating.closest('.skill-rating-item').querySelector('.rating-fill');
-            if (ratingFill) {
-                ratingFill.style.width = `${(userRatings.resumeReadiness / 5) * 100}%`;
-            }
-        }
-        
-        // Update job search activity rating
-        const jobSearchRating = document.getElementById('jobSearchRating');
-        if (jobSearchRating) {
-            jobSearchRating.textContent = userRatings.jobSearchActivity;
-            const ratingFill = jobSearchRating.closest('.skill-rating-item').querySelector('.rating-fill');
-            if (ratingFill) {
-                ratingFill.style.width = `${(userRatings.jobSearchActivity / 5) * 100}%`;
-            }
-        }
     }
     
     /**
@@ -374,18 +601,12 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     /**
-     * Show the career plan form with enhanced animations
+     * Show the career plan form
      */
     function showPlanForm() {
         planEmptyState.style.display = 'none';
         careerPlanContainer.style.display = 'none';
         planGeneratorForm.style.display = 'block';
-        
-        // Add entrance animation
-        planGeneratorForm.classList.add('form-entrance');
-        setTimeout(() => {
-            planGeneratorForm.classList.remove('form-entrance');
-        }, 500);
     }
     
     /**
@@ -444,375 +665,11 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     /**
-     * Generate career plan based on form data and user profile
-     * Enhanced to show loading tasks and animations
-     */
-    function generateCareerPlan() {
-        // Validate form data
-        if (!validatePlanForm()) {
-            return;
-        }
-        
-        // Show loading state
-        planGeneratorForm.style.display = 'none';
-        planLoading.style.display = 'flex';
-        
-        // Simulate the loading tasks progression
-        const loadingTasks = planLoading.querySelectorAll('.loading-task');
-        if (loadingTasks && loadingTasks.length > 0) {
-            // First task already complete
-            
-            // After 2 seconds, show the second task as complete
-            setTimeout(() => {
-                loadingTasks[1].classList.remove('in-progress');
-                loadingTasks[1].querySelector('i').classList.remove('fa-spinner', 'fa-spin');
-                loadingTasks[1].querySelector('i').classList.add('fa-check-circle');
-                
-                // Start the third task
-                loadingTasks[2].classList.remove('pending');
-                loadingTasks[2].classList.add('in-progress');
-                loadingTasks[2].querySelector('i').classList.remove('fa-circle');
-                loadingTasks[2].querySelector('i').classList.add('fa-spinner', 'fa-spin');
-                
-                // After 3 more seconds, complete the third task and finish loading
-                setTimeout(() => {
-                    loadingTasks[2].classList.remove('in-progress');
-                    loadingTasks[2].querySelector('i').classList.remove('fa-spinner', 'fa-spin');
-                    loadingTasks[2].querySelector('i').classList.add('fa-check-circle');
-                    
-                    // Now call the actual plan generation
-                    generatePlanContent();
-                }, 3000);
-            }, 2000);
-        } else {
-            // If loading tasks not found, just generate the plan directly
-            setTimeout(() => {
-                generatePlanContent();
-            }, 2000);
-        }
-    }
-    
-    /**
-     * Actual plan content generation logic
-     */
-    function generatePlanContent() {
-        // Prepare data for GPT
-        const planRequestData = {
-            user: {
-                profile: userProfile,
-                skills: userProfile.skills || [],
-                experience: userProfile.experience || [],
-                education: userProfile.education || [],
-                ratings: userRatings
-            },
-            goals: {
-                shortTerm: shortTermGoalInput.value,
-                longTerm: longTermGoalInput.value,
-                dreamRole: dreamRoleInput.value,
-                dreamCompany: dreamCompanyInput.value
-            },
-            challenges: careerChallengesInput.value,
-            preferences: workPreferencesInput.value
-        };
-        
-        // Call GPT API
-        callGPTForCareerPlan(planRequestData)
-            .then(planData => {
-                careerPlanData = planData;
-                
-                // Save the plan to local storage or file system
-                saveCareerPlan(planData);
-                
-                // Render the career plan
-                renderCareerPlan(planData);
-                
-                // Hide loading and show plan with animation
-                planLoading.style.display = 'none';
-                careerPlanContainer.style.display = 'block';
-                careerPlanContainer.classList.add('plan-entrance');
-                setTimeout(() => {
-                    careerPlanContainer.classList.remove('plan-entrance');
-                }, 500);
-            })
-            .catch(error => {
-                console.error('Error generating career plan:', error);
-                planLoading.style.display = 'none';
-                planEmptyState.style.display = 'flex';
-                showErrorMessage('Failed to generate your career plan. Please try again later.');
-            });
-    }
-    
-    /**
-     * Validate the plan form
-     * @returns {boolean} - Whether the form is valid
-     */
-    function validatePlanForm() {
-        // Basic validation
-        if (!dreamRoleInput.value.trim()) {
-            showErrorMessage('Please enter your dream role');
-            dreamRoleInput.focus();
-            return false;
-        }
-        
-        return true;
-    }
-    
-    /**
-     * Call GPT API to generate career plan
-     * @param {Object} requestData - Data for career plan generation
-     * @returns {Promise<Object>} - Career plan data
-     */
-    function callGPTForCareerPlan(requestData) {
-        // For demo purposes, we'll use a static API key from the resume_editor.py
-        // In production, this should be securely handled server-side
-        const apiKey = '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';
-        
-        return new Promise((resolve, reject) => {
-            // First attempt to use the OpenAI client if available
-            if (typeof openai !== 'undefined') {
-                try {
-                    const client = new openai.OpenAI({ apiKey });
-                    
-                    client.chat.completions.create({
-                        model: "gpt-4o",
-                        messages: [
-                            {
-                                role: "system", 
-                                content: "You are a career planning expert specializing in creating personalized career development plans. Generate a detailed career development plan in JSON format."
-                            },
-                            {
-                                role: "user", 
-                                content: JSON.stringify(requestData)
-                            }
-                        ],
-                        response_format: { type: "json_object" }
-                    })
-                    .then(response => {
-                        try {
-                            const planData = JSON.parse(response.choices[0].message.content);
-                            resolve(planData);
-                        } catch (err) {
-                            console.error('Error parsing GPT response:', err);
-                            // Fall back to mock data
-                            resolve(generateMockCareerPlan(requestData));
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error calling OpenAI API:', error);
-                        // Fall back to mock data
-                        resolve(generateMockCareerPlan(requestData));
-                    });
-                } catch (error) {
-                    console.error('Error initializing OpenAI client:', error);
-                    // Fall back to mock data
-                    resolve(generateMockCareerPlan(requestData));
-                }
-            } else {
-                // Fall back to fetch API
-                fetch('https://api.openai.com/v1/chat/completions', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${apiKey}`
-                    },
-                    body: JSON.stringify({
-                        model: "gpt-4o",
-                        messages: [
-                            {
-                                role: "system", 
-                                content: "You are a career planning expert specializing in creating personalized career development plans. Generate a detailed career development plan in JSON format."
-                            },
-                            {
-                                role: "user", 
-                                content: JSON.stringify(requestData)
-                            }
-                        ],
-                        response_format: { type: "json_object" }
-                    })
-                })
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error(`OpenAI API responded with status: ${response.status}`);
-                    }
-                    return response.json();
-                })
-                .then(data => {
-                    try {
-                        const planData = JSON.parse(data.choices[0].message.content);
-                        resolve(planData);
-                    } catch (err) {
-                        console.error('Error parsing GPT response:', err);
-                        // Fall back to mock data
-                        resolve(generateMockCareerPlan(requestData));
-                    }
-                })
-                .catch(error => {
-                    console.error('Error calling OpenAI API via fetch:', error);
-                    // Fall back to mock data
-                    resolve(generateMockCareerPlan(requestData));
-                });
-            }
-        });
-    }
-    
-    /**
-     * Generate mock career plan data for testing or fallback
-     * @param {Object} requestData - Original request data
-     */
-    function generateMockCareerPlan(requestData) {
-        const dreamRole = requestData.goals.dreamRole || 'Software Developer';
-        
-        return {
-            title: `Your ${dreamRole} Career Adventure`,
-            summary: `Based on your skills and goals, we've crafted a personalized plan to guide your career journey toward becoming a ${dreamRole}.`,
-            shortTermGoals: [
-                {
-                    title: "Master modern JavaScript frameworks",
-                    description: "Focus on React and expand to Next.js to increase your frontend expertise.",
-                    timeframe: "3 months"
-                },
-                {
-                    title: "Contribute to open source projects",
-                    description: "Find 2-3 projects aligned with your interests and make meaningful contributions.",
-                    timeframe: "4 months"
-                },
-                {
-                    title: "Develop a portfolio project",
-                    description: "Create a full-stack application showcasing your skills and problem-solving abilities.",
-                    timeframe: "6 months"
-                }
-            ],
-            midTermGoals: [
-                {
-                    title: "Obtain relevant certifications",
-                    description: "Pursue certifications that will enhance your credibility in your field.",
-                    timeframe: "8 months"
-                },
-                {
-                    title: "Build your professional network",
-                    description: "Attend industry meetups and connect with professionals in your target companies.",
-                    timeframe: "6-12 months"
-                }
-            ],
-            longTermGoals: [
-                {
-                    title: `Secure a ${dreamRole} role`,
-                    description: `Land a position that aligns with your skills and interests in the ${dreamRole} field.`,
-                    timeframe: "1-2 years"
-                },
-                {
-                    title: "Develop leadership skills",
-                    description: "Take on projects that allow you to lead teams and mentor junior developers.",
-                    timeframe: "2-3 years"
-                }
-            ],
-            skillsGap: {
-                currentSkills: ["JavaScript", "React", "HTML/CSS", "Node.js"],
-                recommendedSkills: ["Next.js", "TypeScript", "GraphQL", "AWS/Cloud services"],
-                recommendations: [
-                    "Focus on TypeScript as it's becoming an industry standard",
-                    "Learn cloud deployment with AWS or similar platforms",
-                    "Expand your database knowledge beyond basics"
-                ]
-            },
-            actionItems: [
-                {
-                    title: "Complete a Next.js course",
-                    description: "Enroll in a comprehensive Next.js course to build on your React knowledge.",
-                    priority: "high",
-                    deadline: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString()
-                },
-                {
-                    title: "Update your GitHub profile",
-                    description: "Refresh your GitHub profile with new projects and optimize your README files.",
-                    priority: "medium",
-                    deadline: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString()
-                },
-                {
-                    title: "Attend a local tech meetup",
-                    description: "Find and attend a local meetup related to your technology interests.",
-                    priority: "medium",
-                    deadline: new Date(Date.now() + 21 * 24 * 60 * 60 * 1000).toISOString()
-                }
-            ],
-            resources: [
-                {
-                    title: "Next.js Documentation",
-                    description: "Official documentation and tutorials for learning Next.js",
-                    type: "Documentation",
-                    url: "https://nextjs.org/docs"
-                },
-                {
-                    title: "TypeScript Handbook",
-                    description: "Comprehensive guide to TypeScript features",
-                    type: "Documentation",
-                    url: "https://www.typescriptlang.org/docs/"
-                },
-                {
-                    title: "Frontend Masters",
-                    description: "In-depth courses on modern web development",
-                    type: "Course Platform",
-                    url: "https://frontendmasters.com/"
-                }
-            ],
-            careerPath: {
-                currentPosition: "Junior Developer",
-                targetPosition: dreamRole,
-                milestones: [
-                    {
-                        title: "Mid-level Developer",
-                        timeframe: "1-2 years",
-                        description: "Build expertise in your tech stack and take on more complex projects"
-                    },
-                    {
-                        title: "Senior Developer",
-                        timeframe: "3-5 years",
-                        description: "Lead technical decisions and mentor junior team members"
-                    }
-                ]
-            }
-        };
-    }
-    
-    /**
-     * Save career plan to file system or local storage
-     * @param {Object} planData - Career plan data to save
-     */
-    function saveCareerPlan(planData) {
-        // Create downloadable JSON file
-        const jsonData = JSON.stringify(planData, null, 2);
-        const blob = new Blob([jsonData], {type: 'application/json'});
-        const url = URL.createObjectURL(blob);
-        
-        // Create a downloadable link
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'career_plan.json';
-        a.style.display = 'none';
-        document.body.appendChild(a);
-        a.click();
-        
-        // Also save to localStorage as a backup
-        try {
-            localStorage.setItem('careerPlan', jsonData);
-            console.log('Career plan saved to localStorage');
-        } catch (error) {
-            console.error('Error saving to localStorage:', error);
-        }
-    }
-    
-    /**
-     * Render the career plan UI with enhanced visualizations
+     * Render the career plan UI
      * @param {Object} planData - Career plan data
      */
     function renderCareerPlan(planData) {
         if (!planData) return;
-        
-        // Update plan title
-        const planTitle = document.getElementById('planTitle');
-        if (planTitle) {
-            planTitle.textContent = planData.title || 'Your Career Adventure Map';
-        }
         
         // Update plan summary
         planSummaryTitle.textContent = planData.title || 'Your Career Adventure Map';
@@ -836,7 +693,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Render resources
         renderResources(planData.resources || []);
         
-        // Render career path map with enhanced animation
+        // Render career path map
         renderCareerPathMap(planData.careerPath || {});
     }
     
@@ -1061,7 +918,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     /**
-     * Render career path map visualization with enhanced animations
+     * Render career path map visualization
      * @param {Object} careerPath - Career path data
      */
     function renderCareerPathMap(careerPath) {
@@ -1075,7 +932,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Get the milestones
         const milestones = careerPath.milestones || [];
         
-        // Set position coordinates
+        // Set position coordinates (this would be better done with D3.js for a real application)
         const startX = 50;
         const startY = 250;
         const endX = 750;
@@ -1092,34 +949,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 const y = startY - (startY - endY) * ((index + 1) / (milestones.length + 1));
                 
                 milestoneElements += `
-                    <circle cx="${x}" cy="${y}" r="8" fill="#5C93ED">
-                        <animate attributeName="r" values="8; 10; 8" dur="3s" repeatCount="indefinite" begin="${index * 0.5}s"/>
-                        <animate attributeName="opacity" values="1; 0.8; 1" dur="3s" repeatCount="indefinite" begin="${index * 0.5}s"/>
-                    </circle>
+                    <circle cx="${x}" cy="${y}" r="8" fill="#5C93ED"/>
                     <text x="${x}" y="${y - 15}" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">${milestone.title}</text>
                 `;
             });
-            
-            // Add goal point with pulsing animation
-            milestoneElements += `
-                <circle cx="${endX}" cy="${endY}" r="10" fill="#80D25B">
-                    <animate attributeName="r" values="10; 12; 10" dur="3s" repeatCount="indefinite"/>
-                    <animate attributeName="opacity" values="1; 0.8; 1" dur="3s" repeatCount="indefinite"/>
-                </circle>
-                <text x="${endX}" y="${endY - 20}" font-family="Inter, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">${targetPosition}</text>
-            `;
-        }
-        
-        // Update the path and milestones
-        const pathElement = careerPathMap.querySelector('path[stroke="url(#mapGradient)"]');
-        if (pathElement) {
-            pathElement.insertAdjacentHTML('afterend', milestoneElements);
-            
-            // Add path animation
-            pathElement.innerHTML = `
-                <animate attributeName="stroke-dasharray" from="${pathElement.getTotalLength()}" to="0" dur="0.5s" fill="freeze"/>
-                <animate attributeName="stroke-dashoffset" from="${pathElement.getTotalLength()}" to="0" dur="1.5s" fill="freeze"/>
-            `;
         }
         
         // Update the currentPositionMarker position
@@ -1130,7 +963,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 <circle cx="${startX - 5}" cy="${startY - 3}" r="2" fill="#333"/>
                 <circle cx="${startX + 5}" cy="${startY - 3}" r="2" fill="#333"/>
                 <path d="M${startX - 3},${startY + 3} Q${startX},${startY + 7} ${startX + 3},${startY + 3}" stroke="#333" stroke-width="1.5" fill="none"/>
-                <text x="${startX}" y="${startY + 25}" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">${currentPosition}</text>
             `;
         }
     }
@@ -1292,27 +1124,4 @@ document.addEventListener('DOMContentLoaded', function() {
             }, 300);
         }, 3000);
     }
-
-    // Add CSS classes for animations
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes formEntrance {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        @keyframes planEntrance {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .form-entrance {
-            animation: formEntrance 0.5s ease-out forwards;
-        }
-        
-        .plan-entrance {
-            animation: planEntrance 0.5s ease-out forwards;
-        }
-    `;
-    document.head.appendChild(style);
 }); 
