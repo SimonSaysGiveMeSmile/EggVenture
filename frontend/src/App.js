@@ -35,17 +35,23 @@ const App = () => {
   );
 
   return (
-    <div className="app-container">
+    <div className="react-app-container" style={{ position: 'fixed', top: 0, right: 0, zIndex: 1000, maxWidth: '300px', background: 'rgba(255,255,255,0.9)', padding: '10px', borderRadius: '0 0 0 10px' }}>
       {!isBackendConnected && (
-        <div className="backend-warning">
+        <div className="backend-warning" style={{ color: 'red', fontWeight: 'bold' }}>
           <strong>Warning:</strong> {healthStatus}
         </div>
       )}
+      {isBackendConnected && (
+        <div className="backend-status" style={{ color: 'green' }}>
+          {healthStatus}
+        </div>
+      )}
       
+      {/* Let the static HTML handle the main content */}
       <Routes>
-        <Route path="/" element={<LegacyPage htmlFile="index.html" />} />
-        <Route path="/app" element={<LegacyPage htmlFile="app.html" />} />
-        <Route path="/profile" element={<LegacyPage htmlFile="profile.html" />} />
+        <Route path="/" element={null} />
+        <Route path="/app" element={null} />
+        <Route path="/profile" element={null} />
         {/* Add more routes for React components as you migrate from HTML */}
       </Routes>
     </div>
