@@ -2,14 +2,24 @@
 
 JobHatch is a comprehensive career development platform that helps job seekers break through isolation and anxiety with daily wins, gamification, and community support.
 
-## Updated Project Structure
+## Project Overview
 
-The project is now organized into two self-contained components:
+JobHatch transforms the job search experience from a source of anxiety to a journey of growth and achievement through:
+
+- 🚀 **AI-powered coaching** and personalized guidance
+- 🎮 **Gamified job search** with missions, progress tracking, and rewards
+- 👥 **Community support** with accountability partners
+- 📊 **Intelligent job matching** and application tools
+- 📈 **Visual progress tracking** to maintain motivation
+
+## Project Structure
+
+The project is organized into two self-contained components:
 
 1. **Frontend** - A React application in the `frontend/` directory (port 3000)
 2. **Backend** - A Flask API server in the `backend/` directory (port 8000)
 
-Each component has its own README.md with specific instructions on how to run it.
+Each component has its own instructions on how to run it.
 
 ## Quick Start
 
@@ -29,26 +39,6 @@ npm start
 
 Then access the application at http://localhost:3000
 
-## Project Structure
-
-The project is organized into two main components:
-
-### Frontend (Port 3000)
-- React-based application
-- Located in the `frontend/` directory
-- Handles UI rendering and user interactions
-- Communicates with the backend via RESTful API calls
-
-### Backend (Port 8000)
-- Flask-based Python API server
-- Located in the `backend/` directory
-- Provides API endpoints for data retrieval and storage
-- Manages user data and application state
-
-### Data Storage
-- User data is stored in the `users/` directory
-- Follows a structured format for profiles, progress, and todos
-
 ## Communication Flow
 
 1. The frontend makes API calls to the backend endpoints
@@ -57,7 +47,40 @@ The project is organized into two main components:
 4. For user interactions, the frontend sends updates to the backend
 5. The backend saves these updates to the appropriate files
 
-## Setup and Development
+## Features
+
+### Core Features
+
+- **Career Progress Tracker**: Visual timeline that shows users' journey progress with customized phases
+- **PDF Resume Upload & Parsing**: Upload your resume PDF and automatically extract job experiences
+- **Resume Improvement with AI**: Use AI to enhance your resume with improved descriptions and suggestions
+- **PDF Generation**: Generate professional PDF resumes with your improved content
+- **Cover Letter Enhancement**: Upload cover letters and improve them using AI
+- **Experience Management**: View, edit, and manage your work experiences
+
+### Career Progress Tracker
+
+The Career Progress Tracker is a visual component that shows users their progress through the job hunt journey, featuring:
+
+- Overall progress percentage display
+- Category-specific progress bars (Resume, Applications, Interviews)
+- Visual timeline of the career "hatching" process with four phases:
+  1. Preparation - Complete profile, optimize resume, set goals
+  2. Application - Apply to jobs, network, attend events
+  3. Interviews - Prepare for interviews, practice, follow up
+  4. Offer & Success - Evaluate offers, negotiate, transition
+
+## API Endpoints
+
+The backend exposes the following API endpoints:
+
+- `GET /api/health` - Health check endpoint
+- `GET /api/user/:userId/profile` - Get user profile data
+- `GET /api/user/:userId/progress/ratings` - Get user ratings data
+- `POST /api/user/:userId/progress/ratings` - Update user ratings data
+- `GET /api/user/:userId/progress/todos` - Get user todos data
+
+## Development
 
 ### Prerequisites
 - Node.js (v14+) for the frontend
@@ -96,132 +119,25 @@ npm install
 npm start
 ```
 
-### Accessing the Application
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:8000
+### Technical Structure
 
-## API Endpoints
+#### Frontend Components
+- React application structure for modern SPA experience
+- Career Progress Tracker for visualizing user journey
+- Resume and cover letter editors with AI integration
+- Job search and buddy matching interfaces
 
-The backend exposes the following API endpoints:
-
-- `GET /api/health` - Health check endpoint
-- `GET /api/user/:userId/profile` - Get user profile data
-- `GET /api/user/:userId/progress/ratings` - Get user ratings data
-- `POST /api/user/:userId/progress/ratings` - Update user ratings data
-- `GET /api/user/:userId/progress/todos` - Get user todos data
-
-## Project Details
-
-JobHatch gamifies career development through:
-- AI-powered coaching and guidance
-- Gamified job search with missions and progress tracking
-- Community support with accountability partners
-- Intelligent job matching and application tools
-
-## Features
-
-- **PDF Resume Upload & Parsing**: Upload your resume PDF and automatically extract job experiences.
-- **Resume Improvement with GPT**: Use AI to enhance your resume with improved descriptions and suggestions.
-- **PDF Generation**: Generate professional PDF resumes with your improved content.
-- **Cover Letter Enhancement**: Upload cover letters and improve them using GPT.
-- **Experience Management**: View, edit, and manage your work experiences.
-
-## Installation & Setup
-
-### Prerequisites
-
-- Python 3.8 or higher
-- Node.js and npm (if using npm scripts)
-- Web browser
-
-### Setup Instructions
-
-1. Clone the repository:
-   ```
-   git clone <repository-url>
-   cd JobHatch
-   ```
-
-2. Start the application:
-   ```
-   python start.py
-   ```
-
-This will:
-- Install required Python dependencies
-- Start the backend server (Flask)
-- Start a simple HTTP server for the frontend
-- Open your browser to the application
-
-## Usage
-
-### Resume Management
-
-1. Navigate to the "Resume" tab in the application
-2. Click on "Upload Existing" to upload your resume PDF
-3. Review the parsed job experiences
-4. Click "Improve Resume with AI" to enhance your resume
-5. Review the AI suggestions and download your improved resume
-
-### Cover Letter Management
-
-1. Navigate to the "Cover Letters" tab
-2. Upload an existing cover letter or write one from scratch
-3. Use the AI enhancement feature to improve your cover letter
-4. Download the improved PDF
-
-## Architecture
-
-The system consists of:
-
-- **Frontend**: HTML, CSS, and JavaScript for the user interface
-- **Backend**: Python Flask server for processing and AI integration
-- **Storage**: Local file system organized by user
-- **AI**: GPT integration for resume and cover letter improvement
-
-## Technical Details
-
-### Backend Components
-
+#### Backend Components
 - `server.py`: Main Flask server that handles API requests
 - `parser.py`: PDF parsing functionality using pdfplumber and PyPDF2
 - `resume_editor.py`: Resume improvement with GPT integration
 - `api_handler.py`: API endpoints for frontend-backend communication
 
-### Frontend Components
+## Deployment
 
-- `resume_service.js`: JavaScript service for API communication
-- `resume_handler.js`: JavaScript handlers for UI interactions
+### Deploying to Vercel
 
-## Development
-
-For development or customization:
-
-1. Backend code is in the `server/` directory
-2. Frontend code is in the `src/` directory
-3. User data is stored in the `users/` directory
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Acknowledgments
-
-- OpenAI for the GPT API
-- Flask for the backend framework
-- ReportLab for PDF generation
-
-## Deploying to Vercel
-
-The application is designed to be easily deployed to Vercel with serverless functions handling backend operations. Follow these steps to deploy:
-
-### Prerequisites
-
-- A Vercel account (https://vercel.com)
-- Node.js installed locally (version 14.x or higher)
-- Vercel CLI (optional, but recommended for local development)
-
-### Deployment Steps
+The application is designed to be easily deployed to Vercel with serverless functions handling backend operations.
 
 1. **Install Vercel CLI** (optional but recommended):
    ```
@@ -240,21 +156,15 @@ The application is designed to be easily deployed to Vercel with serverless func
    
    Alternatively, you can connect your GitHub repository to Vercel for automatic deployments.
 
-### Local Development
+## License
 
-To run the app locally with Vercel dev:
+This project is licensed under the MIT License - see the LICENSE file for details.
 
-1. Install dependencies:
-   ```
-   npm install
-   ```
+## Acknowledgments
 
-2. Start the development server:
-   ```
-   npm run dev
-   ```
-
-3. Open your browser to `http://localhost:3000`
+- OpenAI for the GPT API
+- React and Flask for the frontend and backend frameworks
+- ReportLab for PDF generation
 
 ## Backend Architecture for Vercel
 

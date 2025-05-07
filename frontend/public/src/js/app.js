@@ -4,6 +4,14 @@ document.addEventListener('DOMContentLoaded', function() {
     const navLinks = document.querySelectorAll('.app-nav-link');
     const tabContents = document.querySelectorAll('.tab-content');
     
+    // Initialize status chart
+    if (typeof initializeStatusChart === 'function') {
+        console.log('Initializing status chart from app.js');
+        initializeStatusChart();
+    } else {
+        console.error('Status chart initialization function not found');
+    }
+    
     navLinks.forEach(link => {
         link.addEventListener('click', function(e) {
             e.preventDefault();
