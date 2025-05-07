@@ -3,7 +3,6 @@ from flask_cors import CORS
 import os
 import json
 from api_handler import APIHandler
-from parser import PDFParser
 from resume_editor import ResumeEditor
 
 app = Flask(__name__)
@@ -12,8 +11,6 @@ CORS(app)
 # Initialize API handler
 api_handler = APIHandler()
 
-# Initialize PDF parser
-pdf_parser = PDFParser()
 
 # Initialize resume editor
 resume_editor = ResumeEditor()
