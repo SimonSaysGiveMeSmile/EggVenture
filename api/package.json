@@ -1,0 +1,9 @@
+{
+  "name": "jobhatch-api-proxy",
+  "version": "1.0.0",
+  "description": "API proxy for JobHatch frontend to backend communication",
+  "main": "proxy.js",
+  "dependencies": {
+    "http-proxy-middleware": "^2.0.6"
+  }
+} 

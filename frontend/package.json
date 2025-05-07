@@ -8,13 +8,16 @@
     "react-router-dom": "^6.15.0",
     "react-scripts": "5.0.1",
     "chart.js": "^3.9.1",
-    "axios": "^1.5.0"
+    "axios": "^1.5.0",
+    "http-proxy-middleware": "^2.0.6",
+    "fs-extra": "^11.1.1"
   },
   "scripts": {
     "start": "set PORT=3000 && react-scripts start",
     "start:win": "set PORT=3000 && react-scripts start",
     "start:unix": "PORT=3000 react-scripts start",
     "build": "react-scripts build",
+    "postbuild": "node build-script.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },

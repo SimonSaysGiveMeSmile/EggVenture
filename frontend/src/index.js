@@ -4,12 +4,15 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import App from './App';
 import './index.css';
 
-// Create a separate div for React that doesn't interfere with static content
-const reactRoot = document.createElement('div');
-reactRoot.id = 'react-root';
-document.body.appendChild(reactRoot);
+// Create root element if it doesn't exist
+const rootElement = document.getElementById('root') || (() => {
+  const root = document.createElement('div');
+  root.id = 'root';
+  document.body.appendChild(root);
+  return root;
+})();
 
-const root = ReactDOM.createRoot(reactRoot);
+const root = ReactDOM.createRoot(rootElement);
 root.render(
   <React.StrictMode>
     <Router>
