@@ -29,102 +29,114 @@ document.addEventListener('DOMContentLoaded', function() {
     };
     
     // Handle navigation to step 2
-    toStep2Btn.addEventListener('click', function(e) {
-        e.preventDefault();
-        
-        // Validate step 1
-        const dreamJob = document.getElementById('dreamJob').value;
-        const industry = document.getElementById('industry').value;
-        
-        if (dreamJob.trim() === '') {
-            showStepError('dreamJob', 'Please enter your dream job title');
-            return;
-        }
-        
-        // Store data
-        onboardingData.jobTitle = dreamJob;
-        onboardingData.industry = industry;
-        
-        // Move to step 2
-        step1.style.display = 'none';
-        step2.style.display = 'flex';
-        
-        // Update progress bar
-        updateProgressBar(2);
-    });
+    if (toStep2Btn) {
+        toStep2Btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Validate step 1
+            const dreamJob = document.getElementById('dreamJob').value;
+            const industry = document.getElementById('industry').value;
+            
+            if (dreamJob.trim() === '') {
+                showStepError('dreamJob', 'Please enter your dream job title');
+                return;
+            }
+            
+            // Store data
+            onboardingData.jobTitle = dreamJob;
+            onboardingData.industry = industry;
+            
+            // Move to step 2
+            step1.style.display = 'none';
+            step2.style.display = 'flex';
+            
+            // Update progress bar
+            updateProgressBar(2);
+        });
+    }
     
     // Handle navigation to step 3
-    toStep3Btn.addEventListener('click', function(e) {
-        e.preventDefault();
-        
-        // Validate and store data
-        const targetCompanies = document.getElementById('targetCompanies').value;
-        const experience = document.getElementById('experience').value;
-        
-        // Store data
-        if (targetCompanies.trim() !== '') {
-            onboardingData.targetCompanies = targetCompanies.split(',').map(company => company.trim());
-        }
-        onboardingData.yearsOfExperience = experience;
-        
-        // Move to step 3
-        step2.style.display = 'none';
-        step3.style.display = 'flex';
-        
-        // Update progress bar
-        updateProgressBar(3);
-    });
+    if (toStep3Btn) {
+        toStep3Btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Validate and store data
+            const targetCompanies = document.getElementById('targetCompanies').value;
+            const experience = document.getElementById('experience').value;
+            
+            // Store data
+            if (targetCompanies.trim() !== '') {
+                onboardingData.targetCompanies = targetCompanies.split(',').map(company => company.trim());
+            }
+            onboardingData.yearsOfExperience = experience;
+            
+            // Move to step 3
+            step2.style.display = 'none';
+            step3.style.display = 'flex';
+            
+            // Update progress bar
+            updateProgressBar(3);
+        });
+    }
     
     // Handle navigation to step 4
-    toStep4Btn.addEventListener('click', function(e) {
-        e.preventDefault();
-        
-        // Get selected skills
-        const selectedSkills = [];
-        document.querySelectorAll('.skill-option.selected').forEach(skill => {
-            selectedSkills.push(skill.getAttribute('data-skill'));
+    if (toStep4Btn) {
+        toStep4Btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Get selected skills
+            const selectedSkills = [];
+            document.querySelectorAll('.skill-option.selected').forEach(skill => {
+                selectedSkills.push(skill.getAttribute('data-skill'));
+            });
+            
+            // Store data
+            onboardingData.skillsToImprove = selectedSkills;
+            
+            // Move to step 4
+            step3.style.display = 'none';
+            step4.style.display = 'flex';
+            
+            // Update progress bar
+            updateProgressBar(4);
         });
-        
-        // Store data
-        onboardingData.skillsToImprove = selectedSkills;
-        
-        // Move to step 4
-        step3.style.display = 'none';
-        step4.style.display = 'flex';
-        
-        // Update progress bar
-        updateProgressBar(4);
-    });
+    }
     
     // Handle going back to step 1
-    backToStep1Btn.addEventListener('click', function(e) {
-        e.preventDefault();
-        step2.style.display = 'none';
-        step1.style.display = 'flex';
-        
-        // Update progress bar
-        updateProgressBar(1);
-    });
+    if (backToStep1Btn) {
+        backToStep1Btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            step2.style.display = 'none';
+            step1.style.display = 'flex';
+            
+            // Update progress bar
+            updateProgressBar(1);
+        });
+    }
     
     // Handle going back to step 2
-    backToStep2Btn.addEventListener('click', function(e) {
-        e.preventDefault();
-        step3.style.display = 'none';
-        step2.style.display = 'flex';
-        
-        // Update progress bar
-        updateProgressBar(2);
-    });
+    if (backToStep2Btn) {
+        backToStep2Btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            step3.style.display = 'none';
+            step2.style.display = 'flex';
+            
+            // Update progress bar
+            updateProgressBar(2);
+        });
+    }
     
     // Handle going back to step 3
-    backToStep3Btn.addEventListener('click', function(e) {
-        e.preventDefault();
-        step4.style.display = 'none';
-        step3.style.display = 'flex';
-        
-        // Update progress bar
-        updateProgressBar(3);
-    });
+    if (backToStep3Btn) {
+        backToStep3Btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            step4.style.display = 'none';
+            step3.style.display = 'flex';
+            
+            // Update progress bar
+            updateProgressBar(3);
+        });
+    }
     
     // Handle skill selection
     const skillOptions = document.querySelectorAll('.skill-option');
@@ -153,30 +165,32 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     
     // Handle completing onboarding
-    completeOnboardingBtn.addEventListener('click', function(e) {
-        e.preventDefault();
-        
-        // Get timeline selection
-        const jobTimeline = document.getElementById('jobTimeline').value;
-        
-        // Store data
-        onboardingData.jobTimeline = jobTimeline;
-        
-        // Save all onboarding data (in a real app, this would be sent to an API)
-        console.log('Onboarding completed with data:', onboardingData);
-        
-        // Show success message
-        showSuccessMessage('Your career journey has begun!');
-        
-        // Close onboarding and redirect to dashboard
-        // In a real app, this would redirect to the user's dashboard
-        // For this demo, we'll just return to the homepage
-        setTimeout(() => {
-            onboardingContainer.style.display = 'none';
-            document.body.style.overflow = '';
-            showSuccessMessage('Welcome to JobHatch!');
-        }, 1000);
-    });
+    if (completeOnboardingBtn) {
+        completeOnboardingBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Get timeline selection
+            const jobTimeline = document.getElementById('jobTimeline').value;
+            
+            // Store data
+            onboardingData.jobTimeline = jobTimeline;
+            
+            // Save all onboarding data (in a real app, this would be sent to an API)
+            console.log('Onboarding completed with data:', onboardingData);
+            
+            // Show success message
+            showSuccessMessage('Your career journey has begun!');
+            
+            // Close onboarding and redirect to dashboard
+            // In a real app, this would redirect to the user's dashboard
+            // For this demo, we'll just return to the homepage
+            setTimeout(() => {
+                onboardingContainer.style.display = 'none';
+                document.body.style.overflow = '';
+                showSuccessMessage('Welcome to JobHatch!');
+            }, 1000);
+        });
+    }
     
     // Handle going back to home from any step
     homeBackButtons.forEach(button => {

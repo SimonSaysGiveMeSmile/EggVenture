@@ -4,23 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JobHatch - Hatch your career. Together.</title>
-    <link rel="icon" href="%PUBLIC_URL%/src/assets/images/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="%PUBLIC_URL%/src/css/styles.css">
-    <link rel="stylesheet" href="%PUBLIC_URL%/src/css/modal.css">
-    <link rel="stylesheet" href="%PUBLIC_URL%/src/css/onboarding.css">
-    <link rel="stylesheet" href="%PUBLIC_URL%/src/css/about.css">
-    <link rel="stylesheet" href="%PUBLIC_URL%/src/css/homeDashboard.css">
+    <link rel="icon" href="src/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="src/css/styles.css">
+    <link rel="stylesheet" href="src/css/modal.css">
+    <link rel="stylesheet" href="src/css/onboarding.css">
+    <link rel="stylesheet" href="src/css/about.css">
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Chart.js for radar chart - using a stable version -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
 </head>
 <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    
     <!-- Header/Navigation -->
     <header class="header">
         <div class="container header-container">
@@ -67,7 +61,7 @@
                     </div>
                 </div>
                 <div class="hero-image">
-                    <img src="src/assets/images/chick.svg" alt="Career Pet Chick" class="main-image">
+                    <img src="src/assets/images/chicken.png" alt="Career Pet Chick" class="main-image">
                     <div class="feature-bubble resume">
                         <img src="src/assets/images/missions-icon.svg" alt="Document Icon">
                         <div class="bubble-content">
@@ -212,6 +206,31 @@
 
     <!-- Tab Content - How It Works -->
     <div class="tab-content" id="how-it-works">
+        <!-- Roadmap Section -->
+        <div class="roadmap-section">
+            <div class="roadmap-container">
+                <div class="roadmap-path">
+                    <svg viewBox="0 0 1000 200" class="roadmap-svg">
+                        <path d="M 50 150 Q 250 50, 450 150 Q 650 250, 850 100" fill="none" stroke="#7b6ef6" stroke-width="24" stroke-linecap="round"/>
+                        <path d="M 50 150 Q 250 50, 450 150 Q 650 250, 850 100" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="20,20"/>
+                    </svg>
+                    <div class="milestone milestone-1">1</div>
+                    <div class="milestone milestone-2">2</div>
+                    <div class="milestone milestone-3">3</div>
+                    <div class="milestone milestone-4">4</div>
+                    <div class="milestone milestone-5">5</div>
+                </div>
+                <div class="milestone-labels">
+                    <div class="milestone-label">Hatch your plan</div>
+                    <div class="milestone-label">Build Daily Habits</div>
+                    <div class="milestone-label">Find Allies</div>
+                    <div class="milestone-label">Boost Your Power</div>
+                    <div class="milestone-label">Win the Game</div>
+                </div>
+            </div>
+        </div>
+        <!-- End Roadmap Section -->
+
         <!-- How It Works Section -->
         <section class="how-it-works">
             <div class="container">
@@ -404,7 +423,7 @@
                     </a>
                 </div>
                 <div class="app-access-visual">
-                    <img src="src/assets/images/chick.svg" alt="Career Pet Chick" class="access-pet">
+                    <img src="src/assets/images/flychick.gif" alt="Career Pet Chick" class="access-pet">
                     <div class="floating-element element-1">
                         <i class="fas fa-briefcase"></i>
                     </div>
@@ -558,182 +577,51 @@
         </div>
     </div>
 
-    <!-- Onboarding Process (initially hidden) -->
-    <div class="onboarding-container" id="onboardingContainer" style="display: none;">
-        <!-- Step 1: Job Goals -->
-        <div class="onboarding-step" id="onboardingStep1">
-            <div class="onboarding-header">
-                <img src="src/assets/images/jobhatch-logo.svg" alt="JobHatch Logo" class="onboarding-logo">
-                <h2>Set Up Your Career Goals</h2>
-                <div class="progress-bar">
-                    <div class="progress" style="width: 25%;"></div>
-                </div>
-                <p class="step-indicator">Step 1 of 4</p>
-            </div>
-            <form class="onboarding-form">
-                <h3>What job are you looking for?</h3>
-                <div class="form-group">
-                    <label for="dreamJob">Dream Job Title</label>
-                    <input type="text" id="dreamJob" placeholder="e.g. Software Engineer, Marketing Specialist">
-                </div>
-                <div class="form-group">
-                    <label for="industry">Industry</label>
-                    <select id="industry">
-                        <option value="">Select Industry</option>
-                        <option value="tech">Technology</option>
-                        <option value="healthcare">Healthcare</option>
-                        <option value="finance">Finance</option>
-                        <option value="education">Education</option>
-                        <option value="retail">Retail</option>
-                        <option value="marketing">Marketing</option>
-                    </select>
-                </div>
-                <div class="onboarding-nav">
-                    <button type="button" class="btn btn-outline btn-back">
-                        <i class="fas fa-arrow-left"></i> Home
-                    </button>
-                    <button type="button" class="btn btn-primary btn-next" id="toStep2">
-                        Next <i class="fas fa-arrow-right"></i>
-                    </button>
-                </div>
-            </form>
+    <!-- Multi-step Onboarding Modal -->
+    <div class="modal" id="onboardingModal" style="display:none;">
+      <div class="modal-content onboarding-modal-content">
+        <span class="close-modal" id="closeOnboardingModal">&times;</span>
+        <div id="onboardingStep1" class="onboarding-step">
+          <h2>🟢 Step 1: 🎯 Role Identification</h2>
+          <p>What brings you to JobHatch?</p>
+          <button class="onboarding-btn" data-role="mentee">👩‍💼 I'm looking for a job (Mentee)</button>
+          <button class="onboarding-btn" data-role="mentor">🌟 I'd like to mentor or support others</button>
+          <button class="onboarding-btn" data-role="both">🔁 I want to do both</button>
         </div>
-
-        <!-- Step 2: Target Companies -->
-        <div class="onboarding-step" id="onboardingStep2" style="display: none;">
-            <div class="onboarding-header">
-                <h2>Set Up Your Career Goals</h2>
-                <div class="progress-bar">
-                    <div class="progress" style="width: 50%;"></div>
-                </div>
-                <p class="step-indicator">Step 2 of 4</p>
-            </div>
-            <form class="onboarding-form">
-                <h3>Target companies</h3>
-                <div class="form-group">
-                    <label for="targetCompanies">Companies you'd love to work for</label>
-                    <input type="text" id="targetCompanies" placeholder="e.g. Google, Microsoft, Amazon">
-                    <p class="input-hint">Separate multiple companies with commas</p>
-                </div>
-                <div class="form-group">
-                    <label for="experience">Years of Experience</label>
-                    <select id="experience">
-                        <option value="0-1">0-1 years</option>
-                        <option value="1-2">1-2 years</option>
-                        <option value="2-3" selected>2-3 years</option>
-                        <option value="3-5">3-5 years</option>
-                        <option value="5+">5+ years</option>
-                    </select>
-                </div>
-                <div class="onboarding-nav">
-                    <button type="button" class="btn btn-outline btn-back" id="backToStep1">
-                        <i class="fas fa-arrow-left"></i> Back
-                    </button>
-                    <button type="button" class="btn btn-primary btn-next" id="toStep3">
-                        Next <i class="fas fa-arrow-right"></i>
-                    </button>
-                </div>
-            </form>
+        <div id="onboardingStep2" class="onboarding-step" style="display:none;">
+          <h2>🔵 Step 2: 🔍 Job Search Status</h2>
+          <p>Are you currently job hunting?</p>
+          <button class="onboarding-btn" data-status="active">✅ Actively applying</button>
+          <button class="onboarding-btn" data-status="exploring">👀 Just exploring</button>
+          <button class="onboarding-btn" data-status="notnow">❌ Not right now</button>
         </div>
-
-        <!-- Step 3: Skills -->
-        <div class="onboarding-step" id="onboardingStep3" style="display: none;">
-            <div class="onboarding-header">
-                <h2>Set Up Your Career Goals</h2>
-                <div class="progress-bar">
-                    <div class="progress" style="width: 75%;"></div>
-                </div>
-                <p class="step-indicator">Step 3 of 4</p>
-            </div>
-            <form class="onboarding-form">
-                <h3>Skills to develop</h3>
-                <p>Select skills you'd like to improve during your job search</p>
-                <div class="skills-grid">
-                    <div class="skill-option selected" data-skill="resume">
-                        <input type="checkbox" id="skillResume" class="skill-checkbox" checked>
-                        <label for="skillResume">Resume Writing</label>
-                    </div>
-                    <div class="skill-option" data-skill="interview">
-                        <input type="checkbox" id="skillInterview" class="skill-checkbox">
-                        <label for="skillInterview">Interview Skills</label>
-                    </div>
-                    <div class="skill-option" data-skill="networking">
-                        <input type="checkbox" id="skillNetworking" class="skill-checkbox">
-                        <label for="skillNetworking">Networking</label>
-                    </div>
-                    <div class="skill-option selected" data-skill="linkedin">
-                        <input type="checkbox" id="skillLinkedin" class="skill-checkbox" checked>
-                        <label for="skillLinkedin">LinkedIn Optimization</label>
-                    </div>
-                    <div class="skill-option" data-skill="cover">
-                        <input type="checkbox" id="skillCover" class="skill-checkbox">
-                        <label for="skillCover">Cover Letters</label>
-                    </div>
-                    <div class="skill-option selected" data-skill="strategy">
-                        <input type="checkbox" id="skillStrategy" class="skill-checkbox" checked>
-                        <label for="skillStrategy">Job Search Strategy</label>
-                    </div>
-                    <div class="skill-option" data-skill="portfolio">
-                        <input type="checkbox" id="skillPortfolio" class="skill-checkbox">
-                        <label for="skillPortfolio">Portfolio Building</label>
-                    </div>
-                    <div class="skill-option" data-skill="speaking">
-                        <input type="checkbox" id="skillSpeaking" class="skill-checkbox">
-                        <label for="skillSpeaking">Public Speaking</label>
-                    </div>
-                </div>
-                <div class="onboarding-nav">
-                    <button type="button" class="btn btn-outline btn-back" id="backToStep2">
-                        <i class="fas fa-arrow-left"></i> Back
-                    </button>
-                    <button type="button" class="btn btn-primary btn-next" id="toStep4">
-                        Next <i class="fas fa-arrow-right"></i>
-                    </button>
-                </div>
-            </form>
+        <div id="onboardingStep3" class="onboarding-step" style="display:none;">
+          <h2>🟡 Step 3: 🧭 Career Clarity Check</h2>
+          <p>Do you have a specific job role or industry in mind?</p>
+          <button class="onboarding-btn" data-clarity="yes">✅ Yes, I know what I'm targeting</button>
+          <button class="onboarding-btn" data-clarity="notSure">❓ Not sure yet</button>
+          <div id="resumeUploadSection" style="display:none; margin-top:1em;">
+            <p>No worries! Our AI Career Coach can guide you based on your background. Please upload your resume to get started.</p>
+            <input type="file" id="resumeUploadInput" accept=".pdf,.doc,.docx" style="display:none;">
+            <button id="resumeUploadBtn"><span style="font-size:1.2em;">➕</span> Upload Resume</button>
+            <button id="noResumeBtn" style="margin-top:10px; background:#fff; color:#4fc3f7; border:2px solid #4fc3f7; border-radius:10px; padding:10px 18px; font-size:1rem; font-weight:600; cursor:pointer;">Build My Resume Now!</button>
+          </div>
         </div>
-
-        <!-- Step 4: Timeline -->
-        <div class="onboarding-step" id="onboardingStep4" style="display: none;">
-            <div class="onboarding-header">
-                <h2>Set Up Your Career Goals</h2>
-                <div class="progress-bar">
-                    <div class="progress" style="width: 100%;"></div>
-                </div>
-                <p class="step-indicator">Step 4 of 4</p>
-            </div>
-            <form class="onboarding-form">
-                <h3>Set your timeline</h3>
-                <div class="form-group">
-                    <label for="jobTimeline">When do you want to land your job?</label>
-                    <select id="jobTimeline">
-                        <option value="1">Within 1 month</option>
-                        <option value="3">Within 3 months</option>
-                        <option value="6" selected>Within 6 months</option>
-                        <option value="12">Within 1 year</option>
-                    </select>
-                </div>
-                <div class="career-pet-section">
-                    <h3>Your Career Pet</h3>
-                    <div class="pet-preview">
-                        <img src="src/assets/images/egg.svg" alt="Career Egg" class="pet-image">
-                        <div class="pet-info">
-                            <h4>Your Career Egg</h4>
-                            <p>Complete tasks to hatch your career pet!</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="onboarding-nav">
-                    <button type="button" class="btn btn-outline btn-back" id="backToStep3">
-                        <i class="fas fa-arrow-left"></i> Back
-                    </button>
-                    <button type="button" class="btn btn-primary btn-complete" id="completeOnboarding">
-                        Start My Journey <i class="fas fa-check"></i>
-                    </button>
-                </div>
-            </form>
+        <div id="onboardingStep4" class="onboarding-step" style="display:none;">
+          <h2>🔴 Step 4: ⏱️ Urgency & Planning</h2>
+          <p>How urgent is your job search?</p>
+          <button class="onboarding-btn" data-urgency="asap">🧨 I need a job ASAP</button>
+          <button class="onboarding-btn" data-urgency="timing">📅 I'm taking my time</button>
+          <button class="onboarding-btn" data-urgency="exploring">🧘 Just exploring possibilities</button>
         </div>
+        <div id="onboardingComplete" class="onboarding-step" style="display:none;">
+          <h2>Welcome to JobHatch!</h2>
+          <p>Your onboarding is complete. You will be routed to the appropriate features or agents based on your answers.</p>
+          <button id="onboardingFinishBtn" class="onboarding-btn">Finish</button>
+        </div>
+      </div>
     </div>
+    <!-- End Multi-step Onboarding Modal -->
 
     <!-- Scripts -->
     <script src="src/js/main.js"></script>
