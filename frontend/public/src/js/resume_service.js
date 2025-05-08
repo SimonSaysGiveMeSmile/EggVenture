@@ -12,13 +12,15 @@ class ResumeService {
     /**
      * Upload a resume PDF for parsing
      * @param {File} file - The resume PDF file
+     * @param {boolean} useAI - Whether to use AI for parsing
      * @returns {Promise} - API response with parsed experiences
      */
-    async uploadResume(file) {
+    async uploadResume(file, useAI = false) {
         try {
             const formData = new FormData();
             formData.append('file', file);
             formData.append('user_id', this.userId);
+            formData.append('use_ai', useAI.toString());
 
             const response = await fetch(`${this.apiBase}/upload/resume`, {
                 method: 'POST',
@@ -69,7 +71,9 @@ class ResumeService {
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify(experiences)
+                body: JSON.stringify({
+                    experiences: experiences
+                })
             });
 
             if (!response.ok) {
@@ -86,10 +90,12 @@ class ResumeService {
 
     /**
      * Generate an improved resume using GPT
+     * @param {Object} resumeData - Complete resume data object
      * @param {String} templateId - Optional template ID to use
+     * @param {boolean} useAI - Whether to use GPT for enhancement
      * @returns {Promise} - API response with improved resume details
      */
-    async generateImprovedResume(templateId = null) {
+    async generateImprovedResume(resumeData = {}, templateId = null, useAI = true) {
         try {
             const response = await fetch(`${this.apiBase}/resume/generate?user_id=${this.userId}`, {
                 method: 'POST',
@@ -97,7 +103,9 @@ class ResumeService {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
-                    template_id: templateId
+                    ...resumeData,
+                    template_id: templateId,
+                    use_ai: useAI
                 })
             });
 
@@ -109,6 +117,62 @@ class ResumeService {
             return await response.json();
         } catch (error) {
             console.error('Error generating improved resume:', error);
+            throw error;
+        }
+    }
+
+    /**
+     * Enhance resume using OpenAI GPT-4o
+     * @param {Object} resumeData - Complete resume data object
+     * @returns {Promise} - API response with enhanced resume
+     */
+    async enhanceResumeWithAI(resumeData) {
+        try {
+            const response = await fetch(`${this.apiBase}/enhance-resume?user_id=${this.userId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(resumeData)
+            });
+
+            if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.error || 'Failed to enhance resume with AI');
+            }
+
+            return await response.json();
+        } catch (error) {
+            console.error('Error enhancing resume with AI:', error);
+            throw error;
+        }
+    }
+
+    /**
+     * Parse a resume with or without AI
+     * @param {File} file - The resume file to parse
+     * @param {boolean} useAI - Whether to use AI for parsing
+     * @returns {Promise} - API response with parsed resume data
+     */
+    async parseResume(file, useAI = true) {
+        try {
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('use_ai', useAI.toString());
+
+            const response = await fetch(`${this.apiBase}/parse-resume`, {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.error || 'Failed to parse resume');
+            }
+
+            return await response.json();
+        } catch (error) {
+            console.error('Error parsing resume:', error);
             throw error;
         }
     }

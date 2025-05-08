@@ -1,5 +1,5 @@
 class ResumeEditor:
-    def __init__(self):
+    def __init__(self, openai_api_key=None):
         # Initialize any configurations or models needed for resume editing
         self.action_verbs = [
             "achieved", "improved", "trained", "maintained", "managed", "created",
@@ -19,6 +19,43 @@ class ResumeEditor:
         # Cache available templates
         self._resume_templates = None
         self._cover_templates = None
+        
+        # Initialize OpenAI integration
+        try:
+            from openai_manager import OpenAIManager
+            self.openai_manager = OpenAIManager(api_key=openai_api_key)
+            self.openai_available = True
+        except ImportError:
+            print("OpenAI integration not available")
+            self.openai_available = False
+    
+    def enhance_resume_with_ai(self, resume_data):
+        """
+        Enhance resume data using OpenAI GPT-4o
+        
+        Args:
+            resume_data (dict): Resume data to enhance
+            
+        Returns:
+            dict: Enhanced resume data
+        """
+        if not self.openai_available:
+            print("OpenAI integration not available, falling back to rule-based enhancement")
+            # If OpenAI is not available, fall back to rule-based improvement
+            if "experience" in resume_data and resume_data["experience"]:
+                resume_data["experience"] = self.improve_experiences(resume_data["experience"])
+            return resume_data
+        
+        try:
+            # Use OpenAI to enhance the resume
+            enhanced_resume = self.openai_manager.enhance_resume(resume_data)
+            return enhanced_resume
+        except Exception as e:
+            print(f"Error enhancing resume with AI: {str(e)}")
+            # Fall back to rule-based improvement
+            if "experience" in resume_data and resume_data["experience"]:
+                resume_data["experience"] = self.improve_experiences(resume_data["experience"])
+            return resume_data
     
     def improve_experiences(self, experiences):
         """

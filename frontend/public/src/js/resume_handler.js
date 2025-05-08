@@ -43,6 +43,9 @@ document.addEventListener('DOMContentLoaded', function() {
     const resumeTemplatesContainer = document.getElementById('resumeTemplatesContainer');
     const coverTemplatesContainer = document.getElementById('coverTemplatesContainer');
     
+    // Add new element for Generate button
+    const generateTempResumeBtn = document.getElementById('generateTempResumeBtn');
+    
     // Load templates on page load
     loadResumeTemplates();
     loadCoverLetterTemplates();
@@ -90,6 +93,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 initializeResumeEditor();
             }
         });
+    }
+    
+    // Add event listener for generate temp resume button
+    if (generateTempResumeBtn) {
+        generateTempResumeBtn.addEventListener('click', handleGenerateTempResume);
     }
     
     // Tab navigation
@@ -184,6 +192,10 @@ document.addEventListener('DOMContentLoaded', function() {
         else if (event.target.matches('#closeTemplateSelector')) {
             hideTemplateSelector();
         }
+        // Generate temp resume button (in case the listener above doesn't catch it)
+        else if (event.target.matches('#generateTempResumeBtn')) {
+            handleGenerateTempResume();
+        }
     });
     
     // Load experiences on page load
@@ -200,6 +212,9 @@ document.addEventListener('DOMContentLoaded', function() {
             }
             
             const file = event.target.files[0];
+            
+            // Check if AI enhancement is enabled
+            const useAI = document.getElementById('useAI')?.checked || false;
             
             // Show parsing UI
             if (resumeParserSection) {
@@ -224,11 +239,13 @@ document.addEventListener('DOMContentLoaded', function() {
             }, 150);
             
             if (parserStatusText) {
-                parserStatusText.textContent = 'Uploading and processing your resume...';
+                parserStatusText.textContent = useAI ? 
+                    'Uploading and processing your resume with AI...' : 
+                    'Uploading and processing your resume...';
             }
             
             // Send to backend for parsing
-            const response = await window.JobHatch.resumeService.uploadResume(file);
+            const response = await window.JobHatch.resumeService.uploadResume(file, useAI);
             
             // Update UI with response
             if (parserStatusText) {
@@ -250,7 +267,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 id: new Date().getTime(),
                 title: `Resume - ${file.name}`,
                 filename: response.filename,
-                date: new Date().toLocaleDateString()
+                date: new Date().toLocaleDateString(),
+                ai_enhanced: useAI
             });
             
         } catch (error) {
@@ -306,52 +324,22 @@ document.addEventListener('DOMContentLoaded', function() {
      * Handle AI resume generation
      */
     async function handleAIResumeGeneration() {
-        try {
-            // Show loading UI
-            showToast('Generating AI resume from your profile...', 'info');
+        // Show AI resume generation UI
+        if (resumeEditorSection) {
+            resumeEditorSection.style.display = 'block';
+            resumeParserSection.style.display = 'none';
             
-            // First check if there are existing experiences to use
-            const experiencesResponse = await window.JobHatch.resumeService.getExperiences();
+            // Initialize empty editor for AI writing
+            initializeResumeEditor();
             
-            if (!experiencesResponse.experiences || experiencesResponse.experiences.length === 0) {
-                showToast('Please add some work experience first or upload a resume', 'warning');
-                
-                // Show the resume editor so user can add experiences
-                if (resumeEditorSection) {
-                    resumeEditorSection.style.display = 'block';
-                    initializeResumeEditor();
-                }
-                return;
+            // Check the AI enhancement checkbox
+            const aiCheckbox = document.getElementById('enhanceWithAI');
+            if (aiCheckbox) {
+                aiCheckbox.checked = true;
             }
             
-            // Get selected template if any
-            const selectedTemplateId = document.body.dataset.selectedResumeTemplate || null;
-            
-            // Generate improved resume with AI
-            const response = await window.JobHatch.resumeService.generateImprovedResume(selectedTemplateId);
-            
-            // Add the resume to the user's list
-            addResumeToList({
-                id: new Date().getTime(),
-                title: 'AI-Generated Resume',
-                filename: response.filename,
-                date: new Date().toLocaleDateString(),
-                isAIGenerated: true,
-                templateId: response.template_id
-            });
-            
-            // Show success message
-            showToast('AI Resume generated successfully!', 'success');
-            
-            // Show the resume in the editor for further customization
-            if (resumeEditorSection) {
-                resumeEditorSection.style.display = 'block';
-                loadResumeIntoEditor(response.improved_experiences);
-            }
-            
-        } catch (error) {
-            console.error('Error generating AI resume:', error);
-            showToast('Error generating AI resume. Please try again later.', 'error');
+            // Show a message about AI enhancement
+            showToast('Fill in your resume details and we\'ll enhance it with AI!', 'info');
         }
     }
     
@@ -607,81 +595,115 @@ document.addEventListener('DOMContentLoaded', function() {
     
     /**
      * Add a resume to the list of user's resumes
-     * @param {Object} resumeData - The resume data to add
+     * @param {Object} resume - The resume object with details
      */
-    function addResumeToList(resumeData) {
-        if (!resumeData || !resumesList) return;
+    function addResumeToList(resume) {
+        if (!resumesList) return;
         
-        // Make sure the resume list is visible
+        // Show the list and hide the empty state
         if (noResumesState) {
             noResumesState.style.display = 'none';
         }
         
-        if (resumesList) {
-            resumesList.style.display = 'block';
+        resumesList.style.display = 'grid';
+        
+        // Create resume item
+        const resumeItem = document.createElement('div');
+        resumeItem.className = 'resume-item';
+        resumeItem.dataset.id = resume.id;
+        
+        // Add the AI enhanced class if this resume was enhanced with AI
+        if (resume.ai_enhanced) {
+            resumeItem.classList.add('ai-enhanced');
         }
         
-        // Check if this resume already exists
-        const existingResume = document.querySelector(`.resume-item[data-id="${resumeData.id}"]`);
-        if (existingResume) {
-            return; // Resume already in the list
+        // Add the templated class if this resume used a template
+        if (resume.template_id) {
+            resumeItem.classList.add('templated');
         }
         
-        // Create the resume item
-            const resumeItem = document.createElement('div');
-            resumeItem.className = 'resume-item';
-        resumeItem.dataset.id = resumeData.id;
+        // Create resume header with icons
+        const resumeHeader = document.createElement('div');
+        resumeHeader.className = 'resume-header';
         
-        // AI badge for AI-generated resumes
-        const aiBadge = resumeData.isAIGenerated ? 
-            '<span class="resume-ai-badge">AI</span>' : '';
+        // Document icon (different based on if AI generated)
+        const resumeIcon = document.createElement('i');
+        if (resume.ai_enhanced) {
+            resumeIcon.className = 'fas fa-file-medical text-primary';
+        } else if (resume.template_id) {
+            resumeIcon.className = 'fas fa-file-alt text-info';
+        } else {
+            resumeIcon.className = 'fas fa-file-alt';
+        }
+        resumeHeader.appendChild(resumeIcon);
         
-        // Template badge if a template was used
-        const templateBadge = resumeData.templateId ? 
-            `<span class="resume-template-badge" data-template="${resumeData.templateId}">Template</span>` : '';
-            
-            resumeItem.innerHTML = `
-            <div class="resume-icon">
-                    <i class="fas fa-file-alt"></i>
-                </div>
-            <div class="resume-details">
-                <div class="resume-header">
-                    <h3>${resumeData.title}</h3>
-                    ${aiBadge}
-                    ${templateBadge}
-                </div>
-                <div class="resume-meta">
-                    <span class="resume-date">
-                        <i class="fas fa-calendar-alt"></i> ${resumeData.date}
-                    </span>
-                </div>
-            </div>
-            <div class="resume-actions">
-                <button class="resume-action-btn resume-preview-btn" data-filename="${resumeData.filename}" title="Preview Resume">
-                    <i class="fas fa-eye"></i>
-                    </button>
-                <button class="resume-action-btn resume-download-btn" data-filename="${resumeData.filename}" title="Download Resume">
-                    <i class="fas fa-download"></i>
-                    </button>
-                <button class="resume-action-btn resume-edit-btn" data-id="${resumeData.id}" title="Edit Resume">
-                    <i class="fas fa-edit"></i>
-                </button>
-                <button class="resume-action-btn resume-delete-btn" data-id="${resumeData.id}" title="Delete Resume">
-                    <i class="fas fa-trash"></i>
-                </button>
-                </div>
-            `;
-            
+        // Resume info
+        const resumeInfo = document.createElement('div');
+        resumeInfo.className = 'resume-info';
+        
+        // Resume title with tag if AI generated
+        const resumeTitle = document.createElement('h3');
+        resumeTitle.textContent = resume.title;
+        
+        resumeInfo.appendChild(resumeTitle);
+        
+        // Resume date
+        const resumeDate = document.createElement('p');
+        resumeDate.textContent = resume.date;
+        resumeInfo.appendChild(resumeDate);
+        
+        // Add the info section to the header
+        resumeHeader.appendChild(resumeInfo);
+        
+        // Resume actions
+        const resumeActions = document.createElement('div');
+        resumeActions.className = 'resume-actions';
+        
+        // Preview button
+        const previewBtn = document.createElement('button');
+        previewBtn.innerHTML = '<i class="fas fa-eye"></i>';
+        previewBtn.className = 'action-btn preview-btn';
+        previewBtn.title = 'Preview Resume';
+        previewBtn.addEventListener('click', function() {
+            previewResume(resume.id);
+        });
+        resumeActions.appendChild(previewBtn);
+        
+        // Download button
+        const downloadBtn = document.createElement('button');
+        downloadBtn.innerHTML = '<i class="fas fa-download"></i>';
+        downloadBtn.className = 'action-btn download-btn';
+        downloadBtn.title = 'Download Resume';
+        downloadBtn.addEventListener('click', function() {
+            downloadResume(resume.filename);
+        });
+        resumeActions.appendChild(downloadBtn);
+        
+        // Edit button
+        const editBtn = document.createElement('button');
+        editBtn.innerHTML = '<i class="fas fa-edit"></i>';
+        editBtn.className = 'action-btn edit-btn';
+        editBtn.title = 'Edit Resume';
+        editBtn.addEventListener('click', function() {
+            editResume(resume.id);
+        });
+        resumeActions.appendChild(editBtn);
+        
+        // Delete button
+        const deleteBtn = document.createElement('button');
+        deleteBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
+        deleteBtn.className = 'action-btn delete-btn';
+        deleteBtn.title = 'Delete Resume';
+        deleteBtn.addEventListener('click', function() {
+            deleteResume(resume.id);
+        });
+        resumeActions.appendChild(deleteBtn);
+        
+        resumeHeader.appendChild(resumeActions);
+        resumeItem.appendChild(resumeHeader);
+        
+        // Add the resume item to the list
         resumesList.appendChild(resumeItem);
-        
-        // Save the resume to the backend
-        const resumeEntry = {
-            ...resumeData,
-            is_resume_entry: true
-        };
-        
-        // In a real implementation, we would save this to a dedicated endpoint
-        // For now, we'll just update the UI
     }
     
     /**
@@ -842,7 +864,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <h4>Work Experience</h4>
                 <button type="button" class="remove-btn" data-id="${expId}">
                     <i class="fas fa-times"></i>
-                    </button>
+                </button>
             </div>
             <div class="form-row">
                 <div class="form-group">
@@ -906,7 +928,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <button type="button" class="remove-btn" data-id="${eduId}">
                     <i class="fas fa-times"></i>
                 </button>
-                </div>
+            </div>
             <div class="form-row">
                 <div class="form-group">
                     <label for="${eduId}-school">School/University</label>
@@ -932,9 +954,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     <label for="${eduId}-end">End Date</label>
                     <input type="text" id="${eduId}-end" name="end_date" value="${endDateValue}" placeholder="e.g. May 2020">
                 </div>
-                </div>
-            `;
-            
+            </div>
+        `;
+        
         educationList.appendChild(eduItem);
         
         // Add event listener to remove button
@@ -984,6 +1006,9 @@ document.addEventListener('DOMContentLoaded', function() {
      */
     async function saveResume() {
         try {
+            // Check if AI enhancement is enabled
+            const useAI = document.getElementById('enhanceWithAI')?.checked || false;
+            
             // Collect all form data
             const resumeData = {
                 personal_info: {
@@ -992,9 +1017,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     email: document.getElementById('resumeEmail')?.value || '',
                     phone: document.getElementById('resumePhone')?.value || '',
                     location: document.getElementById('resumeLocation')?.value || '',
-                    summary: document.getElementById('resumeSummary')?.value || ''
                 },
-                experiences: [],
+                summary: document.getElementById('resumeSummary')?.value || '',
+                experience: [],
                 education: [],
                 skills: []
             };
@@ -1004,11 +1029,11 @@ document.addEventListener('DOMContentLoaded', function() {
             experienceItems.forEach(item => {
                 const id = item.dataset.id;
                 
-                resumeData.experiences.push({
+                resumeData.experience.push({
                     company: document.getElementById(`${id}-company`)?.value || '',
                     title: document.getElementById(`${id}-title`)?.value || '',
-                    start_date: document.getElementById(`${id}-start`)?.value || '',
-                    end_date: document.getElementById(`${id}-end`)?.value || '',
+                    startDate: document.getElementById(`${id}-start`)?.value || '',
+                    endDate: document.getElementById(`${id}-end`)?.value || '',
                     description: document.getElementById(`${id}-description`)?.value || ''
                 });
             });
@@ -1019,11 +1044,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 const id = item.dataset.id;
                 
                 resumeData.education.push({
-                    school: document.getElementById(`${id}-school`)?.value || '',
+                    institution: document.getElementById(`${id}-school`)?.value || '',
                     degree: document.getElementById(`${id}-degree`)?.value || '',
                     field: document.getElementById(`${id}-field`)?.value || '',
-                    start_date: document.getElementById(`${id}-start`)?.value || '',
-                    end_date: document.getElementById(`${id}-end`)?.value || ''
+                    date: document.getElementById(`${id}-year`)?.value || ''
                 });
             });
             
@@ -1033,11 +1057,32 @@ document.addEventListener('DOMContentLoaded', function() {
                 resumeData.skills.push(tag.textContent);
             });
             
-            // Save to backend
-            await window.JobHatch.resumeService.updateExperiences(resumeData.experiences);
+            let enhancedResumeData = resumeData;
             
-            // Generate a PDF filename
-            const filename = `resume_${new Date().getTime()}.pdf`;
+            // Show loading indicator if using AI
+            if (useAI) {
+                showToast('Enhancing your resume with AI...', 'info');
+                
+                // Enhance resume with AI
+                try {
+                    const response = await window.JobHatch.resumeService.enhanceResumeWithAI(resumeData);
+                    enhancedResumeData = response.enhanced_resume;
+                    showToast('Resume enhanced with AI!', 'success');
+                } catch (error) {
+                    console.error('Error enhancing resume with AI:', error);
+                    showToast('Error enhancing resume with AI. Using original content.', 'warning');
+                }
+            }
+            
+            // Get selected template
+            const templateId = document.querySelector('.template-preview-item.selected')?.dataset.id;
+            
+            // Generate a resume with the template and enhanced data
+            const generatedResume = await window.JobHatch.resumeService.generateImprovedResume(
+                enhancedResumeData, 
+                templateId,
+                false // Don't use AI again since we already enhanced if needed
+            );
             
             // Add to the resume list
             addResumeToList({
@@ -1045,8 +1090,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 title: resumeData.personal_info.name ? 
                        `${resumeData.personal_info.name}'s Resume` : 
                        'My Resume',
-                filename: filename,
-                date: new Date().toLocaleDateString()
+                filename: generatedResume.pdf_url.split('/').pop(),
+                date: new Date().toLocaleDateString(),
+                ai_enhanced: useAI,
+                template_id: templateId
             });
             
             // Hide the editor
@@ -1143,12 +1190,12 @@ document.addEventListener('DOMContentLoaded', function() {
             templateItem.dataset.filename = template.filename;
             
             // Create template preview
-            const previewUrl = window.JobHatch.resumeService.getTemplatePreviewUrl(type, template.filename);
+            const previewUrl = template.preview_url || window.JobHatch.resumeService.getTemplatePreviewUrl(type, template.filename.replace('.docx', '.png'));
             
             templateItem.innerHTML = `
                 <div class="template-preview-image">
                     <img src="${previewUrl}" alt="${template.name}" 
-                        onerror="this.onerror=null; this.src='${previewUrl.replace('.docx', '.png')}'; this.classList.add('fallback-image');">
+                        onerror="this.onerror=null; this.src='/static/previews/${type}/${template.id}.png'; this.classList.add('fallback-image');">
                 </div>
                 <div class="template-preview-info">
                     <h4>${template.name}</h4>
@@ -1272,30 +1319,66 @@ document.addEventListener('DOMContentLoaded', function() {
         // Store selected template ID
         document.body.dataset[`selected${type.charAt(0).toUpperCase() + type.slice(1)}Template`] = templateId;
         
+        // Get template from cache if available
+        let template = null;
+        if (type === 'resume' && window.JobHatch.resumeTemplates) {
+            template = window.JobHatch.resumeTemplates.find(t => t.id === templateId);
+        } else if (type === 'cover' && window.JobHatch.coverTemplates) {
+            template = window.JobHatch.coverTemplates.find(t => t.id === templateId);
+        }
+        
         // Update preview if container exists
-        if (templatePreviewContainer) {
-            const previewUrl = window.JobHatch.resumeService.getTemplatePreviewUrl(type, filename);
+        const previewContainer = type === 'resume' ? templatePreviewContainer : 
+                                document.getElementById('coverTemplatePreviewContainer');
+        
+        if (previewContainer) {
+            // Use the direct preview URL if available, otherwise construct it
+            const previewUrl = template && template.preview_url ? 
+                template.preview_url : 
+                `/api/templates/preview/${type}/${templateId}.png`;
             
-            templatePreviewContainer.innerHTML = `
+            const downloadUrl = window.JobHatch.resumeService.getTemplatePreviewUrl(type, filename);
+            
+            previewContainer.innerHTML = `
                 <div class="template-preview-frame">
-                    <iframe src="${previewUrl}" title="Template Preview" class="template-preview-iframe"></iframe>
-                    <div class="template-preview-fallback">
-                        <img src="${previewUrl.replace('.docx', '.png')}" alt="Template preview" 
-                            onerror="this.style.display='none'; this.parentNode.innerHTML='<p>Preview not available</p>';">
+                    <img src="${previewUrl}" alt="${templateId}" class="template-preview-img"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="template-preview-fallback" style="display: none;">
+                        <div class="preview-placeholder">
+                            <i class="fas fa-file-alt"></i>
+                            <p>${filename}</p>
+                            <p class="preview-note">Preview not available, but template can be used.</p>
+                        </div>
                     </div>
                 </div>
                 <div class="template-preview-actions">
-                    <button class="btn btn-sm btn-primary" id="changeTemplateBtn">
+                    <button class="btn btn-sm btn-primary" id="${type === 'resume' ? 'changeTemplateBtn' : 'changeCoverTemplateBtn'}">
                         <i class="fas fa-exchange-alt"></i> Change Template
                     </button>
+                    ${type === 'resume' ?
+                        `<button class="btn btn-sm btn-outline" id="downloadTemplateBtn" data-url="${downloadUrl}">
+                            <i class="fas fa-download"></i> Download Template
+                        </button>` : ''
+                    }
                 </div>
             `;
             
             // Add event listener to change template button
-            const changeBtn = templatePreviewContainer.querySelector('#changeTemplateBtn');
+            const changeBtn = previewContainer.querySelector(`#${type === 'resume' ? 'changeTemplateBtn' : 'changeCoverTemplateBtn'}`);
             if (changeBtn) {
                 changeBtn.addEventListener('click', function() {
                     showTemplateSelector(type);
+                });
+            }
+            
+            // Add event listener to download template button
+            const downloadBtn = previewContainer.querySelector('#downloadTemplateBtn');
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', function() {
+                    const url = this.dataset.url;
+                    if (url) {
+                        window.open(url, '_blank');
+                    }
                 });
             }
         }
@@ -1316,6 +1399,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Create modal for preview
         const previewModal = document.createElement('div');
         previewModal.className = 'modal document-preview-modal';
+        previewModal.style.display = 'flex'; // Ensure it's visible
         previewModal.innerHTML = `
             <div class="modal-content">
                 <div class="modal-header">
@@ -1353,5 +1437,153 @@ document.addEventListener('DOMContentLoaded', function() {
             handleDownloadImprovedResume(filename);
             document.body.removeChild(previewModal);
         });
+    }
+    
+    /**
+     * Handle generating a temporary resume from current editor state
+     */
+    async function handleGenerateTempResume() {
+        try {
+            // Show loading state
+            const generateBtn = document.getElementById('generateTempResumeBtn');
+            const originalText = generateBtn.innerHTML;
+            generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+            generateBtn.disabled = true;
+            
+            // Get current resume data from form
+            const resumeData = collectResumeData();
+            
+            console.log('Generating temporary resume with data:', resumeData);
+            
+            // Call the API to generate temp resume
+            const response = await fetch('/api/resume/generate-temp', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(resumeData)
+            });
+            
+            if (!response.ok) {
+                throw new Error('Failed to generate temporary resume');
+            }
+            
+            const data = await response.json();
+            console.log('Generated temp resume:', data);
+            
+            // Show success message
+            showToast('Resume generated successfully! You can find it in your resumes list.', 'success');
+            
+            // Add the temporary resume to the list if not there already
+            const tempResume = {
+                id: data.temp_id,
+                name: `${resumeData.personal_info?.name || 'Untitled'} Resume`,
+                filename: data.pdf_filename,
+                date: new Date().toISOString(),
+                isAiEnhanced: document.getElementById('enhanceWithAI')?.checked || false,
+                template: resumeData.template || 'basic'
+            };
+            
+            addResumeToList(tempResume);
+            
+            // Show the resumes list if it was empty before
+            if (noResumesState && resumesList) {
+                noResumesState.style.display = 'none';
+                resumesList.style.display = 'grid';
+            }
+            
+            // Reset button state
+            generateBtn.innerHTML = originalText;
+            generateBtn.disabled = false;
+            
+        } catch (error) {
+            console.error('Error generating temp resume:', error);
+            showToast('Failed to generate resume. Please try again.', 'error');
+            
+            // Reset button state
+            const generateBtn = document.getElementById('generateTempResumeBtn');
+            if (generateBtn) {
+                generateBtn.innerHTML = '<i class="fas fa-file-download"></i> Generate Resume';
+                generateBtn.disabled = false;
+            }
+        }
+    }
+    
+    /**
+     * Collect all resume data from the editor form
+     * @returns {Object} The complete resume data object
+     */
+    function collectResumeData() {
+        const resumeData = {
+            personal_info: {
+                name: document.getElementById('resumeName')?.value || '',
+                title: document.getElementById('resumeTitle')?.value || '',
+                email: document.getElementById('resumeEmail')?.value || '',
+                phone: document.getElementById('resumePhone')?.value || '',
+                location: document.getElementById('resumeLocation')?.value || ''
+            },
+            summary: document.getElementById('resumeSummary')?.value || '',
+            experience: [],
+            education: [],
+            skills: []
+        };
+        
+        // Get experience items
+        const experienceItems = document.querySelectorAll('.experience-item');
+        experienceItems.forEach(item => {
+            const title = item.querySelector('.exp-title')?.value || '';
+            const company = item.querySelector('.exp-company')?.value || '';
+            const startDate = item.querySelector('.exp-start-date')?.value || '';
+            const endDate = item.querySelector('.exp-end-date')?.value || '';
+            const description = item.querySelector('.exp-description')?.value || '';
+            
+            if (title || company || description) {
+                resumeData.experience.push({
+                    title,
+                    company,
+                    startDate,
+                    endDate,
+                    description
+                });
+            }
+        });
+        
+        // Get education items
+        const educationItems = document.querySelectorAll('.education-item');
+        educationItems.forEach(item => {
+            const school = item.querySelector('.edu-school')?.value || '';
+            const degree = item.querySelector('.edu-degree')?.value || '';
+            const graduationDate = item.querySelector('.edu-grad-date')?.value || '';
+            
+            if (school || degree) {
+                resumeData.education.push({
+                    school,
+                    degree,
+                    graduationDate
+                });
+            }
+        });
+        
+        // Get skills
+        const skillTags = document.querySelectorAll('.skill-tag');
+        skillTags.forEach(tag => {
+            const skill = tag.textContent.trim();
+            if (skill && !skill.includes('×')) {
+                resumeData.skills.push(skill);
+            }
+        });
+        
+        // Get template if selected
+        const templatePreview = document.querySelector('.template-preview-frame');
+        if (templatePreview && templatePreview.dataset.templateId) {
+            resumeData.template = templatePreview.dataset.templateFilename;
+            resumeData.templateId = templatePreview.dataset.templateId;
+        }
+        
+        // Check if AI enhancement is enabled
+        const enhanceWithAI = document.getElementById('enhanceWithAI')?.checked || false;
+        resumeData.enhance_with_ai = enhanceWithAI;
+        
+        return resumeData;
     }
 }); 

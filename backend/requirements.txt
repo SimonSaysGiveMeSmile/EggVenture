@@ -3,11 +3,13 @@ flask-cors
 gunicorn
 python-dotenv
 requests
-openai
+openai>=1.0.0
 pdfplumber
 Werkzeug
 jsonschema
 python-multipart
 pillow
 python-docx
-docx2pdf 
+docx2pdf
+docx2python
+PyPDF2 

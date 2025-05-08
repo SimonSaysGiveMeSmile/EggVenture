@@ -1540,7 +1540,11 @@
                             </div>
                             <h3>Upload Existing</h3>
                             <p>Upload and enhance your existing resume</p>
-                                <input type="file" id="resumeFileInput" accept=".pdf,.doc,.docx" style="display: none;">
+                            <div class="ai-option">
+                                <input type="checkbox" id="useAI" checked>
+                                <label for="useAI">Use AI to enhance</label>
+                            </div>
+                            <input type="file" id="resumeFileInput" accept=".pdf,.doc,.docx" style="display: none;">
                         </div>
                         
                             <div class="option-card" id="aiGeneratorOption">
@@ -1549,6 +1553,19 @@
                             </div>
                             <h3>AI Resume Generator</h3>
                             <p>Let our AI create a tailored resume based on your profile</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Add template preview container here -->
+                    <div class="template-preview-section">
+                        <h3>Selected Template</h3>
+                        <div id="templatePreviewContainer" class="template-preview-container">
+                            <div class="no-template-selected">
+                                <p>No template selected. Please choose a template to preview.</p>
+                                <button class="btn btn-outline" id="showResumeTemplatesBtn">
+                                    <i class="fas fa-palette"></i> Browse Templates
+                                </button>
+                            </div>
                         </div>
                     </div>
                         
@@ -1587,13 +1604,14 @@
                         <div class="resume-editor-section" id="resumeEditorSection" style="display: none;">
                             <div class="editor-header">
                                 <h2>Resume Editor</h2>
-                                <div class="editor-actions">
-                                    <button class="btn btn-outline" id="cancelEditBtn">
-                                        <i class="fas fa-times"></i> Cancel
-                                    </button>
-                                    <button class="btn btn-primary" id="saveResumeBtn">
-                                        <i class="fas fa-save"></i> Save Resume
-                                    </button>
+                                <p>Create a professional resume with our guided editor</p>
+                                <div class="ai-enhancement-option">
+                                    <input type="checkbox" id="enhanceWithAI" checked>
+                                    <label for="enhanceWithAI">Enhance with AI</label>
+                                    <span class="tooltip">
+                                        <i class="fas fa-info-circle"></i>
+                                        <span class="tooltip-text">Our AI will improve your resume content with better wording and added metrics</span>
+                                    </span>
                                 </div>
                             </div>
                             
@@ -1680,6 +1698,14 @@
                             </div>
                         </div>
                     
+                    <!-- Add the Generate button between the resume editor and resume list -->
+                    <div class="generate-resume-section">
+                        <button class="btn btn-primary" id="generateTempResumeBtn">
+                            <i class="fas fa-file-download"></i> Generate Resume
+                        </button>
+                        <p class="generate-hint">Save a temporary copy of your resume with current changes</p>
+                    </div>
+                    
                     <div class="resume-list">
                         <h2>Your Resumes</h2>
                             <div class="empty-state" id="noResumesState">
@@ -1735,11 +1761,11 @@
                     </div>
                     
                     <!-- Cover Letter Content Section -->
-                    <div class="resume-tab-content" id="coverLetterTabContent">
-                        <div class="cover-letter-options">
-                            <div class="option-card" id="writeCoverLetterOption">
+                    <div class="resume-tab-content" id="coverLetterTabContent" style="display: none;">
+                        <div class="resume-options">
+                            <div class="option-card" id="freeWriteCoverOption">
                                 <div class="option-icon">
-                                    <i class="fas fa-pen-fancy"></i>
+                                    <i class="fas fa-pen"></i>
                                 </div>
                                 <h3>Write From Scratch</h3>
                                 <p>Create a tailored cover letter with our guided editor</p>
@@ -1763,122 +1789,44 @@
                             </div>
                         </div>
                         
-                        <!-- Cover Letter Editor -->
-                        <div class="cover-letter-editor" id="coverLetterEditor" style="display: none;">
-                            <div class="editor-header">
-                                <h2>Cover Letter Editor</h2>
-                                <div class="editor-actions">
-                                    <button class="btn btn-outline" id="cancelCoverLetterBtn">
-                                        <i class="fas fa-times"></i> Cancel
+                        <!-- Add template preview container for cover letters -->
+                        <div class="template-preview-section">
+                            <h3>Selected Template</h3>
+                            <div id="coverTemplatePreviewContainer" class="template-preview-container">
+                                <div class="no-template-selected">
+                                    <p>No template selected. Please choose a template to preview.</p>
+                                    <button class="btn btn-outline" id="showCoverTemplatesBtn">
+                                        <i class="fas fa-palette"></i> Browse Templates
                                     </button>
-                                    <button class="btn btn-primary" id="saveCoverLetterBtn">
-                                        <i class="fas fa-save"></i> Save Cover Letter
-                                    </button>
-                                </div>
-                            </div>
-                            
-                            <div class="cover-letter-form">
-                                <div class="form-section">
-                                    <h3>Basic Information</h3>
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label for="coverLetterName">Your Name</label>
-                                            <input type="text" id="coverLetterName" placeholder="e.g. John Doe">
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="coverLetterTitle">Position Title</label>
-                                            <input type="text" id="coverLetterTitle" placeholder="e.g. Software Engineer">
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="form-row">
-                                        <div class="form-group">
-                                            <label for="coverLetterCompany">Company Name</label>
-                                            <input type="text" id="coverLetterCompany" placeholder="e.g. Tech Innovations Inc.">
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="coverLetterRecipient">Recipient Name</label>
-                                            <input type="text" id="coverLetterRecipient" placeholder="e.g. Hiring Manager">
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <div class="form-section">
-                                    <h3>Introduction</h3>
-                                    <div class="form-group">
-                                        <textarea id="coverLetterIntro" rows="4" placeholder="Write your introduction paragraph..."></textarea>
-                                    </div>
-                                </div>
-                                
-                                <div class="form-section">
-                                    <h3>Body</h3>
-                                    <div class="form-group">
-                                        <textarea id="coverLetterBody" rows="8" placeholder="Explain your relevant experience and why you're a good fit..."></textarea>
-                                    </div>
-                                </div>
-                                
-                                <div class="form-section">
-                                    <h3>Closing</h3>
-                                    <div class="form-group">
-                                        <textarea id="coverLetterClosing" rows="4" placeholder="Write your closing paragraph..."></textarea>
-                                    </div>
                                 </div>
                             </div>
                         </div>
                         
-                        <div class="cover-letter-list-container">
+                        <div class="cover-letter-list">
                             <h2>Your Cover Letters</h2>
                             <div class="empty-state" id="noCoverLettersState">
+                                <!-- Empty state content for cover letters -->
                                 <div class="empty-illustration">
-                                    <svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
-                                        <defs>
-                                            <linearGradient id="letterGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                                <stop offset="0%" stop-color="#5C93ED" stop-opacity="0.2"/>
-                                                <stop offset="100%" stop-color="#8AB4F8" stop-opacity="0.2"/>
-                                            </linearGradient>
-                                            <linearGradient id="letterAccent" x1="0%" y1="0%" x2="100%" y2="100%">
-                                                <stop offset="0%" stop-color="#5C93ED"/>
-                                                <stop offset="100%" stop-color="#8AB4F8"/>
-                                            </linearGradient>
-                                        </defs>
-                                        <!-- Envelope back -->
-                                        <rect x="30" y="40" width="80" height="60" rx="4" fill="white" stroke="#E5E7EB" stroke-width="2"/>
-                                        
-                                        <!-- Envelope flap (open) -->
-                                        <path d="M30,40 L70,25 L110,40" fill="none" stroke="#E5E7EB" stroke-width="2" stroke-linejoin="round"/>
-                                        
-                                        <!-- Letter inside -->
-                                        <rect x="40" y="50" width="60" height="80" rx="2" fill="white" stroke="#E5E7EB" stroke-width="1"/>
-                                        
-                                        <!-- Letter header -->
-                                        <rect x="45" y="55" width="50" height="5" rx="2.5" fill="#F3F4F6"/>
-                                        <rect x="45" y="63" width="40" height="3" rx="1.5" fill="#F3F4F6"/>
-                                        <rect x="45" y="68" width="30" height="3" rx="1.5" fill="#F3F4F6"/>
-                                        
-                                        <!-- Letter content -->
-                                        <rect x="45" y="78" width="50" height="2" rx="1" fill="#F3F4F6"/>
-                                        <rect x="45" y="83" width="50" height="2" rx="1" fill="#F3F4F6"/>
-                                        <rect x="45" y="88" width="50" height="2" rx="1" fill="#F3F4F6"/>
-                                        <rect x="45" y="93" width="50" height="2" rx="1" fill="#F3F4F6"/>
-                                        <rect x="45" y="98" width="40" height="2" rx="1" fill="#F3F4F6"/>
-                                        
-                                        <!-- Letter signature -->
-                                        <rect x="45" y="108" width="20" height="3" rx="1.5" fill="#F3F4F6"/>
-                                        <rect x="45" y="114" width="30" height="2" rx="1" fill="#F3F4F6"/>
-                                        
-                                        <!-- Accent elements -->
-                                        <rect x="85" y="35" width="25" height="35" rx="3" fill="url(#letterGradient)" stroke="url(#letterAccent)" stroke-width="1.5"/>
-                                        <path d="M90,45 L105,45" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-                                        <path d="M90,52 L105,52" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-                                        <path d="M90,59 L100,59" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-                                    </svg>
+                                    <!-- Similar SVG illustration for cover letters -->
                                 </div>
                                 <p>You haven't created any cover letters yet</p>
-                                <button class="btn btn-outline" id="createCoverLetterBtn">Create Cover Letter</button>
+                                <button class="btn btn-primary" id="createCoverLetterBtn">Create Cover Letter</button>
                             </div>
-                            <div id="coverLettersList" style="display: none;">
-                                <!-- Cover letter items will be added here -->
-                            </div>
+                            <div id="coverLettersList" class="resume-items"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add template selector modal -->
+                <div id="templateSelectorModal" class="modal template-selector-modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 class="modal-title">Select Template</h2>
+                            <button class="close-btn" id="closeTemplateSelector">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div id="resumeTemplatesContainer" class="templates-grid"></div>
+                            <div id="coverTemplatesContainer" class="templates-grid" style="display: none;"></div>
                         </div>
                     </div>
                 </div>

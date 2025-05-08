@@ -1,5 +1,5 @@
 class PDFParser:
-    def __init__(self):
+    def __init__(self, openai_api_key=None):
         # Initialize any PDF parsing libraries or configurations here
         try:
             # Try to import PDF parsing libraries
@@ -17,6 +17,100 @@ class PDFParser:
         except ImportError:
             print("Warning: docx2pdf not installed, preview generation will be limited")
             self.docx2pdf_loaded = False
+            
+        # Initialize OpenAI integration
+        try:
+            from openai_manager import OpenAIManager
+            self.openai_manager = OpenAIManager(api_key=openai_api_key)
+            self.openai_available = True
+        except ImportError:
+            print("OpenAI integration not available for PDF parsing")
+            self.openai_available = False
+    
+    def parse_pdf_with_ai(self, pdf_path):
+        """
+        Parse a PDF resume using OpenAI for enhanced extraction
+        
+        Args:
+            pdf_path (str): Path to the PDF file
+            
+        Returns:
+            dict: Complete resume data structure
+        """
+        # First extract text from PDF
+        extracted_text = self._extract_text_from_pdf(pdf_path)
+        
+        if not extracted_text or not self.openai_available:
+            print("Falling back to basic PDF parsing")
+            return {"experience": self.parse_pdf(pdf_path)}
+        
+        try:
+            # Create a prompt for GPT to extract structured data
+            prompt = f"""
+            Extract the following structured information from this resume:
+            
+            - Personal Information (name, email, phone, location)
+            - Professional Summary
+            - Work Experience (including title, company, dates, and descriptions)
+            - Education
+            - Skills
+            
+            Resume Text:
+            {extracted_text}
+            
+            Respond with a clean, structured JSON format.
+            """
+            
+            # Call OpenAI to extract structured data
+            from openai import OpenAI
+            client = OpenAI(api_key=self.openai_manager.api_key)
+            
+            response = client.chat.completions.create(
+                model="gpt-4o",
+                messages=[
+                    {"role": "system", "content": "You are an expert resume parser that extracts structured information from resume text."},
+                    {"role": "user", "content": prompt}
+                ],
+                temperature=0.3,
+                max_tokens=2000,
+                response_format={"type": "json_object"}
+            )
+            
+            # Parse JSON response
+            import json
+            try:
+                parsed_data = json.loads(response.choices[0].message.content)
+                return parsed_data
+            except json.JSONDecodeError:
+                print("Error parsing OpenAI response as JSON")
+                return {"experience": self.parse_pdf(pdf_path)}
+                
+        except Exception as e:
+            print(f"Error parsing PDF with AI: {str(e)}")
+            return {"experience": self.parse_pdf(pdf_path)}
+    
+    def _extract_text_from_pdf(self, pdf_path):
+        """
+        Extract raw text from a PDF file
+        
+        Args:
+            pdf_path (str): Path to the PDF file
+            
+        Returns:
+            str: Extracted text from the PDF
+        """
+        if not self.pdf_library_loaded:
+            return ""
+            
+        try:
+            with self.pdfplumber.open(pdf_path) as pdf:
+                text = ""
+                for page in pdf.pages:
+                    text += page.extract_text() or ""
+                return text
+        except Exception as e:
+            print(f"Error extracting text from PDF: {str(e)}")
+            return ""
     
     def parse_pdf(self, pdf_path):
         """
@@ -187,12 +281,67 @@ class PDFParser:
         template_dir = os.path.join(os.path.dirname(__file__), 'template', template_type)
         template_path = os.path.join(template_dir, template_name)
         
-        if not os.path.exists(template_path):
-            raise FileNotFoundError(f"Template file not found: {template_path}")
+        # Get the base name without extension
+        template_base_name = os.path.splitext(template_name)[0]
         
-        # For now, just return the path to the original template file
-        # In a real implementation, this would generate a PDF preview
-        return template_path
+        # Define the preview path
+        preview_dir = os.path.join(os.path.dirname(__file__), 'static', 'previews', template_type)
+        os.makedirs(preview_dir, exist_ok=True)
+        preview_path = os.path.join(preview_dir, f"{template_base_name}.png")
+        
+        print(f"Generating preview for {template_path} -> {preview_path}")
+        
+        # Check if docx2pdf is available for PDF conversion
+        if self.docx2pdf_loaded and os.path.exists(template_path):
+            try:
+                # Try to convert docx to PDF first
+                import docx2pdf
+                import tempfile
+                
+                # Create a temp PDF file
+                temp_pdf = tempfile.mktemp(suffix='.pdf')
+                docx2pdf.convert(template_path, temp_pdf)
+                
+                # Then convert PDF to PNG
+                try:
+                    from pdf2image import convert_from_path
+                    images = convert_from_path(temp_pdf, dpi=72, first_page=1, last_page=1)
+                    if images:
+                        images[0].save(preview_path, 'PNG')
+                        print(f"Successfully created preview: {preview_path}")
+                        return preview_path
+                except ImportError:
+                    print("pdf2image not available, falling back to sample image")
+            except Exception as e:
+                print(f"Error generating preview: {e}")
+        
+        # If conversion failed or libraries not available, try to use a sample image
+        try:
+            # Try to create a sample image
+            from template_previews import create_sample_image
+            
+            # Create sample image
+            success = create_sample_image(preview_path, template_type)
+            if success:
+                return preview_path
+        except ImportError:
+            print("template_previews module not available")
+        
+        # If all else fails, find any existing sample
+        sample_dir = os.path.join(os.path.dirname(__file__), 'static', 'samples', template_type)
+        if os.path.exists(sample_dir):
+            sample_files = [f for f in os.listdir(sample_dir) if f.endswith('.png')]
+            if sample_files:
+                sample_path = os.path.join(sample_dir, sample_files[0])
+                
+                # Copy the sample to the preview location
+                import shutil
+                shutil.copy(sample_path, preview_path)
+                print(f"Copied sample image to {preview_path}")
+                return preview_path
+        
+        # If template file doesn't exist, return path anyway so frontend knows where to look
+        return preview_path
     
     def apply_template(self, template_type, template_name, content_data, output_path):
         """
