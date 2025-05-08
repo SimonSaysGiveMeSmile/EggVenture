@@ -16,37 +16,37 @@ function updateUserProfile(profileData, userId = 'user1') {
         // Add timestamp
         profileData.lastUpdated = new Date().toISOString();
         
-        // First try using fetch API
-        fetch(`users/${userId}/profile/info.json`, {
-            method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(profileData, null, 2)
-        })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error(`Failed to update profile: ${response.status}`);
-            }
-            return response.json();
-        })
-        .then(data => {
-            console.log('Profile updated successfully');
-            resolve(data);
-        })
-        .catch(error => {
-            console.error('Error updating profile with fetch:', error);
-            
+        // Check if API service is available
+        if (window.apiService && typeof window.apiService.updateUserProfile === 'function') {
+            // Use API service (when implemented)
+            window.apiService.updateUserProfile(userId, profileData)
+                .then(data => {
+                    console.log('Profile updated successfully via API');
+                    resolve(data);
+                })
+                .catch(error => {
+                    console.error('Error updating profile via API:', error);
+                    // Fall back to localStorage
+                    try {
+                        localStorage.setItem(`profile_${userId}`, JSON.stringify(profileData));
+                        console.log('Profile saved to localStorage as fallback');
+                        resolve(profileData);
+                    } catch (localError) {
+                        console.error('Error saving to localStorage:', localError);
+                        reject(error);
+                    }
+                });
+        } else {
             // Fallback: Save to localStorage
             try {
                 localStorage.setItem(`profile_${userId}`, JSON.stringify(profileData));
-                console.log('Profile saved to localStorage as fallback');
+                console.log('Profile saved to localStorage (API not available)');
                 resolve(profileData);
             } catch (localError) {
                 console.error('Error saving to localStorage:', localError);
-                reject(error);
+                reject(new Error('Failed to update profile: Storage error'));
             }
-        });
+        }
     });
 }
 
@@ -57,34 +57,45 @@ function updateUserProfile(profileData, userId = 'user1') {
  */
 function loadUserProfile(userId = 'user1') {
     return new Promise((resolve, reject) => {
-        fetch(`users/${userId}/profile/info.json`)
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(`Failed to load profile: ${response.status}`);
-                }
-                return response.json();
-            })
-            .then(data => {
-                console.log('Profile loaded successfully');
-                resolve(data);
-            })
-            .catch(error => {
-                console.error('Error loading profile with fetch:', error);
-                
-                // Fallback: Try localStorage
-                try {
-                    const localData = localStorage.getItem(`profile_${userId}`);
-                    if (localData) {
-                        console.log('Profile loaded from localStorage fallback');
-                        resolve(JSON.parse(localData));
-                    } else {
+        // Check if API service is available
+        if (window.apiService && typeof window.apiService.getUserProfile === 'function') {
+            // Use API service
+            window.apiService.getUserProfile(userId)
+                .then(data => {
+                    console.log('Profile loaded successfully via API');
+                    resolve(data);
+                })
+                .catch(error => {
+                    console.error('Error loading profile via API:', error);
+                    // Fall back to localStorage
+                    try {
+                        const localData = localStorage.getItem(`profile_${userId}`);
+                        if (localData) {
+                            console.log('Profile loaded from localStorage fallback');
+                            resolve(JSON.parse(localData));
+                        } else {
+                            reject(error);
+                        }
+                    } catch (localError) {
+                        console.error('Error loading from localStorage:', localError);
                         reject(error);
                     }
-                } catch (localError) {
-                    console.error('Error loading from localStorage:', localError);
-                    reject(error);
+                });
+        } else {
+            // Fallback: Try localStorage
+            try {
+                const localData = localStorage.getItem(`profile_${userId}`);
+                if (localData) {
+                    console.log('Profile loaded from localStorage (API not available)');
+                    resolve(JSON.parse(localData));
+                } else {
+                    reject(new Error('Failed to load profile: No local data available'));
                 }
-            });
+            } catch (localError) {
+                console.error('Error loading from localStorage:', localError);
+                reject(localError);
+            }
+        }
     });
 }
 

@@ -521,13 +521,7 @@ document.addEventListener('DOMContentLoaded', function() {
      * @returns {Promise<Object>} User profile data
      */
     function loadUserProfile() {
-        return fetch('users/user1/profile/info.json')
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Failed to load user profile');
-                }
-                return response.json();
-            })
+        return window.apiService.getUserProfile('user1')
             .then(data => {
                 console.log('User profile loaded successfully');
                 return data;
@@ -549,13 +543,7 @@ document.addEventListener('DOMContentLoaded', function() {
      * @returns {Promise<Object>} User ratings data
      */
     function loadUserStatusRatings() {
-        return fetch('users/user1/progress/ratings.json')
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Failed to load user ratings');
-                }
-                return response.json();
-            })
+        return window.apiService.getUserRatings('user1')
             .then(data => {
                 console.log('User ratings loaded successfully');
                 return data;
@@ -578,13 +566,7 @@ document.addEventListener('DOMContentLoaded', function() {
      * @returns {Promise<Object>} User todos data
      */
     function loadUserTodos() {
-        return fetch('users/user1/progress/todos.json')
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Failed to load user todos');
-                }
-                return response.json();
-            })
+        return window.apiService.getUserTodos('user1')
             .then(data => {
                 console.log('User todos loaded successfully');
                 return data;
@@ -641,6 +623,14 @@ document.addEventListener('DOMContentLoaded', function() {
      * Check for existing career plan and display if available
      */
     function checkForExistingPlan() {
+        // TODO: Replace with API endpoint when available
+        // In a real implementation, we'd use: window.apiService.getUserCareerPlan('user1')
+        
+        // For now, just simulate no plan exists to show the empty state
+        planEmptyState.style.display = 'flex';
+        
+        // Commented out direct file access code:
+        /*
         fetch('users/user1/progress/career_plan.json')
             .then(response => {
                 if (!response.ok) {
@@ -662,6 +652,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 console.error('Error checking for existing plan:', error);
                 planEmptyState.style.display = 'flex';
             });
+        */
     }
     
     /**

@@ -1,25 +1,50 @@
 {
+  "userId": "user1",
   "todos": [
     {
       "id": "todo1",
       "title": "Update resume with latest experience",
-      "deadline": "2025-05-08T07:32:03.727875",
+      "deadline": "2025-05-12T23:59:59.000Z",
       "completed": false,
-      "priority": "high"
+      "priority": "high",
+      "category": "resume",
+      "icon": "file-alt",
+      "actionUrl": "#resumeContent",
+      "actionText": "Go to Resume"
     },
     {
       "id": "todo2",
       "title": "Complete mock interview preparation",
-      "deadline": "2025-05-14T07:32:03.727875",
+      "deadline": "2025-05-15T23:59:59.000Z",
       "completed": false,
-      "priority": "medium"
+      "priority": "medium",
+      "category": "interview",
+      "icon": "comment",
+      "actionUrl": "#interviewPrep",
+      "actionText": "Practice Now"
     },
     {
       "id": "todo3",
       "title": "Apply to TechSolutions Inc. job opening",
-      "deadline": "2025-06-06T07:32:03.727875",
+      "deadline": "2025-05-20T23:59:59.000Z",
       "completed": false,
-      "priority": "high"
+      "priority": "high",
+      "category": "application",
+      "icon": "briefcase",
+      "actionUrl": "#jobsContent",
+      "actionText": "Apply"
+    },
+    {
+      "id": "todo4",
+      "title": "Create custom cover letter template",
+      "deadline": "2025-05-25T23:59:59.000Z",
+      "completed": false,
+      "priority": "medium",
+      "category": "coverLetter",
+      "icon": "envelope",
+      "actionUrl": "#resumeContent",
+      "actionText": "Create Now"
     }
-  ]
-}
+  ],
+  "lastUpdated": "2025-05-04T14:30:00.000Z"
+} 

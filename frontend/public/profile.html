@@ -12,10 +12,14 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
     <script src="src/js/statusChart.js"></script>
     <script src="src/js/fallbackChart.js"></script>
+    <!-- API Service - Load this before userDataSync.js -->
+    <script src="src/js/apiService.js"></script>
     <script src="src/js/userDataSync.js"></script>
     <script src="src/js/userDataUpdate.js"></script>
     <script src="src/js/profileTrends.js"></script>
     <script src="src/js/profileEditor.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         /* Additional layout styles */
         .profile-content {
@@ -300,7 +304,7 @@
                 <div class="user-menu">
                     <a href="profile.html" class="user-avatar-link">
                     <div class="user-avatar">
-                            <img src="users/user1/profile/profile.jpeg" alt="User Avatar" id="header-profile-picture">
+                            <img src="src/assets/images/founder-simon.jpeg" alt="User Avatar" id="header-profile-picture">
                     </div>
                         <span class="user-name" id="header-user-name">Simon</span>
                         <i class="fas fa-chevron-down"></i>
@@ -699,13 +703,7 @@
             
             // Load user profile data from the backend
             function loadUserProfileData() {
-                return fetch('users/user1/profile/info.json')
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error('Failed to load profile data');
-                        }
-                        return response.json();
-                    })
+                return window.apiService.getUserProfile('user1')
                     .then(data => {
                         // Add additional profile fields as needed
                         if (!data.bio) {
@@ -820,12 +818,9 @@
             
             // Load user status ratings
             function loadUserStatusRatings() {
-                return fetch('users/user1/progress/ratings.json')
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error('Failed to load status ratings');
-                        }
-                        return response.json();
+                return window.apiService.getUserRatings('user1')
+                    .then(data => {
+                        return data;
                     })
                     .catch(error => {
                         console.error('Error loading status ratings:', error);
@@ -861,12 +856,9 @@
             
             // Load todos for the sidebar - now global so it can be refreshed from any page
             function loadUserTodos() {
-                return fetch('users/user1/progress/todos.json')
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error('Failed to load todos');
-                        }
-                        return response.json();
+                return window.apiService.getUserTodos('user1')
+                    .then(data => {
+                        return data;
                     })
                     .catch(error => {
                         console.error('Error loading todos:', error);
@@ -976,13 +968,19 @@
             
             // Update profile UI with data
             function updateProfileUI(profileData) {
+                // Update header user picture
+                const headerProfilePic = document.getElementById('header-profile-picture');
+                if (headerProfilePic) {
+                    headerProfilePic.src = profileData.profileImage || 'src/assets/images/founder-simon.jpeg';
+                }
+                
                 // Update header elements
                 document.getElementById('header-user-name').textContent = profileData.fullName.split(' ')[0];
                 document.getElementById('sidebar-welcome').textContent = 'Welcome, ' + profileData.fullName.split(' ')[0];
                 
                 // Update profile image if available
                 const profileImage = profileData.profileImage || 'src/assets/images/founder-simon.jpeg';
-                const allProfileImages = document.querySelectorAll('#header-profile-picture, #profile-picture');
+                const allProfileImages = document.querySelectorAll('#profile-picture');
                 allProfileImages.forEach(img => {
                     img.src = profileImage;
                     img.alt = profileData.fullName;
@@ -1411,42 +1409,35 @@
                             history: history
                         };
                         
-                        // Create a downloadable JSON file in the correct location
-                        const jsonData = JSON.stringify(updatedData, null, 2);
-                        const blob = new Blob([jsonData], {type: 'application/json'});
-                        const url = URL.createObjectURL(blob);
-                        
-                        // Create a downloadable link for the ratings.json file
-                        const a = document.createElement('a');
-                        a.href = url;
-                        a.download = 'ratings.json';
-                        a.style.display = 'none';
-                        document.body.appendChild(a);
-                        a.click();
-                        
-                        // Update UI elements with new values
-                        const summaryItems = document.querySelectorAll('.status-summary-item');
-                        if (summaryItems.length >= 4) {
-                            summaryItems[0].querySelector('.status-summary-value').textContent = `${statusData.technicalSkills}/10`;
-                            summaryItems[1].querySelector('.status-summary-value').textContent = `${statusData.interviewPreparation}/10`;
-                            summaryItems[2].querySelector('.status-summary-value').textContent = `${statusData.resumeReadiness}/10`;
-                            summaryItems[3].querySelector('.status-summary-value').textContent = `${statusData.jobSearchActivity}/10`;
-                        }
-                        
-                        // Also update the sidebar status items
-                        const sidebarStatusItems = document.querySelectorAll('.sidebar-status-item .status-value');
-                        if (sidebarStatusItems.length >= 4) {
-                            sidebarStatusItems[0].textContent = `${statusData.technicalSkills}/10`;
-                            sidebarStatusItems[1].textContent = `${statusData.interviewPreparation}/10`;
-                            sidebarStatusItems[2].textContent = `${statusData.resumeReadiness}/10`;
-                            sidebarStatusItems[3].textContent = `${statusData.jobSearchActivity}/10`;
-                        }
-                        
-                        // If we have a trends chart, update it with the new history data
-                        updateTrendsChart(updatedData.history);
-                        
-                        // Return a promise that resolves with the updated data
-                        return Promise.resolve(updatedData);
+                        // Save to backend using the function from userDataSync.js
+                        return window.saveUserStatusRatings(updatedData)
+                            .then(() => {
+                                // Update UI elements with new values
+                                const summaryItems = document.querySelectorAll('.status-summary-item');
+                                if (summaryItems.length >= 4) {
+                                    summaryItems[0].querySelector('.status-summary-value').textContent = `${statusData.technicalSkills}/10`;
+                                    summaryItems[1].querySelector('.status-summary-value').textContent = `${statusData.interviewPreparation}/10`;
+                                    summaryItems[2].querySelector('.status-summary-value').textContent = `${statusData.resumeReadiness}/10`;
+                                    summaryItems[3].querySelector('.status-summary-value').textContent = `${statusData.jobSearchActivity}/10`;
+                                }
+                                
+                                // Also update the sidebar status items
+                                const sidebarStatusItems = document.querySelectorAll('.sidebar-status-item .status-value');
+                                if (sidebarStatusItems.length >= 4) {
+                                    sidebarStatusItems[0].textContent = `${statusData.technicalSkills}/10`;
+                                    sidebarStatusItems[1].textContent = `${statusData.interviewPreparation}/10`;
+                                    sidebarStatusItems[2].textContent = `${statusData.resumeReadiness}/10`;
+                                    sidebarStatusItems[3].textContent = `${statusData.jobSearchActivity}/10`;
+                                }
+                                
+                                // If we have a trends chart, update it with the new history data
+                                updateTrendsChart(updatedData.history);
+                                
+                                // Show success message
+                                showSuccessToast('Your progress has been updated!');
+                                
+                                return updatedData;
+                            });
                     });
             }
             

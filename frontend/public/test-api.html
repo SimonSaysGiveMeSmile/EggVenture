@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test Page</title>
+    <script src="src/js/apiService.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .test-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            padding: 8px 15px;
+            background-color: #5C93ED;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #4A78C3;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+        .status {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>API Test Page</h1>
+    
+    <div class="test-section">
+        <h2>API Health Check</h2>
+        <button id="healthCheckBtn">Test API Health</button>
+        <div class="status" id="healthStatus"></div>
+        <pre id="healthResult"></pre>
+    </div>
+    
+    <div class="test-section">
+        <h2>Get User Profile</h2>
+        <button id="profileBtn">Get Profile</button>
+        <div class="status" id="profileStatus"></div>
+        <pre id="profileResult"></pre>
+    </div>
+    
+    <div class="test-section">
+        <h2>Get User Ratings</h2>
+        <button id="ratingsBtn">Get Ratings</button>
+        <div class="status" id="ratingsStatus"></div>
+        <pre id="ratingsResult"></pre>
+    </div>
+    
+    <div class="test-section">
+        <h2>Get User Todos</h2>
+        <button id="todosBtn">Get Todos</button>
+        <div class="status" id="todosStatus"></div>
+        <pre id="todosResult"></pre>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Health Check
+            document.getElementById('healthCheckBtn').addEventListener('click', function() {
+                const statusEl = document.getElementById('healthStatus');
+                const resultEl = document.getElementById('healthResult');
+                
+                statusEl.innerHTML = 'Testing...';
+                resultEl.innerHTML = '';
+                
+                fetch('http://localhost:8000/api/health')
+                    .then(response => response.json())
+                    .then(data => {
+                        statusEl.innerHTML = '<span class="success">✓ Success</span>';
+                        resultEl.innerHTML = JSON.stringify(data, null, 2);
+                    })
+                    .catch(error => {
+                        statusEl.innerHTML = '<span class="error">✗ Error</span>';
+                        resultEl.innerHTML = error.toString();
+                    });
+            });
+            
+            // Get User Profile
+            document.getElementById('profileBtn').addEventListener('click', function() {
+                const statusEl = document.getElementById('profileStatus');
+                const resultEl = document.getElementById('profileResult');
+                
+                statusEl.innerHTML = 'Testing...';
+                resultEl.innerHTML = '';
+                
+                window.apiService.getUserProfile('user1')
+                    .then(data => {
+                        statusEl.innerHTML = '<span class="success">✓ Success</span>';
+                        resultEl.innerHTML = JSON.stringify(data, null, 2);
+                    })
+                    .catch(error => {
+                        statusEl.innerHTML = '<span class="error">✗ Error</span>';
+                        resultEl.innerHTML = error.toString();
+                    });
+            });
+            
+            // Get User Ratings
+            document.getElementById('ratingsBtn').addEventListener('click', function() {
+                const statusEl = document.getElementById('ratingsStatus');
+                const resultEl = document.getElementById('ratingsResult');
+                
+                statusEl.innerHTML = 'Testing...';
+                resultEl.innerHTML = '';
+                
+                window.apiService.getUserRatings('user1')
+                    .then(data => {
+                        statusEl.innerHTML = '<span class="success">✓ Success</span>';
+                        resultEl.innerHTML = JSON.stringify(data, null, 2);
+                    })
+                    .catch(error => {
+                        statusEl.innerHTML = '<span class="error">✗ Error</span>';
+                        resultEl.innerHTML = error.toString();
+                    });
+            });
+            
+            // Get User Todos
+            document.getElementById('todosBtn').addEventListener('click', function() {
+                const statusEl = document.getElementById('todosStatus');
+                const resultEl = document.getElementById('todosResult');
+                
+                statusEl.innerHTML = 'Testing...';
+                resultEl.innerHTML = '';
+                
+                window.apiService.getUserTodos('user1')
+                    .then(data => {
+                        statusEl.innerHTML = '<span class="success">✓ Success</span>';
+                        resultEl.innerHTML = JSON.stringify(data, null, 2);
+                    })
+                    .catch(error => {
+                        statusEl.innerHTML = '<span class="error">✗ Error</span>';
+                        resultEl.innerHTML = error.toString();
+                    });
+            });
+        });
+    </script>
+</body>
+</html> 

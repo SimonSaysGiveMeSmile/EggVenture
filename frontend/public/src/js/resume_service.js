@@ -86,16 +86,19 @@ class ResumeService {
 
     /**
      * Generate an improved resume using GPT
+     * @param {String} templateId - Optional template ID to use
      * @returns {Promise} - API response with improved resume details
      */
-    async generateImprovedResume() {
+    async generateImprovedResume(templateId = null) {
         try {
             const response = await fetch(`${this.apiBase}/resume/generate?user_id=${this.userId}`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({})
+                body: JSON.stringify({
+                    template_id: templateId
+                })
             });
 
             if (!response.ok) {
@@ -108,6 +111,56 @@ class ResumeService {
             console.error('Error generating improved resume:', error);
             throw error;
         }
+    }
+
+    /**
+     * Get available resume templates
+     * @returns {Promise} - API response with template list
+     */
+    async getResumeTemplates() {
+        try {
+            const response = await fetch(`${this.apiBase}/templates/resume`);
+            
+            if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.error || 'Failed to get resume templates');
+            }
+
+            return await response.json();
+        } catch (error) {
+            console.error('Error getting resume templates:', error);
+            throw error;
+        }
+    }
+
+    /**
+     * Get available cover letter templates
+     * @returns {Promise} - API response with template list
+     */
+    async getCoverLetterTemplates() {
+        try {
+            const response = await fetch(`${this.apiBase}/templates/cover`);
+            
+            if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.error || 'Failed to get cover letter templates');
+            }
+
+            return await response.json();
+        } catch (error) {
+            console.error('Error getting cover letter templates:', error);
+            throw error;
+        }
+    }
+
+    /**
+     * Get the preview URL for a template
+     * @param {string} templateType - Type of template (resume/cover)
+     * @param {string} filename - The filename of the template
+     * @returns {string} - URL for previewing the template
+     */
+    getTemplatePreviewUrl(templateType, filename) {
+        return `${this.apiBase}/templates/preview/${templateType}/${filename}`;
     }
 
     /**
@@ -151,9 +204,10 @@ class ResumeService {
      * Generate an improved cover letter using GPT
      * @param {Object} jobDetails - Details about the job (company, position)
      * @param {string} content - The original cover letter content
+     * @param {String} templateId - Optional template ID to use
      * @returns {Promise} - API response with improved cover letter
      */
-    async generateImprovedCoverLetter(jobDetails, content) {
+    async generateImprovedCoverLetter(jobDetails, content, templateId = null) {
         try {
             const response = await fetch(`${this.apiBase}/coverletter/generate?user_id=${this.userId}`, {
                 method: 'POST',
@@ -162,7 +216,8 @@ class ResumeService {
                 },
                 body: JSON.stringify({
                     job_details: jobDetails,
-                    content: content
+                    content: content,
+                    template_id: templateId
                 })
             });
 

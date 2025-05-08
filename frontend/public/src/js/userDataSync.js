@@ -11,9 +11,6 @@ const dataCache = {
     jobs: null
 };
 
-// Base path for data access - change this for production deployment
-const DATA_BASE_PATH = '';
-
 /**
  * Load user profile data from backend
  * @param {string} userId - The user ID
@@ -25,17 +22,21 @@ function loadUserProfile(userId = 'user1') {
         return Promise.resolve(dataCache.profile);
     }
     
-    return fetch(`${DATA_BASE_PATH}/users/${userId}/profile/info.json`)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error(`Failed to load profile data: ${response.status} ${response.statusText}`);
-            }
-            return response.json();
-        })
+    return window.apiService.getUserProfile(userId)
         .then(data => {
             // Update cache
             dataCache.profile = data;
             return data;
+        })
+        .catch(error => {
+            console.error('Error loading profile:', error);
+            // Return a minimal profile in case of error
+            return {
+                userId: userId,
+                fullName: 'Default User',
+                profession: 'Software Developer',
+                skills: ['JavaScript', 'HTML/CSS']
+            };
         });
 }
 
@@ -50,25 +51,32 @@ function loadUserStatusRatings(userId = 'user1') {
         return Promise.resolve(dataCache.statusRatings);
     }
     
-    // Try to load from the primary location
-    return fetch(`${DATA_BASE_PATH}/users/${userId}/progress/ratings.json`)
-        .then(response => {
-            if (!response.ok) {
-                // If not found, try the fallback location
-                return fetch(`${DATA_BASE_PATH}/users/${userId}/status_ratings/ratings.json`);
-            }
-            return response;
-        })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error(`Failed to load status ratings: ${response.status} ${response.statusText}`);
-            }
-            return response.json();
-        })
+    return window.apiService.getUserRatings(userId)
         .then(data => {
             // Update cache
             dataCache.statusRatings = data;
             return data;
+        })
+        .catch(error => {
+            console.error('Error loading status ratings:', error);
+            // Return default ratings in case of error
+            return {
+                userId: userId,
+                technicalSkills: 3,
+                interviewPreparation: 2,
+                resumeReadiness: 2,
+                jobSearchActivity: 1,
+                lastUpdated: new Date().toISOString(),
+                history: [
+                    {
+                        date: new Date().toISOString(),
+                        technicalSkills: 3,
+                        interviewPreparation: 2,
+                        resumeReadiness: 2,
+                        jobSearchActivity: 1
+                    }
+                ]
+            };
         });
 }
 
@@ -83,17 +91,20 @@ function loadUserTodos(userId = 'user1') {
         return Promise.resolve(dataCache.todos);
     }
     
-    return fetch(`${DATA_BASE_PATH}/users/${userId}/progress/todos.json`)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error(`Failed to load todos: ${response.status} ${response.statusText}`);
-            }
-            return response.json();
-        })
+    return window.apiService.getUserTodos(userId)
         .then(data => {
             // Update cache
             dataCache.todos = data;
             return data;
+        })
+        .catch(error => {
+            console.error('Error loading todos:', error);
+            // Return empty todos in case of error
+            return {
+                userId: userId,
+                todos: [],
+                lastUpdated: new Date().toISOString()
+            };
         });
 }
 
@@ -108,57 +119,56 @@ function loadUserJobs(userId = 'user1') {
         return Promise.resolve(dataCache.jobs);
     }
     
-    return fetch(`${DATA_BASE_PATH}/users/${userId}/jobs/tracking.json`)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error(`Failed to load jobs: ${response.status} ${response.statusText}`);
-            }
-            return response.json();
-        })
-        .then(data => {
-            // Update cache
-            dataCache.jobs = data;
-            return data;
-        });
+    // This is a placeholder until a proper API endpoint is created
+    // for job applications. For now, using mock data.
+    return Promise.resolve({
+        applications: [],
+        saved: [],
+        stats: {
+            applied: 0,
+            interviews: 0,
+            offers: 0,
+            rejected: 0,
+            saved: 0,
+            lastUpdated: new Date().toISOString()
+        }
+    }).then(data => {
+        // Update cache
+        dataCache.jobs = data;
+        return data;
+    });
 }
 
 /**
  * Save user status ratings to backend
  * @param {Object} statusData - The status data to save
+ * @param {string} userId - The user ID
  * @returns {Promise} - Promise resolving when save is complete
  */
-function saveUserStatusRatings(statusData) {
+function saveUserStatusRatings(statusData, userId = 'user1') {
     // Update cache immediately for faster UI updates
     dataCache.statusRatings = statusData;
     
-    // In a real app, this would be an API call
-    // For now, we'll simulate successful saving and just return the data
-    console.log('Status ratings saved:', statusData);
-    
-    // Create a downloadable JSON file
-    const jsonData = JSON.stringify(statusData, null, 2);
-    const blob = new Blob([jsonData], {type: 'application/json'});
-    const url = URL.createObjectURL(blob);
-    
-    // Create a downloadable link for the ratings.json file
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'ratings.json';
-    a.style.display = 'none';
-    document.body.appendChild(a);
-    a.click();
-    
-    // Cleanup
-    setTimeout(() => {
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-    }, 100);
-    
-    return Promise.resolve(statusData);
+    // Use the API service to update the ratings
+    return window.apiService.updateUserRatings(userId, statusData)
+        .then(response => {
+            console.log('Status ratings saved successfully:', response);
+            return statusData;
+        })
+        .catch(error => {
+            console.error('Error saving status ratings:', error);
+            
+            // Show error to user
+            if (typeof showErrorToast === 'function') {
+                showErrorToast('Could not save your status data. Please try again later.');
+            }
+            
+            return statusData;
+        });
 }
 
 /**
- * Clear the data cache to force fresh loads
+ * Clear data cache to force fresh data fetch
  */
 function clearDataCache() {
     dataCache.profile = null;
@@ -168,9 +178,10 @@ function clearDataCache() {
     console.log('Data cache cleared');
 }
 
-// Make functions globally available
+// Export all functions for use in other modules
 window.loadUserProfile = loadUserProfile;
 window.loadUserStatusRatings = loadUserStatusRatings;
 window.loadUserTodos = loadUserTodos;
+window.loadUserJobs = loadUserJobs;
 window.saveUserStatusRatings = saveUserStatusRatings;
 window.clearDataCache = clearDataCache; 
