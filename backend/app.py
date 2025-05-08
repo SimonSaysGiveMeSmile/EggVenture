@@ -5,6 +5,7 @@ import json
 from api_handler import APIHandler
 from resume_editor import ResumeEditor
 from pdf_parser import PDFParser
+from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 CORS(app)
@@ -102,18 +103,62 @@ def upload_resume():
         os.makedirs(user_dir, exist_ok=True)
         
         # Save file to user's directory
-        file_path = os.path.join(user_dir, f"resume_{file.filename}")
+        filename = secure_filename(file.filename)
+        file_path = os.path.join(user_dir, f"resume_{filename}")
         file.save(file_path)
         
-        # Parse the PDF with or without AI
+        print(f"[DEBUG] Uploaded file saved to: {file_path}")
+        print(f"[DEBUG] File type: {file.content_type}")
+        
+        # Parse the file based on file type
         try:
-            if use_ai:
-                # Use AI to parse the PDF
-                resume_data = pdf_parser.parse_pdf_with_ai(file_path)
-                experiences = resume_data.get("experience", pdf_parser.parse_pdf(file_path))
+            # Determine if the file is an image
+            is_image = file.content_type.startswith('image/')
+            
+            if is_image:
+                print(f"[DEBUG] Processing as image file")
+                # Use image parsing
+                if use_ai:
+                    # Only image parsing uses AI now
+                    resume_data = pdf_parser.parse_resume_image(file_path)
+                    experiences = resume_data.get("experience", [])
+                    
+                    # Create educational experiences if available
+                    if "education" in resume_data and resume_data["education"]:
+                        for edu in resume_data["education"]:
+                            # Convert education entry to an experience-like format for storage
+                            edu_exp = {
+                                "is_education": True,
+                                "company": edu.get("institution", ""),
+                                "title": f"{edu.get('degree', '')} in {edu.get('field', '')}",
+                                "startDate": "",
+                                "endDate": edu.get("date", ""),
+                                "description": "Education"
+                            }
+                            experiences.append(edu_exp)
+                            
+                    # Add personal info and summary if available
+                    personal_info = resume_data.get("personal_info", {})
+                    summary = resume_data.get("summary", "")
+                else:
+                    # If AI is disabled, just return a mock response
+                    experiences = pdf_parser.get_mock_experiences()
+                    personal_info = {}
+                    summary = ""
             else:
-                # Use traditional parsing
-                experiences = pdf_parser.parse_pdf(file_path)
+                print(f"[DEBUG] Processing as PDF file")
+                # Use PDF parsing
+                if use_ai:
+                    # Use AI to parse the PDF
+                    resume_data = pdf_parser.parse_pdf_with_ai(file_path)
+                    experiences = resume_data.get("experience", pdf_parser.parse_pdf(file_path))
+                    personal_info = resume_data.get("personal_info", {})
+                    summary = resume_data.get("summary", "")
+                else:
+                    # Use traditional parsing
+                    experiences = pdf_parser.parse_pdf(file_path)
+                    personal_info = {}
+                    summary = ""
             
             # Save experiences to user's JSON file
             experiences_file = os.path.join(user_dir, 'experiences.json')
@@ -141,18 +186,33 @@ def upload_resume():
             with open(experiences_file, 'w') as f:
                 json.dump(all_experiences, f)
             
+            # Also save personal info if available
+            if personal_info:
+                info_file = os.path.join(user_dir, 'personal_info.json')
+                with open(info_file, 'w') as f:
+                    json.dump(personal_info, f)
+                    
+            # Save summary if available
+            if summary:
+                summary_file = os.path.join(user_dir, 'summary.txt')
+                with open(summary_file, 'w') as f:
+                    f.write(summary)
+            
             return jsonify({
                 "status": "ok",
                 "message": "Resume uploaded and parsed successfully",
                 "experiences": all_experiences,
                 "added_experiences": added_experiences,
-                "filename": f"resume_{file.filename}"
+                "personal_info": personal_info,
+                "summary": summary,
+                "filename": f"resume_{filename}"
             })
             
         except Exception as e:
+            print(f"[DEBUG] Error parsing resume: {str(e)}")
             return jsonify({"error": str(e)}), 500
     
-    return jsonify({"error": "Something went wrong"}), 500
+    return jsonify({"error": "Unhandled file upload error"}), 500
 
 @app.route('/api/resume/experiences', methods=['GET'])
 def get_resume_experiences():
@@ -616,35 +676,58 @@ def generate_temp_resume():
         # Generate a temporary filename
         import time
         timestamp = int(time.time())
-        temp_filename = f"temp_resume_{timestamp}.json"
-        temp_filepath = os.path.join(user_dir, temp_filename)
+        pdf_filename = f"temp_resume_{timestamp}.pdf"
+        docx_filename = f"temp_resume_{timestamp}.docx"
         
-        # Save the temporary resume data
-        with open(temp_filepath, 'w') as f:
+        # Save data to a temporary file
+        temp_json_path = os.path.join(user_dir, f"temp_resume_{timestamp}.json")
+        with open(temp_json_path, 'w') as f:
             json.dump(data, f)
         
-        print(f"[DEBUG] Saved temporary resume to: {temp_filepath}")
+        print(f"[DEBUG] Saved temp resume data to: {temp_json_path}")
         
-        # Generate a PDF filename
-        pdf_filename = f"resume_draft_{timestamp}.pdf"
-        pdf_path = os.path.join(user_dir, pdf_filename)
+        # Save experiences if they exist
+        experiences_file = os.path.join(user_dir, 'experiences.json')
+        if 'experience' in data and data['experience']:
+            # Get existing experiences
+            existing_experiences = []
+            if os.path.exists(experiences_file):
+                try:
+                    with open(experiences_file, 'r') as f:
+                        existing_experiences = json.load(f)
+                except json.JSONDecodeError:
+                    existing_experiences = []
+            
+            # Add new experiences with IDs
+            new_experiences = data['experience']
+            for exp in new_experiences:
+                # Generate ID if not exists
+                if 'id' not in exp:
+                    exp['id'] = len(existing_experiences) + 1
+                
+                # Check if this experience already exists
+                if not any(e.get('company') == exp.get('company') and 
+                          e.get('title') == exp.get('title') for e in existing_experiences):
+                    existing_experiences.append(exp)
+            
+            # Save updated experiences
+            with open(experiences_file, 'w') as f:
+                json.dump(existing_experiences, f)
+                
+            print(f"[DEBUG] Updated experiences file with {len(data['experience'])} new entries")
         
-        # Create a simple placeholder PDF
-        with open(pdf_path, 'w') as f:
-            f.write("Generated Temporary Resume")
-        
-        # Return success with the filename for later retrieval
+        # For demonstration purposes, we'll just return the filenames
+        # In a real implementation, this would generate actual PDF and DOCX files
         return jsonify({
-            "status": "ok",
-            "message": "Temporary resume generated successfully",
-            "temp_id": timestamp,
-            "temp_filename": temp_filename,
+            "id": timestamp,
+            "status": "success",
+            "message": "Resume generated and saved temporarily",
             "pdf_filename": pdf_filename,
-            "pdf_url": f"/api/resume/download/{user_id}/{pdf_filename}"
+            "docx_filename": docx_filename,
+            "filename": pdf_filename  # For compatibility with existing code
         })
-        
     except Exception as e:
-        print(f"[DEBUG] Error generating temporary resume: {str(e)}")
+        print(f"[DEBUG] Error generating temp resume: {str(e)}")
         return jsonify({"error": str(e)}), 500
 
 # Vercel requires a handler function

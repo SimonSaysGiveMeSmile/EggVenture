@@ -1,6 +1,7 @@
 import os
 import json
 import openai
+import base64
 from typing import Dict, List, Any
 
 class OpenAIManager:
@@ -68,12 +69,144 @@ class OpenAIManager:
                 "4. Industry-specific recommendations based on the content\n\n"
                 "Resume Content:\n{resume_content}\n\n"
                 "Provide a concise, actionable analysis that the candidate can use to improve their resume."
+            ),
+            "parse_resume_image": (
+                "You are an expert resume parser. Carefully examine the image of this resume and extract the following information in a structured format:\n\n"
+                "1. Personal Information: full name, email, phone number, location (if available)\n"
+                "2. Professional Summary/Objective (if present)\n"
+                "3. Work Experience: For each position include company name, job title, dates of employment, and detailed bullet points of responsibilities/achievements\n"
+                "4. Education: All degree information, institutions, dates, and relevant academic achievements\n"
+                "5. Skills: All technical and soft skills mentioned\n"
+                "6. Additional sections such as certifications, volunteering, or other relevant information\n\n"
+                "Respond with valid JSON structured exactly as follows (with all fields spelled exactly as shown):\n"
+                "```json\n"
+                "{\n"
+                "  \"personal_info\": {\n"
+                "    \"name\": \"Full Name\",\n"
+                "    \"email\": \"email@example.com\",\n"
+                "    \"phone\": \"Phone Number\",\n"
+                "    \"location\": \"City, State\"\n"
+                "  },\n"
+                "  \"summary\": \"Professional summary text...\",\n"
+                "  \"experience\": [\n"
+                "    {\n"
+                "      \"company\": \"Company Name\",\n"
+                "      \"title\": \"Job Title\",\n"
+                "      \"startDate\": \"Start Date\",\n"
+                "      \"endDate\": \"End Date or Present\",\n"
+                "      \"description\": \"Bullet points of responsibilities and achievements...\"\n"
+                "    }\n"
+                "  ],\n"
+                "  \"education\": [\n"
+                "    {\n"
+                "      \"institution\": \"University Name\",\n"
+                "      \"degree\": \"Degree Type\",\n"
+                "      \"field\": \"Field of Study\",\n"
+                "      \"date\": \"Graduation Date\"\n"
+                "    }\n"
+                "  ],\n"
+                "  \"skills\": [\"Skill 1\", \"Skill 2\", ...]\n"
+                "}\n"
+                "```\n"
+                "Be extremely careful to extract accurate information. If a section is missing from the resume, include the key but leave it as an empty array or empty string as appropriate."
             )
         }
         
         prompt = default_prompts.get(prompt_name, "Please provide the content to analyze.")
         print(f"[DEBUG] Using default prompt for {prompt_name}")
         return prompt
+    
+    def parse_resume_image(self, image_path: str) -> Dict[str, Any]:
+        """
+        Parse a resume image using GPT-4 Vision
+        
+        Args:
+            image_path: Path to the resume image file
+            
+        Returns:
+            Dictionary containing structured resume data
+        """
+        print(f"[DEBUG] Parsing resume image with GPT-4 Vision: {image_path}")
+        
+        if not self.client:
+            print("[DEBUG] OpenAI client not initialized, returning empty structure")
+            return {
+                "personal_info": {},
+                "summary": "",
+                "experience": [],
+                "education": [],
+                "skills": []
+            }
+        
+        try:
+            # Load and encode the image
+            with open(image_path, "rb") as image_file:
+                base64_image = base64.b64encode(image_file.read()).decode('utf-8')
+                
+            print(f"[DEBUG] Successfully encoded image: {len(base64_image)} bytes")
+            
+            # Load the parsing prompt
+            prompt = self.load_prompt("parse_resume_image")
+            print(f"[DEBUG] Loaded image parsing prompt: {len(prompt)} characters")
+            
+            # Call the OpenAI API with Vision capabilities
+            print("[DEBUG] Calling OpenAI API with model: gpt-4o")
+            response = self.client.chat.completions.create(
+                model="gpt-4o",
+                messages=[
+                    {
+                        "role": "system", 
+                        "content": "You are an expert resume parser that extracts structured information from resume images."
+                    },
+                    {
+                        "role": "user",
+                        "content": [
+                            {"type": "text", "text": prompt},
+                            {
+                                "type": "image_url",
+                                "image_url": {
+                                    "url": f"data:image/jpeg;base64,{base64_image}"
+                                }
+                            }
+                        ]
+                    }
+                ],
+                temperature=0.3,
+                max_tokens=4000,
+                response_format={"type": "json_object"}
+            )
+            
+            # Extract the JSON response
+            result_json = response.choices[0].message.content
+            print(f"[DEBUG] Received JSON response from OpenAI: {len(result_json)} characters")
+            
+            # Parse the JSON
+            try:
+                parsed_data = json.loads(result_json)
+                print("[DEBUG] Successfully parsed JSON response")
+                return parsed_data
+            except json.JSONDecodeError as e:
+                print(f"[DEBUG] Error parsing JSON response: {str(e)}")
+                print(f"[DEBUG] Response content: {result_json[:100]}...")
+                # Return a minimal structure
+                return {
+                    "personal_info": {},
+                    "summary": "",
+                    "experience": [],
+                    "education": [],
+                    "skills": []
+                }
+            
+        except Exception as e:
+            print(f"[DEBUG] Error parsing resume image with OpenAI: {str(e)}")
+            # Return a minimal structure
+            return {
+                "personal_info": {},
+                "summary": "",
+                "experience": [],
+                "education": [],
+                "skills": []
+            }
     
     def enhance_resume(self, resume_content: Dict[str, Any]) -> Dict[str, Any]:
         """

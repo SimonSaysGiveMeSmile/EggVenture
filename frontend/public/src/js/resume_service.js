@@ -17,6 +17,8 @@ class ResumeService {
      */
     async uploadResume(file, useAI = false) {
         try {
+            console.log(`[DEBUG] Uploading resume file: ${file.name}, type: ${file.type}, size: ${file.size} bytes, useAI: ${useAI}`);
+            
             const formData = new FormData();
             formData.append('file', file);
             formData.append('user_id', this.userId);
@@ -29,10 +31,13 @@ class ResumeService {
 
             if (!response.ok) {
                 const error = await response.json();
+                console.error(`[DEBUG] Upload resume error: ${JSON.stringify(error)}`);
                 throw new Error(error.error || 'Failed to upload resume');
             }
 
-            return await response.json();
+            const responseData = await response.json();
+            console.log(`[DEBUG] Upload resume success: Got ${responseData.experiences?.length || 0} experiences, personal info: ${Object.keys(responseData.personal_info || {}).length > 0 ? 'yes' : 'no'}`);
+            return responseData;
         } catch (error) {
             console.error('Error uploading resume:', error);
             throw error;

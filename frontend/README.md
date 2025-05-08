@@ -30,7 +30,7 @@ The frontend will run on port 3000: http://localhost:3000
 ## Development Notes
 
 - The frontend runs on port 3000
-- The backend API is proxied at http://localhost:8000 (configured in package.json)
+- The backend API is proxied at http://localhost:5000 (configured in package.json)
 - Make sure the backend server is running before starting the frontend
 
 ## Project Structure
@@ -57,3 +57,9 @@ The React app currently embeds the original HTML pages in iframes. These are:
 - `/profile` - Original profile.html
 
 You can gradually migrate these pages to React components as needed. 
+
+## Additional Notes
+
+- The application is built using React with a modern UI design
+- Uses React Router for navigation
+- Styled with modern CSS (custom styles, no frameworks) 

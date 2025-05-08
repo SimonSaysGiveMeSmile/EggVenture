@@ -82,6 +82,11 @@
         <pre id="todosResult"></pre>
     </div>
     
+    <div class="test-section">
+        <h2>API Response:</h2>
+        <pre id="response">Testing API connection...</pre>
+    </div>
+    
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // Health Check
@@ -92,13 +97,20 @@
                 statusEl.innerHTML = 'Testing...';
                 resultEl.innerHTML = '';
                 
-                fetch('http://localhost:8000/api/health')
-                    .then(response => response.json())
+                fetch('http://localhost:5000/api/health')
+                    .then(response => {
+                        document.getElementById('status').textContent = `Status: ${response.status} ${response.statusText}`;
+                        return response.json();
+                    })
                     .then(data => {
+                        document.getElementById('response').textContent = JSON.stringify(data, null, 2);
+                        document.getElementById('status').className = 'success';
                         statusEl.innerHTML = '<span class="success">✓ Success</span>';
                         resultEl.innerHTML = JSON.stringify(data, null, 2);
                     })
                     .catch(error => {
+                        document.getElementById('response').textContent = `Error: ${error.message}`;
+                        document.getElementById('status').className = 'error';
                         statusEl.innerHTML = '<span class="error">✗ Error</span>';
                         resultEl.innerHTML = error.toString();
                     });

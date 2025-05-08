@@ -17,7 +17,7 @@ JobHatch transforms the job search experience from a source of anxiety to a jour
 The project is organized into two self-contained components:
 
 1. **Frontend** - A React application in the `frontend/` directory (port 3000)
-2. **Backend** - A Flask API server in the `backend/` directory (port 8000)
+2. **Backend** - A Flask API server in the `backend/` directory (port 5000)
 
 Each component has its own instructions on how to run it.
 
