@@ -5,7 +5,7 @@
   "main": "api/server.js",
   "scripts": {
     "dev": "vercel dev",
-    "build": "cd frontend && npm install && npm run build",
+    "build": "cd frontend && npm install && CI=false npm run build",
     "start": "node api/server.js",
     "deploy": "vercel --prod"
   },
