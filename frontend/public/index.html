@@ -13,8 +13,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- API Service - Load this before other scripts -->
-    <script src="src/js/apiService.js"></script>
 </head>
 <body>
     <!-- Header/Navigation -->
@@ -27,8 +25,8 @@
             <nav class="main-nav">
                 <ul>
                     <li><a href="#home" class="tab-link active" data-tab="home">Home</a></li>
-                    <li><a href="#about" class="tab-link" data-tab="about">About</a></li>
                     <li><a href="#how-it-works" class="tab-link" data-tab="how-it-works">How It Works</a></li>
+                    <li><a href="#about" class="tab-link" data-tab="about">About</a></li>
                     <li><a href="#testimonials" class="tab-link" data-tab="testimonials">Testimonials</a></li>
                     <li><a href="app.html" class="app-link">App <i class="fas fa-external-link-alt"></i></a></li>
                 </ul>
@@ -47,7 +45,7 @@
             <div class="container hero-container">
                 <div class="hero-content">
                     <h1>Hatch your <span class="accent">career</span>.<br>Together.</h1>
-                    <p>Plan, execute, and grow your career journey with AI, buddies, and daily wins. Turn job hunting anxiety into achievement.</p>
+                    <p class="hero-subtitle">Level up your career quest! 🐣 Team up, unlock daily wins, and hatch your dream job—no more solo grinding.</p>
                     <div class="hero-buttons">
                         <a href="app.html" class="btn btn-primary" id="getStartedBtn">Get Started</a>
                         <a href="#how-it-works" class="btn btn-outline tab-link" data-tab="how-it-works">Learn More</a>
@@ -63,12 +61,14 @@
                     </div>
                 </div>
                 <div class="hero-image">
-                    <img src="src/assets/images/chicken.png" alt="Career Pet Chick" class="main-image">
+                    <img src="src/assets/images/chickoffer.png" alt="Career Pet Chick" class="main-image" id="mainChick">
+                    <img src="src/assets/images/chick-hatch.gif" alt="Hatch Animation" class="hatch-anim" id="hatchAnim" style="display:none; position:absolute; left:0; top:0; z-index:10; width:180px;">
                     <div class="feature-bubble resume">
                         <img src="src/assets/images/missions-icon.svg" alt="Document Icon">
                         <div class="bubble-content">
                             <p class="bubble-title">Resume Updated</p>
-                            <p class="bubble-subtitle">+25 Career Points</p>
+                            <p class="bubble-subtitle">+25 XP</p>
+                            <span class="xp-anim" id="xpAnim" style="display:none;">+25 XP</span>
                         </div>
                     </div>
                     <div class="feature-bubble buddy">
@@ -208,30 +208,102 @@
 
     <!-- Tab Content - How It Works -->
     <div class="tab-content" id="how-it-works">
-        <!-- Roadmap Section -->
-        <div class="roadmap-section">
-            <div class="roadmap-container">
-                <div class="roadmap-path">
-                    <svg viewBox="0 0 1000 200" class="roadmap-svg">
-                        <path d="M 50 150 Q 250 50, 450 150 Q 650 250, 850 100" fill="none" stroke="#7b6ef6" stroke-width="24" stroke-linecap="round"/>
-                        <path d="M 50 150 Q 250 50, 450 150 Q 650 250, 850 100" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="20,20"/>
-                    </svg>
-                    <div class="milestone milestone-1">1</div>
-                    <div class="milestone milestone-2">2</div>
-                    <div class="milestone milestone-3">3</div>
-                    <div class="milestone milestone-4">4</div>
-                    <div class="milestone milestone-5">5</div>
-                </div>
-                <div class="milestone-labels">
-                    <div class="milestone-label">Hatch your plan</div>
-                    <div class="milestone-label">Build Daily Habits</div>
-                    <div class="milestone-label">Find Allies</div>
-                    <div class="milestone-label">Boost Your Power</div>
-                    <div class="milestone-label">Win the Game</div>
-                </div>
+        <!-- S-shaped Roadmap Start -->
+        <div class="sroadmap">
+          <div class="sroadmap-step sroadmap-step-1 left">
+            <button class="sroadmap-circle start-circle">
+              <div class="start-bubble">Start</div>
+              <svg class="start-star" width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 4L23.09 14.26L34 15.27L25.5 22.97L27.82 34L19 28.27L10.18 34L12.5 22.97L4 15.27L14.91 14.26L19 4Z" fill="#fff"/>
+              </svg>
+            </button>
+            <div class="sroadmap-label">
+              Design Your Career Plan
+              <div class="sroadmap-tooltip">
+                🎯 Get a roadmap that actually works.<br>
+                📝 Upload your resume or take a quick quiz<br>
+                🧠 Let AI recommend best-fit roles & career paths<br>
+                💰 See estimated salary ranges and job demand<br>
+                📍 Define your long-term goals with clarity<br>
+                ✨ Unlock your career map. Hatch your first mystery pet.
+              </div>
             </div>
+          </div>
+          <div class="sroadmap-step sroadmap-step-2 right">
+            <div class="sroadmap-label">
+              Set Up Your Daily Goals
+              <div class="sroadmap-tooltip">
+                📅 Stay consistent. Let AI guide your pace.<br>
+                🔋 Choose your intensity: Light, Focused, Sprint<br>
+                📆 Auto-generate daily missions based on your time<br>
+                🔔 Sync tasks with your calendar<br>
+                ✅ Check off tasks, earn rewards, stay on track<br>
+                ✨ Open your Mission Board. Watch your progress bar grow.
+              </div>
+            </div>
+            <button class="sroadmap-circle"><span class="sroadmap-icon">&#11088;</span></button>
+          </div>
+          <div class="sroadmap-step sroadmap-step-3 left">
+            <button class="sroadmap-circle"><span class="sroadmap-icon">&#128187;</span></button>
+            <div class="sroadmap-label">
+              Use AI to Apply & Track Jobs
+              <div class="sroadmap-tooltip">
+                📤 Let AI help you apply faster — and smarter.<br>
+                🎯 Auto-match to top job listings<br>
+                ✍️ One-click resume & cover letter optimization<br>
+                📊 Track status & get offer predictions<br>
+                🎤 Mock interviews with instant AI feedback<br>
+                🧑‍💻 Code reviews & skill diagnostics for tech roles<br>
+                ✨ Unlock the Job Radar. Boost your Efficiency Score. Make every application count.
+              </div>
+            </div>
+          </div>
+          <div class="sroadmap-step sroadmap-step-4 right">
+            <div class="sroadmap-label">
+              Find Your Job Seeking Buddy & Mentor
+              <div class="sroadmap-tooltip">
+                🤝 You don't have to job hunt alone.<br>
+                🧑‍🤝‍🧑 Match with job buddies or verified mentors<br>
+                🧠 AI analyzes your background to recommend partners with similar goals and experiences<br>
+                ☕ Schedule coffee chats or peer resume reviews<br>
+                📈 Build trust scores through collaboration<br>
+                🔁 Switch roles: Be a mentee today, mentor tomorrow<br>
+                ✨ Grow together. Unlock co-op buddy missions.
+              </div>
+            </div>
+            <button class="sroadmap-circle"><span class="sroadmap-icon">&#128101;</span></button>
+          </div>
+          <div class="sroadmap-step sroadmap-step-5 left">
+            <button class="sroadmap-circle"><span class="sroadmap-icon">&#128170;</span></button>
+            <div class="sroadmap-label">
+              Enhance Your Skills
+              <div class="sroadmap-tooltip">
+                🧠 Level up your skills with AI coaching.<br>
+                📉 Identify your resume's skill gaps<br>
+                🎯 Get AI-powered course & project recommendations<br>
+                🧪 Practice mock interviews for targeted roles<br>
+                🏅 Earn badges as your skill bar levels up<br>
+                ✨ Upgrade your power bar. Collect skill cards.
+              </div>
+            </div>
+          </div>
+          <div class="sroadmap-step sroadmap-step-6 right">
+            <div class="sroadmap-label">
+              Get Your Offer
+              <div class="sroadmap-tooltip">
+                🏆 You did it！ Now let the world know.<br>
+                📥 Track your offers and interview progress<br>
+                🌍 Share your success with the JobHatch community<br>
+                🧭 Get AI advice for what's next: negotiate, switch, or grow<br>
+                🔁 Switch to mentor mode and guide the next generation<br>
+                🎉 Celebrate with your team, mentor, and buddy<br>
+                ✨ Your astronaut levels up. Your planet evolves.
+              </div>
+            </div>
+            <button class="sroadmap-circle"><span class="sroadmap-icon">&#127942;</span></button>
+          </div>
         </div>
-        <!-- End Roadmap Section -->
+        <!-- S-shaped Roadmap End -->
 
         <!-- How It Works Section -->
         <section class="how-it-works">
@@ -579,51 +651,47 @@
         </div>
     </div>
 
-    <!-- Multi-step Onboarding Modal -->
-    <div class="modal" id="onboardingModal" style="display:none;">
-      <div class="modal-content onboarding-modal-content">
-        <span class="close-modal" id="closeOnboardingModal">&times;</span>
-        <div id="onboardingStep1" class="onboarding-step">
-          <h2>🟢 Step 1: 🎯 Role Identification</h2>
-          <p>What brings you to JobHatch?</p>
-          <button class="onboarding-btn" data-role="mentee">👩‍💼 I'm looking for a job (Mentee)</button>
-          <button class="onboarding-btn" data-role="mentor">🌟 I'd like to mentor or support others</button>
-          <button class="onboarding-btn" data-role="both">🔁 I want to do both</button>
-        </div>
-        <div id="onboardingStep2" class="onboarding-step" style="display:none;">
-          <h2>🔵 Step 2: 🔍 Job Search Status</h2>
-          <p>Are you currently job hunting?</p>
-          <button class="onboarding-btn" data-status="active">✅ Actively applying</button>
-          <button class="onboarding-btn" data-status="exploring">👀 Just exploring</button>
-          <button class="onboarding-btn" data-status="notnow">❌ Not right now</button>
-        </div>
-        <div id="onboardingStep3" class="onboarding-step" style="display:none;">
-          <h2>🟡 Step 3: 🧭 Career Clarity Check</h2>
-          <p>Do you have a specific job role or industry in mind?</p>
-          <button class="onboarding-btn" data-clarity="yes">✅ Yes, I know what I'm targeting</button>
-          <button class="onboarding-btn" data-clarity="notSure">❓ Not sure yet</button>
-          <div id="resumeUploadSection" style="display:none; margin-top:1em;">
-            <p>No worries! Our AI Career Coach can guide you based on your background. Please upload your resume to get started.</p>
-            <input type="file" id="resumeUploadInput" accept=".pdf,.doc,.docx" style="display:none;">
-            <button id="resumeUploadBtn"><span style="font-size:1.2em;">➕</span> Upload Resume</button>
-            <button id="noResumeBtn" style="margin-top:10px; background:#fff; color:#4fc3f7; border:2px solid #4fc3f7; border-radius:10px; padding:10px 18px; font-size:1rem; font-weight:600; cursor:pointer;">Build My Resume Now!</button>
-          </div>
-        </div>
-        <div id="onboardingStep4" class="onboarding-step" style="display:none;">
-          <h2>🔴 Step 4: ⏱️ Urgency & Planning</h2>
-          <p>How urgent is your job search?</p>
-          <button class="onboarding-btn" data-urgency="asap">🧨 I need a job ASAP</button>
-          <button class="onboarding-btn" data-urgency="timing">📅 I'm taking my time</button>
-          <button class="onboarding-btn" data-urgency="exploring">🧘 Just exploring possibilities</button>
-        </div>
-        <div id="onboardingComplete" class="onboarding-step" style="display:none;">
-          <h2>Welcome to JobHatch!</h2>
-          <p>Your onboarding is complete. You will be routed to the appropriate features or agents based on your answers.</p>
-          <button id="onboardingFinishBtn" class="onboarding-btn">Finish</button>
+    <!-- 新全屏Onboarding页面 -->
+    <div id="onboardingPage" class="onboarding-page" style="display:none;">
+      <div class="onboarding-step" id="onboardingStep1">
+        <h2>🟢 Step 1: 🎯 Role Identification</h2>
+        <p>What brings you to JobHatch?</p>
+        <button class="onboarding-btn" data-role="mentee">👩‍💼 I'm looking for a job</button>
+        <button class="onboarding-btn" data-role="mentor">🌟 I'd like to mentor or support others</button>
+        <button class="onboarding-btn" data-role="both">🔁 I want to do both</button>
+      </div>
+      <div class="onboarding-step" id="onboardingStep2" style="display:none;">
+        <h2>🔵 Step 2: 🔍 Job Search Status</h2>
+        <p>Are you currently job hunting?</p>
+        <button class="onboarding-btn" data-status="active">✅ Actively applying</button>
+        <button class="onboarding-btn" data-status="exploring">👀 Just exploring</button>
+        <button class="onboarding-btn" data-status="notnow">❌ Not right now</button>
+      </div>
+      <div class="onboarding-step" id="onboardingStep3" style="display:none;">
+        <h2>🟡 Step 3: 🧭 Career Clarity Check</h2>
+        <p>Do you have a specific job role or industry in mind?</p>
+        <button class="onboarding-btn" data-clarity="yes">✅ Yes, I know what I'm targeting</button>
+        <button class="onboarding-btn" data-clarity="notSure">❓ Not sure yet</button>
+        <div id="resumeUploadSection" style="display:none; margin-top:1em;">
+          <p>No worries! Our AI Career Coach can guide you based on your background. Please upload your resume to get started.</p>
+          <input type="file" id="resumeUploadInput" accept=".pdf,.doc,.docx" style="display:none;">
+          <button id="resumeUploadBtn"><span style="font-size:1.2em;">➕</span> Upload Resume</button>
+          <button id="noResumeBtn" style="margin-top:10px; background:#fff; color:#4fc3f7; border:2px solid #4fc3f7; border-radius:10px; padding:10px 18px; font-size:1rem; font-weight:600; cursor:pointer;">Build My Resume Now!</button>
         </div>
       </div>
+      <div class="onboarding-step" id="onboardingStep4" style="display:none;">
+        <h2>🔴 Step 4: ⏱️ Urgency & Planning</h2>
+        <p>How urgent is your job search?</p>
+        <button class="onboarding-btn" data-urgency="asap">🧨 I need a job ASAP</button>
+        <button class="onboarding-btn" data-urgency="timing">📅 I'm taking my time</button>
+        <button class="onboarding-btn" data-urgency="exploring">🧘 Just exploring possibilities</button>
+      </div>
+      <div class="onboarding-step" id="onboardingComplete" style="display:none;">
+        <h2>Welcome to JobHatch!</h2>
+        <p>Your onboarding is complete. You will be routed to the appropriate features or agents based on your answers.</p>
+        <button id="onboardingFinishBtn" class="onboarding-btn">Finish</button>
+      </div>
     </div>
-    <!-- End Multi-step Onboarding Modal -->
 
     <!-- Scripts -->
     <script src="src/js/main.js"></script>

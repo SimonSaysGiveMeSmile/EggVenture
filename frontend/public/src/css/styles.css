@@ -137,10 +137,9 @@ p {
     box-shadow: 0 4px 10px rgba(77, 140, 245, 0.2);
 }
 
-.btn-primary:hover {
-    background: linear-gradient(45deg, var(--primary-color), var(--primary-light));
-    transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(77, 140, 245, 0.3);
+.btn-primary:hover, .btn-primary:focus {
+    box-shadow: 0 0 16px 4px #4d8cf5, 0 4px 20px rgba(77,140,245,0.18);
+    filter: brightness(1.08);
 }
 
 .btn-outline {
@@ -1269,29 +1268,44 @@ p {
     }
 }
 
-/* Onboarding Modal Duolingo Style */
-.onboarding-modal-content {
-  max-width: 420px;
-  margin: 60px auto;
+/* Onboarding 全屏页面样式 */
+.onboarding-page {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #f7fafd;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: background 0.3s;
+}
+.onboarding-step {
   background: #fff;
   border-radius: 24px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
-  padding: 32px 24px 24px 24px;
-  position: relative;
+  box-shadow: 0 8px 32px rgba(77,140,245,0.10);
+  padding: 48px 32px 36px 32px;
+  min-width: 340px;
+  max-width: 95vw;
   text-align: center;
+  margin: 0 auto;
+  animation: fadeInOnboarding 0.3s;
 }
-.onboarding-modal-content h2 {
+.onboarding-step h2 {
   font-size: 1.5rem;
   font-weight: 700;
-  margin-bottom: 12px;
-  color: #222;
+  margin-bottom: 18px;
+  color: #4d8cf5;
+  letter-spacing: 1px;
 }
-.onboarding-modal-content p {
+.onboarding-step p {
   font-size: 1.08rem;
   color: #444;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
-.onboarding-modal-content .onboarding-btn {
+.onboarding-btn {
   display: flex;
   align-items: center;
   width: 100%;
@@ -1302,73 +1316,24 @@ p {
   font-size: 1.08rem;
   font-weight: 500;
   color: #222;
-  padding: 16px 20px;
+  padding: 18px 20px;
   margin-bottom: 18px;
   cursor: pointer;
-  transition: background 0.2s, border 0.2s, box-shadow 0.2s;
+  transition: background 0.2s, border 0.2s, box-shadow 0.2s, transform 0.15s cubic-bezier(.4,2,.6,1);
   justify-content: flex-start;
   gap: 12px;
 }
-.onboarding-modal-content .onboarding-btn:last-child {
-  margin-bottom: 0;
-}
-.onboarding-modal-content .onboarding-btn:hover, 
-.onboarding-modal-content .onboarding-btn:focus {
+.onboarding-btn:last-child { margin-bottom: 0; }
+.onboarding-btn:hover, .onboarding-btn:focus {
   background: #e6f0fa;
   border-color: #b3d4fc;
   box-shadow: 0 4px 16px rgba(51, 153, 255, 0.08);
-}
-.onboarding-modal-content .onboarding-btn:active {
-  background: #d0e7fa;
-  border-color: #7bb6f9;
-}
-.onboarding-modal-content .close-modal {
-  position: absolute;
-  top: 18px;
-  right: 22px;
-  font-size: 1.5rem;
-  color: #bbb;
-  cursor: pointer;
-  transition: color 0.2s;
-}
-.onboarding-modal-content .close-modal:hover {
-  color: #222;
-}
-.onboarding-modal-content #resumeUploadSection {
-  background: #f7fafd;
-  border-radius: 14px;
-  padding: 18px 12px 12px 12px;
-  margin-top: 18px;
-  margin-bottom: 0;
-  border: 1.5px solid #e3eaf3;
-}
-.onboarding-modal-content input[type="file"] {
-  margin: 10px 0 12px 0;
-  font-size: 1rem;
-}
-.onboarding-modal-content #resumeUploadBtn {
-  background: #4fc3f7;
-  color: #fff;
-  border: none;
-  border-radius: 10px;
-  padding: 10px 18px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  margin-top: 4px;
-  transition: background 0.2s;
-}
-.onboarding-modal-content #resumeUploadBtn:hover {
-  background: #039be5;
-}
-.onboarding-modal-content .onboarding-step {
-  animation: fadeInOnboarding 0.3s;
+  transform: translateY(4px) scale(0.98);
 }
 @keyframes fadeInOnboarding {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
 }
-/* 进度条小图标可用emoji或SVG，按钮内gap已留出空间 */
 
 /* Roadmap Section Styles */
 .roadmap-section {
@@ -1447,4 +1412,301 @@ p {
   .milestone-4 { left: 66%; top: 100px; }
   .milestone-5 { left: 88%; top: 30px; }
   .milestone-label { padding: 6px 6px; font-size: 0.85rem; }
+}
+
+/* Duolingo Vertical Roadmap S-curve Styles */
+.duo-roadmap {
+  position: relative;
+  margin: 40px auto 0 auto;
+  min-height: 500px;
+  width: 600px;
+  max-width: 90vw;
+}
+.duo-step {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 90px;
+}
+.duo-step-1 { top: 0; left: 0; }
+.duo-step-2 { top: 90px; left: 40px; }
+.duo-step-3 { top: 180px; left: -20px; }
+.duo-step-4 { top: 270px; left: 50px; }
+.duo-step-5 { top: 360px; left: 0; }
+.duo-circle {
+  z-index: 2;
+}
+.duo-label {
+  margin-left: 48px;
+  font-size: 1.15rem;
+  color: #6c63ff;
+  font-weight: 700;
+  background: #fff;
+  border-radius: 18px;
+  padding: 18px 32px;
+  box-shadow: 0 2px 12px rgba(123,110,246,0.10);
+  min-width: 180px;
+  border: none;
+  transition: box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.duo-label:hover {
+  box-shadow: 0 4px 24px rgba(123,110,246,0.18);
+}
+@media (max-width: 700px) {
+  .duo-roadmap { width: 98vw; min-width: 0; }
+  .duo-label { font-size: 0.95rem; min-width: 100px; padding: 10px 12px; }
+}
+
+/* S-shaped Roadmap Styles */
+.sroadmap {
+  position: relative;
+  width: 520px;
+  min-height: 700px;
+  margin: 100px auto 60px auto;
+}
+.sroadmap-step {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 90px;
+}
+.sroadmap-step.left { left: 0; }
+.sroadmap-step.right { right: 0; flex-direction: row-reverse; }
+.sroadmap-step-1 { top: 0; }
+.sroadmap-step-2 { top: 110px; }
+.sroadmap-step-3 { top: 220px; }
+.sroadmap-step-4 { top: 330px; }
+.sroadmap-step-5 { top: 440px; }
+.sroadmap-step-6 { top: 550px; }
+.sroadmap-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.10), 0 2px 0 #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  color: #bdbdbd;
+  border: 6px solid #f5f5f5;
+  position: relative;
+  z-index: 2;
+  transition: background 0.2s, color 0.2s, border 0.2s, box-shadow 0.2s, transform 0.15s cubic-bezier(.4,2,.6,1);
+  cursor: pointer;
+  outline: none;
+  border-style: solid;
+  border-width: 6px;
+  padding: 0;
+  font-family: inherit;
+}
+.sroadmap-circle.active {
+  background: #43c043;
+  color: #fff;
+  border-color: #b6eab6;
+  box-shadow: 0 12px 32px rgba(67,192,67,0.18), 0 2px 0 #2e8b2e;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+.sroadmap-circle:hover, .sroadmap-circle:focus {
+  transform: translateY(6px) scale(0.97);
+  box-shadow: 0 2px 8px rgba(77,140,245,0.10), 0 1px 0 #4d8cf5;
+  border-color: #4d8cf5;
+}
+.sroadmap-circle:active {
+  background: #e0f5e0;
+}
+.sroadmap-circle .sroadmap-icon {
+  font-size: 2.2rem;
+  font-weight: bold;
+  line-height: 1;
+  color: inherit;
+}
+.sroadmap-circle.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.sroadmap-label {
+  position: relative;
+  cursor: pointer;
+}
+.sroadmap-tooltip {
+  display: none;
+  position: absolute;
+  top: 110%;
+  left: 0;
+  min-width: 320px;
+  max-width: 380px;
+  background: #fff;
+  color: #444;
+  font-size: 1rem;
+  font-weight: 400;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(77,140,245,0.13);
+  padding: 22px 24px 18px 24px;
+  z-index: 10;
+  line-height: 1.7;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  transform: translateY(10px);
+  white-space: pre-line;
+}
+.sroadmap-label:hover .sroadmap-tooltip,
+.sroadmap-label:focus-within .sroadmap-tooltip {
+  display: block;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.sroadmap-step.right .sroadmap-tooltip {
+  left: auto;
+  right: 0;
+}
+@media (max-width: 700px) {
+  .sroadmap { width: 98vw; min-width: 0; }
+  .sroadmap-label { font-size: 0.95rem; min-width: 100px; padding: 10px 8px; }
+  .sroadmap-circle { width: 44px; height: 44px; font-size: 1.2rem; }
+  .sroadmap-step { height: 60px; }
+  .sroadmap-step-1 { top: 0; }
+  .sroadmap-step-2 { top: 70px; }
+  .sroadmap-step-3 { top: 140px; }
+  .sroadmap-step-4 { top: 210px; }
+  .sroadmap-step-5 { top: 280px; }
+  .sroadmap-step-6 { top: 350px; }
+  .sroadmap-tooltip {
+    min-width: 180px;
+    max-width: 98vw;
+    font-size: 0.95rem;
+    padding: 12px 10px 10px 10px;
+  }
+}
+.sroadmap-step.left .sroadmap-label {
+  margin-left: 40px !important;
+}
+.sroadmap-step.right .sroadmap-label {
+  margin-right: 40px !important;
+}
+
+/* Start节点气泡样式 */
+.start-bubble {
+  position: absolute;
+  top: -38px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  color: #43c043;
+  font-size: 1.5rem;
+  font-weight: 600;
+  border-radius: 16px;
+  padding: 6px 28px 4px 28px;
+  box-shadow: 0 2px 12px rgba(67,192,67,0.10);
+  border: 3px solid #f0f0f0;
+  z-index: 10;
+  text-align: center;
+  letter-spacing: 1px;
+}
+.start-bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -12px;
+  transform: translateX(-50%);
+  border-width: 12px 12px 0 12px;
+  border-style: solid;
+  border-color: #fff transparent transparent transparent;
+  filter: drop-shadow(0 2px 2px #e0e0e0);
+}
+
+/* Start节点绿色立体按钮和星星 */
+.start-circle {
+  background: linear-gradient(180deg, #6be26b 0%, #43c043 80%);
+  border: 8px solid #e6f5e6;
+  box-shadow: 0 8px 32px rgba(67,192,67,0.18), 0 2px 0 #2e8b2e;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  padding: 0;
+}
+.start-star {
+  width: 44px;
+  height: 44px;
+  display: block;
+}
+
+/* 兼容原有按钮样式 */
+.sroadmap-circle.start-circle:focus, .sroadmap-circle.start-circle:hover {
+  box-shadow: 0 12px 32px rgba(67,192,67,0.28), 0 2px 0 #2e8b2e;
+  border-color: #43c043;
+}
+
+/* Start气泡绝对定位在按钮正上方 */
+.start-circle {
+  position: relative;
+}
+.start-circle .start-bubble {
+  position: absolute;
+  left: 50%;
+  top: -54px;
+  transform: translateX(-50%);
+  background: #fff;
+  color: #43c043;
+  font-size: 1.5rem;
+  font-weight: 600;
+  border-radius: 16px;
+  padding: 6px 28px 4px 28px;
+  box-shadow: 0 2px 12px rgba(67,192,67,0.10);
+  border: 3px solid #f0f0f0;
+  z-index: 10;
+  text-align: center;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.start-circle .start-bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -12px;
+  transform: translateX(-50%);
+  border-width: 12px 12px 0 12px;
+  border-style: solid;
+  border-color: #fff transparent transparent transparent;
+  filter: drop-shadow(0 2px 2px #e0e0e0);
+}
+
+/* +25 XP 动效样式 */
+.xp-anim {
+  color: #ffbc57;
+  font-weight: bold;
+  font-size: 1.2rem;
+  position: absolute;
+  left: 50%;
+  top: -30px;
+  transform: translateX(-50%) scale(0.7);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s;
+}
+.pop-xp {
+  animation: popXP 1.1s cubic-bezier(.4,2,.6,1);
+}
+@keyframes popXP {
+  0% { opacity: 0; transform: translateX(-50%) scale(0.7);}
+  20% { opacity: 1; transform: translateX(-50%) scale(1.2);}
+  60% { opacity: 1; transform: translateX(-50%) scale(1);}
+  100% { opacity: 0; transform: translateX(-50%) scale(0.7);}
 } 

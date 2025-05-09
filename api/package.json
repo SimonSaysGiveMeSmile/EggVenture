@@ -1,0 +1,9 @@
+{
+  "name": "api-proxy",
+  "version": "1.0.0",
+  "description": "API Proxy for EggVenture",
+  "main": "proxy.js",
+  "dependencies": {
+    "http-proxy-middleware": "^2.0.6"
+  }
+} 

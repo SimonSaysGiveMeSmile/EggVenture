@@ -7,161 +7,116 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize testimonial slider
     initTestimonialSlider();
     
-    // --- Onboarding Modal Logic ---
-    const onboardingModal = document.getElementById('onboardingModal');
-    const closeOnboardingModal = document.getElementById('closeOnboardingModal');
-    
-    // Only initialize onboarding logic if the modal exists
-    if (onboardingModal) {
-        const onboardingSteps = [
-            document.getElementById('onboardingStep1'),
-            document.getElementById('onboardingStep2'),
-            document.getElementById('onboardingStep3'),
-            document.getElementById('onboardingStep4'),
-            document.getElementById('onboardingComplete')
-        ].filter(Boolean); // Filter out any null elements
-        
-        let onboardingState = {
-            role: null,
-            status: null,
-            clarity: null,
-            urgency: null,
-            resume: null
-        };
-
-        // Show modal on Get Started click
-        const getStartedBtn = document.getElementById('getStartedBtn');
-        if (getStartedBtn) {
-            getStartedBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                onboardingModal.style.display = 'block';
-                document.body.style.overflow = 'hidden';
-                showOnboardingStep(0);
-            });
-        }
-        
-        // Close modal
-        if (closeOnboardingModal) {
-            closeOnboardingModal.addEventListener('click', function() {
-                onboardingModal.style.display = 'none';
-                document.body.style.overflow = '';
-            });
-        }
-        
-        // Helper to show step
-        function showOnboardingStep(idx) {
-            if (onboardingSteps.length > 0) {
-                onboardingSteps.forEach((step, i) => {
-                    if (step) {
-                        step.style.display = (i === idx) ? 'block' : 'none';
-                    }
-                });
-            }
-        }
-        
-        // Step 1: Role Identification
-        if (onboardingSteps[0]) {
-            onboardingSteps[0].querySelectorAll('.onboarding-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    onboardingState.role = this.getAttribute('data-role');
-                    if (onboardingState.role === 'mentor') {
-                        // Mentor only: 跳到完成页或mentor onboarding
-                        showOnboardingStep(4);
-                    } else {
-                        // mentee 或 both: 进入Step2
-                        showOnboardingStep(1);
-                    }
-                });
-            });
-        }
-        
-        // Step 2: Job Search Status
-        if (onboardingSteps[1]) {
-            onboardingSteps[1].querySelectorAll('.onboarding-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    onboardingState.status = this.getAttribute('data-status');
-                    if (onboardingState.status === 'notnow') {
-                        // 不是现在找工作，跳到完成页或社交/mentor功能
-                        showOnboardingStep(4);
-                    } else {
-                        showOnboardingStep(2);
-                    }
-                });
-            });
-        }
-        
-        // Step 3: Career Clarity
-        const resumeUploadSection = document.getElementById('resumeUploadSection');
-        const resumeUploadInput = document.getElementById('resumeUploadInput');
-        const resumeUploadBtn = document.getElementById('resumeUploadBtn');
-        
-        if (onboardingSteps[2]) {
-            onboardingSteps[2].querySelectorAll('.onboarding-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    onboardingState.clarity = this.getAttribute('data-clarity');
-                    if (onboardingState.clarity === 'notSure' && resumeUploadSection) {
-                        // 展示上传简历区域
-                        resumeUploadSection.style.display = 'block';
-                    } else {
-                        // 明确目标，进入Step4
-                        if (resumeUploadSection) {
-                            resumeUploadSection.style.display = 'none';
-                        }
-                        showOnboardingStep(3);
-                    }
-                });
-            });
-        }
-        
-        // Resume upload
-        if (resumeUploadBtn && resumeUploadInput) {
-            resumeUploadBtn.addEventListener('click', function() {
-                resumeUploadInput.click();
-            });
-        }
-        
-        if (resumeUploadInput) {
-            resumeUploadInput.addEventListener('change', function() {
-                if (resumeUploadInput.files.length > 0) {
-                    onboardingState.resume = resumeUploadInput.files[0];
-                    // 上传后进入AI Career Coach Agent（这里直接进入完成页）
+    // --- Onboarding 全屏页面逻辑 ---
+    const onboardingPage = document.getElementById('onboardingPage');
+    const homeTab = document.getElementById('home');
+    const getStartedBtn = document.getElementById('getStartedBtn');
+    const onboardingSteps = [
+        document.getElementById('onboardingStep1'),
+        document.getElementById('onboardingStep2'),
+        document.getElementById('onboardingStep3'),
+        document.getElementById('onboardingStep4'),
+        document.getElementById('onboardingComplete')
+    ];
+    let onboardingState = {
+        role: null,
+        status: null,
+        clarity: null,
+        urgency: null,
+        resume: null
+    };
+    function showOnboardingStep(idx) {
+        onboardingSteps.forEach((step, i) => {
+            if (step) step.style.display = (i === idx) ? 'block' : 'none';
+        });
+    }
+    if (getStartedBtn && onboardingPage && homeTab) {
+        getStartedBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            homeTab.style.display = 'none';
+            onboardingPage.style.display = 'flex';
+            showOnboardingStep(0);
+        });
+    }
+    // Step 1
+    if (onboardingSteps[0]) {
+        onboardingSteps[0].querySelectorAll('.onboarding-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                onboardingState.role = this.getAttribute('data-role');
+                if (onboardingState.role === 'mentor') {
                     showOnboardingStep(4);
+                } else {
+                    showOnboardingStep(1);
                 }
             });
-        }
-        
-        // 没有简历按钮
-        const noResumeBtn = document.getElementById('noResumeBtn');
-        if (noResumeBtn) {
-            noResumeBtn.addEventListener('click', function() {
-                // 跳转到AI Agent（此处可替换为实际跳转逻辑）
-                // 例如 window.open('your-ai-agent-url', '_blank');
-                alert('将跳转到AI Agent，帮助你定制求职方向和简历！');
+        });
+    }
+    // Step 2
+    if (onboardingSteps[1]) {
+        onboardingSteps[1].querySelectorAll('.onboarding-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                onboardingState.status = this.getAttribute('data-status');
+                if (onboardingState.status === 'notnow') {
+                    showOnboardingStep(4);
+                } else {
+                    showOnboardingStep(2);
+                }
+            });
+        });
+    }
+    // Step 3
+    const resumeUploadSection = document.getElementById('resumeUploadSection');
+    const resumeUploadInput = document.getElementById('resumeUploadInput');
+    const resumeUploadBtn = document.getElementById('resumeUploadBtn');
+    if (onboardingSteps[2]) {
+        onboardingSteps[2].querySelectorAll('.onboarding-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                onboardingState.clarity = this.getAttribute('data-clarity');
+                if (onboardingState.clarity === 'notSure' && resumeUploadSection) {
+                    resumeUploadSection.style.display = 'block';
+                } else {
+                    if (resumeUploadSection) resumeUploadSection.style.display = 'none';
+                    showOnboardingStep(3);
+                }
+            });
+        });
+    }
+    if (resumeUploadBtn && resumeUploadInput) {
+        resumeUploadBtn.addEventListener('click', function() {
+            resumeUploadInput.click();
+        });
+    }
+    if (resumeUploadInput) {
+        resumeUploadInput.addEventListener('change', function() {
+            if (resumeUploadInput.files.length > 0) {
+                onboardingState.resume = resumeUploadInput.files[0];
+                showOnboardingStep(4);
+            }
+        });
+    }
+    const noResumeBtn = document.getElementById('noResumeBtn');
+    if (noResumeBtn) {
+        noResumeBtn.addEventListener('click', function() {
+            alert('将跳转到AI Agent，帮助你定制求职方向和简历！');
+            showOnboardingStep(4);
+        });
+    }
+    // Step 4
+    if (onboardingSteps[3]) {
+        onboardingSteps[3].querySelectorAll('.onboarding-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                onboardingState.urgency = this.getAttribute('data-urgency');
                 showOnboardingStep(4);
             });
-        }
-        
-        // Step 4: Urgency & Planning
-        if (onboardingSteps[3]) {
-            onboardingSteps[3].querySelectorAll('.onboarding-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    onboardingState.urgency = this.getAttribute('data-urgency');
-                    // 进入AI Job Planner Agent（这里直接进入完成页）
-                    showOnboardingStep(4);
-                });
-            });
-        }
-        
-        // Finish
-        const onboardingFinishBtn = document.getElementById('onboardingFinishBtn');
-        if (onboardingFinishBtn) {
-            onboardingFinishBtn.addEventListener('click', function() {
-                onboardingModal.style.display = 'none';
-                document.body.style.overflow = '';
-                // 可在此处根据onboardingState做后续跳转或处理
-                // console.log(onboardingState);
-            });
-        }
+        });
+    }
+    // Finish
+    const onboardingFinishBtn = document.getElementById('onboardingFinishBtn');
+    if (onboardingFinishBtn) {
+        onboardingFinishBtn.addEventListener('click', function() {
+            onboardingPage.style.display = 'none';
+            homeTab.style.display = '';
+        });
     }
 
     // Get all tab links
