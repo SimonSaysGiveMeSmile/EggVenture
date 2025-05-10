@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="src/css/statusChart.css">
     <link rel="stylesheet" href="src/css/careerTracker.css">
     <link rel="stylesheet" href="src/css/homeDashboard.css">
+    <link rel="stylesheet" href="src/css/buddyMatch.css">
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
@@ -1993,7 +1994,7 @@
                 <div class="tab-content" id="buddiesContent">
                     <div class="content-header">
                         <h1>Find Accountability Partners</h1>
-                        <button class="btn btn-primary">
+                        <button class="btn btn-primary" id="matchMeBtn">
                             <i class="fas fa-users"></i>
                             Match Me
                         </button>
@@ -2167,5 +2168,130 @@
     <script src="src/js/careerPlanner.js"></script>
     <script src="src/js/careerTracker.js"></script>
     <script src="src/js/homeDashboard.js"></script>
+    <script src="src/js/buddyMatch.js"></script>
+
+    <!-- Buddy Match Modal -->
+    <div id="buddyMatchModal" class="modal">
+        <div class="modal-content buddy-match-modal">
+            <div class="modal-header">
+                <h2>Find Your Accountability Buddy</h2>
+                <button class="close-btn" id="closeBuddyMatchBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="buddy-carousel-container">
+                    <div class="buddy-card-stack">
+                        <!-- Cards will be stacked here -->
+                        <div class="buddy-match-card active" data-index="0">
+                            <div class="buddy-header-bg primary-gradient">
+                                <img src="src/assets/images/buddy-bg.jpg" alt="Buddy System Background" class="buddy-bg-image">
+                                <div class="buddy-avatar-container">
+                                    <div class="buddy-avatar-circle">
+                                        <img src="src/assets/images/avatar-1.svg" alt="Alex Chen">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="buddy-match-content">
+                                <div class="buddy-match-info">
+                                    <h2>Alex Chen</h2>
+                                    <div class="buddy-match-title">UX Designer</div>
+                                    <div class="buddy-match-percentage">98% Match</div>
+                                </div>
+                                <p class="buddy-match-bio">Creative designer transitioning from graphic design to UX/UI. Looking for accountability in job applications and portfolio reviews.</p>
+                                <div class="buddy-match-details">
+                                    <div class="buddy-match-section">
+                                        <h3>Skills & Expertise</h3>
+                                        <div class="buddy-match-tags">
+                                            <span class="buddy-tag">UI/UX</span>
+                                            <span class="buddy-tag">Product Design</span>
+                                            <span class="buddy-tag">User Research</span>
+                                        </div>
+                                    </div>
+                                    <div class="buddy-match-section">
+                                        <h3>Career Goal</h3>
+                                        <p>Land a mid-level UX position at a tech company</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="buddy-match-card" data-index="1">
+                            <div class="buddy-header-bg primary-gradient">
+                                <img src="src/assets/images/buddy-bg.jpg" alt="Buddy System Background" class="buddy-bg-image">
+                                <div class="buddy-avatar-container">
+                                    <div class="buddy-avatar-circle">
+                                        <img src="src/assets/images/avatar-2.svg" alt="Sarah Wilson">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="buddy-match-content">
+                                <div class="buddy-match-info">
+                                    <h2>Sarah Wilson</h2>
+                                    <div class="buddy-match-title">Marketing Specialist</div>
+                                    <div class="buddy-match-percentage">87% Match</div>
+                                </div>
+                                <p class="buddy-match-bio">Digital marketer with 2 years experience. Seeking to improve networking and interview skills while searching for my next role.</p>
+                                <div class="buddy-match-details">
+                                    <div class="buddy-match-section">
+                                        <h3>Skills & Expertise</h3>
+                                        <div class="buddy-match-tags">
+                                            <span class="buddy-tag">Content Marketing</span>
+                                            <span class="buddy-tag">Social Media</span>
+                                            <span class="buddy-tag">SEO</span>
+                                        </div>
+                                    </div>
+                                    <div class="buddy-match-section">
+                                        <h3>Career Goal</h3>
+                                        <p>Find a remote marketing position with growth potential</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="buddy-match-card" data-index="2">
+                            <div class="buddy-header-bg primary-gradient">
+                                <img src="src/assets/images/buddy-bg.jpg" alt="Buddy System Background" class="buddy-bg-image">
+                                <div class="buddy-avatar-container">
+                                    <div class="buddy-avatar-circle">
+                                        <img src="src/assets/images/avatar-3.svg" alt="Michael Brown">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="buddy-match-content">
+                                <div class="buddy-match-info">
+                                    <h2>Michael Brown</h2>
+                                    <div class="buddy-match-title">Software Engineer</div>
+                                    <div class="buddy-match-percentage">92% Match</div>
+                                </div>
+                                <p class="buddy-match-bio">Recently graduated bootcamp developer looking for peers to practice technical interviews and code challenges.</p>
+                                <div class="buddy-match-details">
+                                    <div class="buddy-match-section">
+                                        <h3>Skills & Expertise</h3>
+                                        <div class="buddy-match-tags">
+                                            <span class="buddy-tag">JavaScript</span>
+                                            <span class="buddy-tag">React</span>
+                                            <span class="buddy-tag">Node.js</span>
+                                        </div>
+                                    </div>
+                                    <div class="buddy-match-section">
+                                        <h3>Career Goal</h3>
+                                        <p>Get hired as a junior developer within 2 months</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="buddy-match-actions">
+                        <button class="buddy-action-btn reject-btn" id="rejectBuddyBtn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <button class="buddy-action-btn accept-btn" id="acceptBuddyBtn">
+                            <i class="fas fa-check"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 </html> 
