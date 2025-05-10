@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobHatch - Phone App</title>
+    <link rel="icon" href="src/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="src/css/styles.css">
+    <link rel="stylesheet" href="src/css/app.css">
+    <link rel="stylesheet" href="src/css/phone.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .phone-tabs { display: flex; justify-content: center; margin-top: 40px; }
+        .phone-tab-btn { background: rgba(76, 175, 247, 0.08); border: none; outline: none; font-size: 1.1rem; font-weight: 600; color: #4fc3f7; padding: 14px 36px; border-radius: 30px 30px 0 0; margin: 0 8px; cursor: pointer; transition: background 0.2s, color 0.2s; }
+        .phone-tab-btn.active, .phone-tab-btn:hover { background: #fff; color: #1976d2; box-shadow: 0 2px 12px 0 rgba(76,175,247,0.10); }
+        .phone-tab-content { display: none; background: rgba(255,255,255,0.95); border-radius: 0 0 24px 24px; box-shadow: 0 8px 32px 0 rgba(76,175,247,0.10); padding: 48px 32px; max-width: 700px; margin: 0 auto 48px; }
+        .phone-tab-content.active { display: block; }
+        .qr-section { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; }
+        .qr-codes { display: flex; flex-direction: column; gap: 32px; }
+        .qr-block { background: rgba(76,175,247,0.08); border-radius: 18px; padding: 24px 32px; display: flex; align-items: center; gap: 24px; box-shadow: 0 2px 12px 0 rgba(76,175,247,0.10); }
+        .qr-block img { width: 90px; height: 90px; border-radius: 12px; background: #fff; box-shadow: 0 2px 8px 0 rgba(76,175,247,0.10); }
+        .qr-info { display: flex; flex-direction: column; }
+        .qr-title { font-size: 1.1rem; font-weight: 600; color: #1976d2; }
+        .qr-link { color: #4fc3f7; font-size: 0.98rem; margin-top: 4px; text-decoration: underline; }
+        .store-badges { display: flex; gap: 16px; margin-top: 12px; }
+        .store-badges img { height: 40px; }
+        .phone-demo-container { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .iphone-mockup { position: relative; width: 320px; height: 660px; background: linear-gradient(145deg, #e3f2fd 60%, #fff 100%); border-radius: 40px; box-shadow: 0 8px 32px 0 rgba(76,175,247,0.18); border: 2px solid #e0e7ef; overflow: hidden; margin: 0 auto; }
+        .iphone-notch { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); width: 120px; height: 24px; background: #222; border-radius: 12px; z-index: 2; }
+        .iphone-status { position: absolute; top: 10px; left: 24px; color: #333; font-size: 0.95rem; opacity: 0.7; z-index: 2; }
+        .iphone-battery { position: absolute; top: 10px; right: 24px; color: #333; font-size: 0.95rem; opacity: 0.7; z-index: 2; }
+        .demo-svg-bg { position: absolute; width: 100%; height: 100%; z-index: 0; }
+        .demo-chick { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -40%); z-index: 1; width: 180px; }
+        .demo-bubble { position: absolute; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.85); border-radius: 18px; box-shadow: 0 2px 12px 0 rgba(76,175,247,0.10); padding: 18px 28px; font-size: 1.1rem; color: #1976d2; font-weight: 600; z-index: 2; }
+        .demo-bubble.top { top: 80px; }
+        .demo-bubble.bottom { bottom: 60px; }
+        @media (max-width: 900px) { .phone-tab-content { padding: 32px 8px; } .qr-section { flex-direction: column; gap: 32px; } }
+    </style>
+</head>
+<body class="app-body">
+    <header class="app-header">
+        <div class="container">
+            <div class="app-header-left">
+                <a href="index.html" class="logo">
+                    <img src="src/assets/images/jobhatch-logo.svg" alt="JobHatch Logo">
+                    <span>JobHatch</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <main class="app-main">
+        <div class="container">
+            <div class="phone-tabs">
+                <button class="phone-tab-btn active" id="downloadTabBtn">Download</button>
+                <button class="phone-tab-btn" id="demoTabBtn">Phone Demo</button>
+            </div>
+            <div class="phone-tab-content active" id="downloadTab">
+                <h1 style="text-align:center; color:#1976d2; font-size:2.2rem; font-weight:700; margin-bottom:32px;">Get the JobHatch App</h1>
+                <div class="qr-section">
+                    <div class="qr-codes">
+                        <div class="qr-block">
+                            <img src="src/assets/images/qr-ios.svg" alt="iOS QR Code">
+                            <div class="qr-info">
+                                <span class="qr-title">iOS App</span>
+                                <a class="qr-link" href="#">Scan to download</a>
+                                <div class="store-badges">
+                                    <img src="src/assets/images/appstore-badge.svg" alt="App Store">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="qr-block">
+                            <img src="src/assets/images/qr-android.svg" alt="Android QR Code">
+                            <div class="qr-info">
+                                <span class="qr-title">Android App</span>
+                                <a class="qr-link" href="#">Scan to download</a>
+                                <div class="store-badges">
+                                    <img src="src/assets/images/googleplay-badge.svg" alt="Google Play">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="flex:1; display:flex; align-items:center; justify-content:center;">
+                        <svg width="260" height="260" viewBox="0 0 260 260" class="demo-svg-bg" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="130" cy="130" rx="120" ry="80" fill="#e3f2fd" fill-opacity="0.7"/>
+                            <ellipse cx="130" cy="160" rx="90" ry="40" fill="#4fc3f7" fill-opacity="0.13"/>
+                            <ellipse cx="130" cy="110" rx="60" ry="20" fill="#4fc3f7" fill-opacity="0.09"/>
+                            <circle cx="200" cy="60" r="18" fill="#4fc3f7" fill-opacity="0.13"/>
+                            <circle cx="60" cy="60" r="12" fill="#4fc3f7" fill-opacity="0.09"/>
+                        </svg>
+                        <div style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);">
+                            <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <ellipse cx="60" cy="70" rx="38" ry="32" fill="#fff" fill-opacity="0.95"/>
+                                <ellipse cx="60" cy="60" rx="32" ry="36" fill="#ffe066" fill-opacity="0.95"/>
+                                <ellipse cx="50" cy="55" rx="7" ry="8" fill="#fff"/>
+                                <ellipse cx="70" cy="55" rx="7" ry="8" fill="#fff"/>
+                                <ellipse cx="50" cy="55" rx="3.5" ry="4" fill="#222"/>
+                                <ellipse cx="70" cy="55" rx="3.5" ry="4" fill="#222"/>
+                                <ellipse cx="60" cy="75" rx="7" ry="4" fill="#fff3cd"/>
+                                <ellipse cx="60" cy="80" rx="3.5" ry="2" fill="#222"/>
+                                <polygon points="60,38 63,45 57,45" fill="#ffb84d"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="phone-tab-content" id="demoTab">
+                <h1 style="text-align:center; color:#1976d2; font-size:2.2rem; font-weight:700; margin-bottom:32px;">App Demo</h1>
+                <div class="phone-demo-container">
+                    <div class="iphone-mockup">
+                        <div class="iphone-notch"></div>
+                        <div class="iphone-status">01:30</div>
+                        <div class="iphone-battery"><i class="fas fa-battery-full"></i> 100%</div>
+                        <svg class="demo-svg-bg" width="320" height="660" viewBox="0 0 320 660" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="160" cy="500" rx="120" ry="60" fill="#4fc3f7" fill-opacity="0.10"/>
+                            <ellipse cx="160" cy="350" rx="90" ry="30" fill="#4fc3f7" fill-opacity="0.08"/>
+                            <ellipse cx="160" cy="200" rx="60" ry="18" fill="#4fc3f7" fill-opacity="0.06"/>
+                        </svg>
+                        <div class="demo-bubble top">"Buddy Matched!"<br><span style="font-size:0.95em; font-weight:400; color:#4fc3f7;">Meet your accountability partner</span></div>
+                        <img src="src/assets/images/phone-demo-chick.svg" alt="Demo Chick" class="demo-chick">
+                        <div class="demo-bubble bottom">Resume Updated<br><span style="font-size:0.95em; font-weight:400; color:#4fc3f7;">+25 XP</span></div>
+                    </div>
+                    <div style="margin-top:32px; text-align:center;">
+                        <span style="font-size:1.1rem; color:#1976d2; font-weight:500;">Experience JobHatch on your phone!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        const downloadTabBtn = document.getElementById('downloadTabBtn');
+        const demoTabBtn = document.getElementById('demoTabBtn');
+        const downloadTab = document.getElementById('downloadTab');
+        const demoTab = document.getElementById('demoTab');
+        downloadTabBtn.onclick = function() {
+            downloadTabBtn.classList.add('active');
+            demoTabBtn.classList.remove('active');
+            downloadTab.classList.add('active');
+            demoTab.classList.remove('active');
+        };
+        demoTabBtn.onclick = function() {
+            demoTabBtn.classList.add('active');
+            downloadTabBtn.classList.remove('active');
+            demoTab.classList.add('active');
+            downloadTab.classList.remove('active');
+        };
+    </script>
+</body>
+</html> 
