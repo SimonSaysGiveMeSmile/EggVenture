@@ -97,7 +97,7 @@
                 statusEl.innerHTML = 'Testing...';
                 resultEl.innerHTML = '';
                 
-                fetch('http://localhost:5000/api/health')
+                fetch('http://localhost:5001/api/health')
                     .then(response => {
                         document.getElementById('status').textContent = `Status: ${response.status} ${response.statusText}`;
                         return response.json();
