@@ -9,40 +9,31 @@
     <link rel="stylesheet" href="src/css/app.css">
     <link rel="stylesheet" href="src/css/phone.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Header -->
+    <!-- Header/Navigation -->
     <header class="header">
         <div class="container header-container">
             <a href="index.html" class="logo">
-                <img src="src/assets/images/LOGO.jpg" alt="JobHatch Logo">
-                <span>JOB<span class="accent">HATCH</span></span>
+                <img src="src/assets/images/LOGO.jpg" alt="JobHatch Logo" style="height:40px; width:auto;">
+                <span>JOBHATCH</span>
             </a>
-            
             <nav class="main-nav">
-                <ul class="nav-links">
-                    <li><a href="index.html#features">Home</a></li>
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
                     <li><a href="index.html#how-it-works">How It Works</a></li>
                     <li><a href="index.html#about">About</a></li>
                     <li><a href="index.html#testimonials">Testimonials</a></li>
                     <li><a href="index.html#download">Download</a></li>
-                    <li><a href="phone.html" class="app-link active">Phone App<i class="fas fa-external-link-alt"></i></a></li>
-                    <li><a href="app.html" class="app-link">Web App<i class="fas fa-external-link-alt"></i></a></li>
+                    <li><a href="app.html" class="app-link">App <i class="fas fa-external-link-alt"></i></a></li>
                 </ul>
-                <div class="user-buttons">
-                    <a href="#" class="btn btn-ghost login-btn">
-                        <i class="fas fa-sign-in-alt"></i> Log in
-                    </a>
-                    <a href="#" class="btn btn-primary signup-btn">
-                        <i class="fas fa-user-plus"></i> Sign up
-                    </a>
-                </div>
             </nav>
-            
-            <button class="menu-toggle" aria-label="Toggle Menu">
-                <i class="fas fa-bars"></i>
-            </button>
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-outline" id="loginBtn">Log in</a>
+                <a href="#" class="btn btn-primary" id="signupBtn">Sign up</a>
+            </div>
         </div>
     </header>
 
@@ -57,15 +48,219 @@
                     <style>
                         .phone-demo-container { display: flex; justify-content: center; padding: 40px 0; }
                         .phone-device { position: relative; width: 320px; height: 650px; }
-                        .phone-frame { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none; }
-                        .phone-screen { position: absolute; top: 20px; left: 22px; width: calc(100% - 44px); height: calc(100% - 40px); background: #f6f9fe; border-radius: 32px; overflow: hidden; z-index: 1; }
-                        .phone-status-bar { height: 44px; background: #111; display: flex; justify-content: space-between; align-items: center; padding: 0 16px; color: #fff; font-size: 12px; }
+                        
+                        /* iPhone frame design based on the image */
+                        .phone-frame { 
+                            position: absolute; 
+                            top: 0; 
+                            left: 0; 
+                            width: 100%; 
+                            height: 100%; 
+                            z-index: 10; 
+                            pointer-events: none; 
+                            border-radius: 45px;
+                            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+                        }
+                        
+                        /* Screen styling */
+                        .phone-screen { 
+                            position: absolute; 
+                            top: 0; 
+                            left: 0; 
+                            width: 100%; 
+                            height: 100%; 
+                            background: linear-gradient(135deg, #f5cfb8 0%, #f8d9bf 25%, #fbecca 50%, #c2e5e3 75%, #a3d5ef 100%); 
+                            border-radius: 45px; 
+                            overflow: hidden; 
+                            z-index: 1; 
+                        }
+                        
+                        /* Status bar with notch */
+                        .phone-status-bar { 
+                            height: 60px; 
+                            width: 100%;
+                            position: relative;
+                            display: flex; 
+                            justify-content: space-between; 
+                            align-items: flex-end; 
+                            padding: 0 25px 8px 25px; 
+                            color: #000; 
+                            font-size: 14px;
+                            font-weight: 600;
+                        }
+                        
+                        /* Create the notch */
+                        .notch-container {
+                            position: absolute;
+                            top: 0;
+                            left: 50%;
+                            transform: translateX(-50%);
+                            width: 180px;
+                            height: 35px;
+                            background: #000;
+                            border-bottom-left-radius: 18px;
+                            border-bottom-right-radius: 18px;
+                            z-index: 20;
+                        }
+                        
                         .status-time { font-weight: 600; }
                         .status-icons { display: flex; gap: 6px; }
-                        .phone-content { padding: 16px; height: calc(100% - 44px); position: relative; overflow: hidden; }
-                        .phone-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.1; }
-                        .app-content { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; gap: 20px; }
-                        .app-character { position: absolute; bottom: 10px; right: 10px; width: 120px; height: 120px; z-index: 5; animation: float 4s ease-in-out infinite; }
+                        
+                        /* Main content area */
+                        .phone-content { 
+                            padding: 16px; 
+                            height: calc(100% - 60px); 
+                            position: relative; 
+                            overflow: hidden; 
+                        }
+                        
+                        /* App content styling */
+                        .app-grid {
+                            display: grid;
+                            grid-template-columns: repeat(4, 1fr);
+                            grid-template-rows: repeat(6, 1fr);
+                            gap: 20px;
+                            padding: 20px 16px;
+                            height: 100%;
+                        }
+                        
+                        .app-icon {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                            justify-content: center;
+                            text-align: center;
+                        }
+                        
+                        .app-icon-img {
+                            width: 54px;
+                            height: 54px;
+                            border-radius: 12px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            margin-bottom: 5px;
+                            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+                        }
+                        
+                        .app-name {
+                            font-size: 10px;
+                            color: #000;
+                            font-weight: 500;
+                        }
+                        
+                        /* Widget styling */
+                        .widget-container {
+                            display: flex;
+                            gap: 12px;
+                            margin-bottom: 20px;
+                            padding: 0 16px;
+                        }
+                        
+                        .widget {
+                            background: rgba(255,255,255,0.7);
+                            backdrop-filter: blur(10px);
+                            border-radius: 20px;
+                            padding: 16px;
+                            flex: 1;
+                            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+                        }
+                        
+                        .weather-widget {
+                            background: #333;
+                            color: white;
+                        }
+                        
+                        .calendar-widget {
+                            background: #f8f8f8;
+                            color: #333;
+                        }
+                        
+                        .widget-title {
+                            font-size: 12px;
+                            opacity: 0.7;
+                            margin-bottom: 5px;
+                        }
+                        
+                        .widget-content {
+                            text-align: center;
+                        }
+                        
+                        .temp {
+                            font-size: 36px;
+                            font-weight: 300;
+                            margin-bottom: 5px;
+                        }
+                        
+                        .location {
+                            font-size: 16px;
+                            font-weight: 600;
+                        }
+                        
+                        .condition {
+                            font-size: 14px;
+                        }
+                        
+                        .day {
+                            font-size: 14px;
+                            color: #ff9500;
+                            font-weight: 600;
+                        }
+                        
+                        .date {
+                            font-size: 32px;
+                            font-weight: 500;
+                        }
+                        
+                        .no-events {
+                            font-size: 14px;
+                            color: #888;
+                            margin-top: 10px;
+                        }
+                        
+                        /* Dock styling */
+                        .dock-container {
+                            position: absolute;
+                            bottom: 30px;
+                            left: 50%;
+                            transform: translateX(-50%);
+                            width: 85%;
+                            background: rgba(255,255,255,0.6);
+                            backdrop-filter: blur(20px);
+                            border-radius: 30px;
+                            height: 70px;
+                            display: flex;
+                            justify-content: space-around;
+                            align-items: center;
+                            padding: 0 10px;
+                        }
+                        
+                        .dock-icon {
+                            width: 48px;
+                            height: 48px;
+                            border-radius: 12px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                        }
+                        
+                        /* Home indicator */
+                        .home-indicator {
+                            position: absolute;
+                            bottom: 8px;
+                            left: 50%;
+                            transform: translateX(-50%);
+                            width: 120px;
+                            height: 5px;
+                            background: #000;
+                            border-radius: 3px;
+                        }
+
+                        .jobhatch-icon {
+                            background: linear-gradient(135deg, #4fc3f7, #1976d2);
+                            color: white;
+                            font-size: 24px;
+                        }
                         
                         @keyframes float {
                             0% { transform: translateY(0px); }
@@ -75,112 +270,191 @@
                     </style>
                     
                     <div class="phone-device">
-                        <!-- Phone frame SVG -->
-                        <svg class="phone-frame" viewBox="0 0 320 650" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="320" height="650" rx="40" fill="#111" />
-                            <rect x="22" y="20" width="276" height="610" rx="32" fill="transparent" stroke="#333" stroke-width="2" />
-                            <!-- Home bar -->
-                            <rect x="120" y="610" width="80" height="5" rx="2.5" fill="#555" />
-                            <!-- Speaker -->
-                            <rect x="130" y="36" width="60" height="6" rx="3" fill="#555" />
-                            <!-- Front camera -->
-                            <circle cx="205" cy="38" r="4" fill="#555" />
-                        </svg>
+                        <!-- iPhone frame -->
+                        <div class="phone-frame">
+                            <!-- Notch will be placed as part of the status bar -->
+                        </div>
                         
                         <div class="phone-screen">
+                            <!-- Status bar with notch -->
                             <div class="phone-status-bar">
-                                <div class="status-time">9:41</div>
+                                <div class="notch-container"></div>
+                                <div class="status-time">11:32</div>
                                 <div class="status-icons">
                                     <i class="fas fa-signal"></i>
                                     <i class="fas fa-wifi"></i>
                                     <i class="fas fa-battery-full"></i>
                                 </div>
                             </div>
+                            
                             <div class="phone-content">
-                                <!-- App background gradient -->
-                                <svg class="phone-bg" width="100%" height="100%" viewBox="0 0 276 606" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <rect width="276" height="606" fill="url(#paint0_radial)" />
-                                    <defs>
-                                        <radialGradient id="paint0_radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(138 303) rotate(90) scale(303 138)">
-                                            <stop stop-color="#4fc3f7" />
-                                            <stop offset="1" stop-color="#1976d2" stop-opacity="0.2" />
-                                        </radialGradient>
-                                    </defs>
-                                </svg>
-                                
-                                <!-- App content -->
-                                <div class="app-content">
-                                    <div style="display: flex; align-items: center; gap: 8px;">
-                                        <img src="src/assets/images/LOGO.jpg" style="width: 32px; height: 32px; border-radius: 8px;">
-                                        <h2 style="margin: 0; font-size: 20px; color: #1976d2;">JobHatch</h2>
+                                <!-- Widgets -->
+                                <div class="widget-container">
+                                    <div class="widget weather-widget">
+                                        <div class="location">London</div>
+                                        <div class="temp">16°</div>
+                                        <div class="condition">
+                                            <i class="fas fa-cloud"></i> Cloudy
+                                        </div>
+                                        <div style="font-size: 12px; margin-top: 5px;">H:17° L:11°</div>
+                                        <div class="widget-title">Weather</div>
                                     </div>
                                     
-                                    <div style="font-size: 28px; font-weight: 800; color: #222;">
-                                        Hello, Job Seeker!
-                                    </div>
-                                    
-                                    <div style="background: rgba(255,255,255,0.85); padding: 16px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
-                                        <div style="font-size: 16px; font-weight: 600; color: #1976d2; margin-bottom: 8px;">Today's Tasks</div>
-                                        <div style="display: flex; align-items: center; margin-bottom: 8px;">
-                                            <div style="width: 20px; height: 20px; border-radius: 4px; border: 2px solid #4fc3f7; margin-right: 8px; display: flex; align-items: center; justify-content: center;">
-                                                <i class="fas fa-check" style="font-size: 12px; color: #4fc3f7;"></i>
-                                            </div>
-                                            <div style="font-size: 14px;">Update resume skills</div>
-                                        </div>
-                                        <div style="display: flex; align-items: center; margin-bottom: 8px;">
-                                            <div style="width: 20px; height: 20px; border-radius: 4px; border: 2px solid #4fc3f7; margin-right: 8px;"></div>
-                                            <div style="font-size: 14px;">Apply for featured position</div>
-                                        </div>
-                                        <div style="display: flex; align-items: center;">
-                                            <div style="width: 20px; height: 20px; border-radius: 4px; border: 2px solid #4fc3f7; margin-right: 8px;"></div>
-                                            <div style="font-size: 14px;">Practice interview Q&A</div>
-                                        </div>
-                                    </div>
-                                    
-                                    <div style="background: rgba(255,255,255,0.85); padding: 16px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
-                                        <div style="font-size: 16px; font-weight: 600; color: #1976d2; margin-bottom: 8px;">Career Pet Status</div>
-                                        <div style="display: flex; align-items: center; gap: 12px;">
-                                            <div style="width: 48px; height: 48px; background: #4fc3f7; border-radius: 24px; display: flex; align-items: center; justify-content: center;">
-                                                <i class="fas fa-egg" style="font-size: 24px; color: white;"></i>
-                                            </div>
-                                            <div style="flex: 1;">
-                                                <div style="font-size: 14px; font-weight: 600;">Eggy</div>
-                                                <div style="height: 8px; background: #e0e0e0; border-radius: 4px; margin-top: 4px; position: relative; overflow: hidden;">
-                                                    <div style="position: absolute; top: 0; left: 0; height: 100%; width: 65%; background: linear-gradient(90deg, #4fc3f7, #1976d2);"></div>
-                                                </div>
-                                                <div style="font-size: 12px; color: #666; margin-top: 4px;">Level 3 - Almost hatched!</div>
-                                            </div>
-                                        </div>
+                                    <div class="widget calendar-widget">
+                                        <div class="day">MONDAY</div>
+                                        <div class="date">30</div>
+                                        <div class="no-events">No events today</div>
+                                        <div class="widget-title">Calendar</div>
                                     </div>
                                 </div>
                                 
-                                <!-- Floating chick character -->
-                                <svg class="app-character" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <g transform="translate(10,10)">
-                                        <!-- Body -->
-                                        <ellipse cx="50" cy="60" rx="40" ry="35" fill="#FFE57F" />
-                                        <!-- Wings -->
-                                        <ellipse cx="20" cy="60" rx="15" ry="25" fill="#FFD740" />
-                                        <ellipse cx="80" cy="60" rx="15" ry="25" fill="#FFD740" />
-                                        <!-- Head -->
-                                        <circle cx="50" cy="35" r="25" fill="#FFE57F" />
-                                        <!-- Eyes -->
-                                        <circle cx="40" cy="30" r="5" fill="white" />
-                                        <circle cx="40" cy="30" r="3" fill="black" />
-                                        <circle cx="60" cy="30" r="5" fill="white" />
-                                        <circle cx="60" cy="30" r="3" fill="black" />
-                                        <!-- Beak -->
-                                        <polygon points="50,38 45,45 55,45" fill="#FF9800" />
-                                        <!-- Feet -->
-                                        <rect x="40" y="92" width="8" height="12" rx="4" fill="#FF9800" />
-                                        <rect x="55" y="92" width="8" height="12" rx="4" fill="#FF9800" />
-                                        <!-- Graduate Cap for tech jobs -->
-                                        <rect x="30" y="15" width="40" height="8" fill="#546E7A" />
-                                        <polygon points="50,15 30,10 50,5 70,10" fill="#546E7A" />
-                                        <rect x="48" y="5" width="4" height="10" fill="#546E7A" />
-                                        <circle cx="50" cy="5" r="3" fill="#90A4AE" />
-                                    </g>
-                                </svg>
+                                <!-- App Grid -->
+                                <div class="app-grid">
+                                    <!-- Row 1 -->
+                                    <div class="app-icon">
+                                        <div class="app-icon-img" style="background: #4cd964;">
+                                            <i class="fas fa-video" style="color: white; font-size: 24px;"></i>
+                                        </div>
+                                        <div class="app-name">FaceTime</div>
+                                    </div>
+                                    
+                                    <div class="app-icon">
+                                        <div class="app-icon-img" style="background: #ff9500;">
+                                            <span style="color: white; font-size: 20px; font-weight: 600;">30</span>
+                                        </div>
+                                        <div class="app-name">Calendar</div>
+                                    </div>
+                                    
+                                    <div class="app-icon">
+                                        <div class="app-icon-img" style="background: linear-gradient(135deg, #fc5c7d, #6a82fb);">
+                                            <i class="fas fa-images" style="color: white; font-size: 22px;"></i>
+                                        </div>
+                                        <div class="app-name">Photos</div>
+                                    </div>
+                                    
+                                    <div class="app-icon">
+                                        <div class="app-icon-img" style="background: #333;">
+                                            <i class="fas fa-camera" style="color: white; font-size: 24px;"></i>
+                                        </div>
+                                        <div class="app-name">Camera</div>
+                                    </div>
+                                    
+                                    <!-- Row 2 -->
+                                    <div class="app-icon">
+                                        <div class="app-icon-img" style="background: #54c7fc;">
+                                            <i class="fas fa-envelope" style="color: white; font-size: 22px;"></i>
+                                        </div>
+                                        <div class="app-name">Mail</div>
+                                    </div>
+                                    
+                                    <div class="app-icon">
+                                        <div class="app-icon-img" style="background: #ffcc00;">
+                                            <i class="fas fa-sticky-note" style="color: white; font-size: 22px;"></i>
+                                        </div>
+                                        <div class="app-name">Notes</div>
+                                    </div>
+                                    
+                                    <div class="app-icon">
+                                        <div class="app-icon-img" style="background: #ff9500;">
+                                            <i class="fas fa-list-check" style="color: white; font-size: 22px;"></i>
+                                        </div>
+                                        <div class="app-name">Reminders</div>
+                                    </div>
+                                    
+                                    <div class="app-icon">
+                                        <div class="app-icon-img" style="background: #fff; border: 1px solid #ddd;">
+                                            <i class="far fa-clock" style="color: #000; font-size: 24px;"></i>
+                                        </div>
+                                        <div class="app-name">Clock</div>
+                                    </div>
+                                    
+                                    <!-- Row 3 -->
+                                    <div class="app-icon">
+                                        <div class="app-icon-img" style="background: #000;">
+                                            <span style="color: white; font-weight: 600; font-size: 16px;">tv</span>
+                                        </div>
+                                        <div class="app-name">TV</div>
+                                    </div>
+                                    
+                                    <div class="app-icon">
+                                        <div class="app-icon-img" style="background: linear-gradient(135deg, #834d9b, #d04ed6);">
+                                            <i class="fas fa-podcast" style="color: white; font-size: 24px;"></i>
+                                        </div>
+                                        <div class="app-name">Podcasts</div>
+                                    </div>
+                                    
+                                    <div class="app-icon">
+                                        <div class="app-icon-img" style="background: linear-gradient(135deg, #5ac8fa, #007aff);">
+                                            <span style="color: white; font-weight: 700; font-size: 22px;">A</span>
+                                        </div>
+                                        <div class="app-name">App Store</div>
+                                    </div>
+                                    
+                                    <div class="app-icon">
+                                        <div class="app-icon-img" style="background: linear-gradient(135deg, #63e6be, #5ac8fa);">
+                                            <i class="fas fa-map-marker-alt" style="color: white; font-size: 24px;"></i>
+                                        </div>
+                                        <div class="app-name">Maps</div>
+                                    </div>
+                                    
+                                    <!-- Row 4 -->
+                                    <div class="app-icon">
+                                        <div class="app-icon-img" style="background: linear-gradient(135deg, #ff5e3a, #ff2a68);">
+                                            <i class="fas fa-heart" style="color: white; font-size: 24px;"></i>
+                                        </div>
+                                        <div class="app-name">Health</div>
+                                    </div>
+                                    
+                                    <div class="app-icon">
+                                        <div class="app-icon-img" style="background: linear-gradient(135deg, #ffcc00, #ff9500);">
+                                            <i class="fas fa-wallet" style="color: white; font-size: 20px;"></i>
+                                        </div>
+                                        <div class="app-name">Wallet</div>
+                                    </div>
+                                    
+                                    <div class="app-icon">
+                                        <div class="app-icon-img" style="background: #8e8e93;">
+                                            <i class="fas fa-cog" style="color: white; font-size: 24px;"></i>
+                                        </div>
+                                        <div class="app-name">Settings</div>
+                                    </div>
+                                    
+                                    <div class="app-icon">
+                                        <div class="app-icon-img jobhatch-icon">
+                                            <i class="fas fa-egg"></i>
+                                        </div>
+                                        <div class="app-name">JobHatch</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Search Bar -->
+                                <div style="text-align: center; margin-bottom: 10px;">
+                                    <div style="display: inline-block; background: rgba(0,0,0,0.3); color: white; padding: 8px 16px; border-radius: 16px; font-size: 14px;">
+                                        <i class="fas fa-search" style="margin-right: 6px;"></i> Search
+                                    </div>
+                                </div>
+                                
+                                <!-- Dock -->
+                                <div class="dock-container">
+                                    <div class="dock-icon" style="background: #4cd964;">
+                                        <i class="fas fa-phone-alt" style="color: white; font-size: 24px;"></i>
+                                    </div>
+                                    
+                                    <div class="dock-icon" style="background: #007aff;">
+                                        <i class="fas fa-compass" style="color: white; font-size: 24px;"></i>
+                                    </div>
+                                    
+                                    <div class="dock-icon" style="background: #4cd964;">
+                                        <i class="fas fa-comment" style="color: white; font-size: 24px;"></i>
+                                    </div>
+                                    
+                                    <div class="dock-icon" style="background: #ff3b30;">
+                                        <i class="fas fa-music" style="color: white; font-size: 24px;"></i>
+                                    </div>
+                                </div>
+                                
+                                <!-- Home Indicator -->
+                                <div class="home-indicator"></div>
                             </div>
                         </div>
                     </div>
@@ -192,55 +466,57 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-col">
+            <div class="footer-top">
+                <div class="footer-brand">
                     <a href="index.html" class="footer-logo">
-                        <img src="src/assets/images/LOGO.jpg" alt="JobHatch Logo">
-                        <span>JOB<span class="accent">HATCH</span></span>
+                        <img src="src/assets/images/LOGO.jpg" alt="JobHatch Logo" style="height:35px; width:auto;">
+                        <span>JOBHATCH</span>
                     </a>
-                    <p>Your career companion from application to offer</p>
-                    <div class="social-links">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <p>Gamified career platform helping job seekers break through isolation and anxiety with daily wins.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
                     </div>
                 </div>
                 
-                <div class="footer-col">
-                    <h3>Features</h3>
-                    <ul>
-                        <li><a href="index.html#features">AI Resume Builder</a></li>
-                        <li><a href="index.html#features">Job Matching</a></li>
-                        <li><a href="index.html#features">Interview Prep</a></li>
-                        <li><a href="index.html#features">Skill Assessment</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-col">
-                    <h3>Company</h3>
-                    <ul>
-                        <li><a href="index.html#about">About Us</a></li>
-                        <li><a href="#">Careers</a></li>
-                        <li><a href="#">Blog</a></li>
-                        <li><a href="#">Press Kit</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-col">
-                    <h3>Support</h3>
-                    <ul>
-                        <li><a href="#">Help Center</a></li>
-                        <li><a href="#">Contact Us</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">Terms of Service</a></li>
-                    </ul>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="index.html#home">Home</a></li>
+                            <li><a href="index.html#about">About Us</a></li>
+                            <li><a href="index.html#how-it-works">How It Works</a></li>
+                            <li><a href="app.html">Dashboard</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Career Guides</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms & Conditions</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Subscribe</h4>
+                        <p>Stay updated with our latest career tips and features</p>
+                        <form class="subscribe-form">
+                            <input type="email" placeholder="Enter your email">
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
                 </div>
             </div>
             
             <div class="footer-bottom">
-                <p>&copy; 2023 JobHatch. All rights reserved.</p>
                 <p>Designed with <i class="fas fa-heart"></i> by the JobHatch Team</p>
+                <p>&copy; 2025 JobHatch. All rights reserved.</p>
             </div>
         </div>
     </footer>
