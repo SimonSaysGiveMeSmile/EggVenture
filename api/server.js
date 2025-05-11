@@ -4,7 +4,7 @@ const { createProxyMiddleware } = require('http-proxy-middleware');
 
 // Create proxy for API requests
 const apiProxy = createProxyMiddleware({
-  target: process.env.BACKEND_URL || 'http://localhost:5000',
+  target: process.env.BACKEND_URL || 'http://localhost:5001',
   changeOrigin: true,
   pathRewrite: {
     '^/api': '/'
