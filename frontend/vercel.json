@@ -4,17 +4,14 @@
   "outputDirectory": "build",
   "installCommand": "npm install",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "https://eggventure-backend.vercel.app/api/$1" }
-  ],
-  "routes": [
-    { "handle": "filesystem" },
-    { "src": "/app.html", "dest": "/app.html" },
-    { "src": "/phone.html", "dest": "/phone.html" },
-    { "src": "/profile.html", "dest": "/profile.html" },
-    { "src": "/test-api.html", "dest": "/test-api.html" },
-    { "src": "/static/(.*)", "dest": "/static/$1" },
-    { "src": "/assets/(.*)", "dest": "/assets/$1" },
-    { "src": "/favicon.ico", "dest": "/favicon.ico" },
-    { "src": "/(.*)", "dest": "/index.html" }
+    { "source": "/api/(.*)", "destination": "https://eggventure-backend.vercel.app/api/$1" },
+    { "source": "/app.html", "destination": "/app.html" },
+    { "source": "/phone.html", "destination": "/phone.html" },
+    { "source": "/profile.html", "destination": "/profile.html" },
+    { "source": "/test-api.html", "destination": "/test-api.html" },
+    { "source": "/static/(.*)", "destination": "/static/$1" },
+    { "source": "/assets/(.*)", "destination": "/assets/$1" },
+    { "source": "/favicon.ico", "destination": "/favicon.ico" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 } 
