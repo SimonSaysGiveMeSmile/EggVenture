@@ -8,6 +8,10 @@
   ],
   "routes": [
     { "handle": "filesystem" },
+    { "src": "/app.html", "dest": "/app.html" },
+    { "src": "/phone.html", "dest": "/phone.html" },
+    { "src": "/profile.html", "dest": "/profile.html" },
+    { "src": "/test-api.html", "dest": "/test-api.html" },
     { "src": "/static/(.*)", "dest": "/static/$1" },
     { "src": "/assets/(.*)", "dest": "/assets/$1" },
     { "src": "/favicon.ico", "dest": "/favicon.ico" },

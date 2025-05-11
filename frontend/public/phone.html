@@ -49,7 +49,7 @@
                         .phone-demo-container { display: flex; justify-content: center; padding: 40px 0; }
                         .phone-device { position: relative; width: 320px; height: 650px; }
                         
-                        /* iPhone frame design based on the image */
+                        /* iPhone frame design based on the download page */
                         .phone-frame { 
                             position: absolute; 
                             top: 0; 
@@ -59,7 +59,10 @@
                             z-index: 10; 
                             pointer-events: none; 
                             border-radius: 45px;
-                            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+                            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+                            border: 12px solid #222;
+                            box-sizing: border-box;
+                            overflow: hidden;
                         }
                         
                         /* Screen styling */
@@ -69,15 +72,15 @@
                             left: 0; 
                             width: 100%; 
                             height: 100%; 
-                            background: linear-gradient(135deg, #f5cfb8 0%, #f8d9bf 25%, #fbecca 50%, #c2e5e3 75%, #a3d5ef 100%); 
-                            border-radius: 45px; 
+                            background: #fff;
+                            border-radius: 35px; 
                             overflow: hidden; 
                             z-index: 1; 
                         }
                         
                         /* Status bar with notch */
                         .phone-status-bar { 
-                            height: 60px; 
+                            height: 44px; 
                             width: 100%;
                             position: relative;
                             display: flex; 
@@ -87,6 +90,7 @@
                             color: #000; 
                             font-size: 14px;
                             font-weight: 600;
+                            z-index: 20;
                         }
                         
                         /* Create the notch */
@@ -96,8 +100,8 @@
                             left: 50%;
                             transform: translateX(-50%);
                             width: 180px;
-                            height: 35px;
-                            background: #000;
+                            height: 30px;
+                            background: #222;
                             border-bottom-left-radius: 18px;
                             border-bottom-right-radius: 18px;
                             z-index: 20;
@@ -108,142 +112,420 @@
                         
                         /* Main content area */
                         .phone-content { 
-                            padding: 16px; 
-                            height: calc(100% - 60px); 
+                            height: calc(100% - 44px); 
                             position: relative; 
                             overflow: hidden; 
+                            z-index: 5;
                         }
                         
-                        /* App content styling */
-                        .app-grid {
-                            display: grid;
-                            grid-template-columns: repeat(4, 1fr);
-                            grid-template-rows: repeat(6, 1fr);
-                            gap: 20px;
-                            padding: 20px 16px;
+                        /* App screens */
+                        .app-screen {
+                            position: absolute;
+                            top: 0;
+                            left: 0;
+                            width: 100%;
                             height: 100%;
+                            display: none;
+                            flex-direction: column;
+                            transition: transform 0.3s ease-in-out;
                         }
                         
-                        .app-icon {
+                        .app-screen.active {
+                            display: flex;
+                        }
+                        
+                        /* Loading Screen */
+                        .loading-screen {
+                            background: #fffdf2;
+                            justify-content: center;
+                            align-items: center;
+                        }
+                        
+                        .loading-logo {
+                            width: 150px;
+                            height: 150px;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            margin-bottom: 30px;
+                        }
+                        
+                        .loading-logo img {
+                            width: 120px;
+                            height: 120px;
+                            border-radius: 24px;
+                        }
+                        
+                        .loading-bar {
+                            width: 200px;
+                            height: 8px;
+                            background: #eee;
+                            border-radius: 4px;
+                            overflow: hidden;
+                            margin-bottom: 20px;
+                        }
+                        
+                        .loading-progress {
+                            height: 100%;
+                            width: 0%;
+                            background: #4fc3f7;
+                            border-radius: 4px;
+                            animation: loading 2s ease-in-out forwards;
+                        }
+                        
+                        @keyframes loading {
+                            0% { width: 0%; }
+                            60% { width: 80%; }
+                            100% { width: 100%; }
+                        }
+                        
+                        /* Login Screen */
+                        .login-screen {
+                            background: #fff;
+                            justify-content: flex-start;
+                            align-items: center;
+                            padding: 60px 30px 0;
+                        }
+                        
+                        .login-mascot {
+                            width: 120px;
+                            height: 120px;
+                            margin-bottom: 30px;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                        }
+                        
+                        .login-mascot img {
+                            width: 100%;
+                            height: auto;
+                        }
+                        
+                        .login-form {
+                            width: 100%;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                        }
+                        
+                        .login-title {
+                            font-size: 24px;
+                            font-weight: 700;
+                            margin-bottom: 30px;
+                            color: #333;
+                        }
+                        
+                        .login-input {
+                            position: relative;
+                            width: 100%;
+                            margin-bottom: 15px;
+                        }
+                        
+                        .login-input i {
+                            position: absolute;
+                            left: 15px;
+                            top: 50%;
+                            transform: translateY(-50%);
+                            color: #aaa;
+                        }
+                        
+                        .login-input input {
+                            width: 100%;
+                            padding: 15px 15px 15px 45px;
+                            border-radius: 12px;
+                            border: 1px solid #eee;
+                            background: #f9f9f9;
+                            font-size: 16px;
+                            outline: none;
+                        }
+                        
+                        .login-input input::placeholder {
+                            color: #bbb;
+                        }
+                        
+                        .forgot-password {
+                            align-self: flex-end;
+                            font-size: 14px;
+                            color: #666;
+                            margin-bottom: 25px;
+                            text-decoration: none;
+                        }
+                        
+                        .login-button {
+                            width: 100%;
+                            padding: 16px;
+                            border-radius: 12px;
+                            background: #4fc3f7;
+                            color: white;
+                            font-size: 16px;
+                            font-weight: 600;
+                            border: none;
+                            cursor: pointer;
+                            margin-bottom: 20px;
+                            transition: background 0.2s;
+                        }
+                        
+                        .login-button:hover {
+                            background: #1976d2;
+                        }
+                        
+                        .signup-link {
+                            font-size: 14px;
+                            color: #666;
+                            margin-top: auto;
+                            margin-bottom: 20px;
+                        }
+                        
+                        .signup-link a {
+                            color: #4fc3f7;
+                            font-weight: 600;
+                            text-decoration: none;
+                        }
+                        
+                        /* Home Screen */
+                        .home-screen {
+                            background: #f8f9fa;
+                            padding-bottom: 80px;
+                        }
+                        
+                        .home-header {
+                            background: #fff;
+                            padding: 20px 16px;
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+                        }
+                        
+                        .home-greeting {
+                            display: flex;
+                            flex-direction: column;
+                        }
+                        
+                        .welcome-text {
+                            font-size: 14px;
+                            color: #888;
+                            margin-bottom: 2px;
+                        }
+                        
+                        .user-name {
+                            font-size: 18px;
+                            font-weight: 700;
+                            color: #333;
+                        }
+                        
+                        .profile-avatar {
+                            width: 40px;
+                            height: 40px;
+                            border-radius: 20px;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            background: #eee;
+                            overflow: hidden;
+                        }
+                        
+                        .profile-avatar img {
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                        }
+                        
+                        .today-challenge {
+                            background: #4fc3f7;
+                            border-radius: 16px;
+                            padding: 20px;
+                            margin: 20px 16px;
+                            color: white;
+                            box-shadow: 0 4px 12px rgba(79, 195, 247, 0.3);
+                        }
+                        
+                        .challenge-icon {
+                            background: rgba(255,255,255,0.2);
+                            width: 40px;
+                            height: 40px;
+                            border-radius: 20px;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            margin-bottom: 10px;
+                        }
+                        
+                        .challenge-title {
+                            font-size: 18px;
+                            font-weight: 700;
+                            margin-bottom: 5px;
+                        }
+                        
+                        .challenge-desc {
+                            font-size: 14px;
+                            opacity: 0.9;
+                            margin-bottom: 15px;
+                        }
+                        
+                        .challenge-button {
+                            background: white;
+                            color: #4fc3f7;
+                            border: none;
+                            padding: 8px 16px;
+                            border-radius: 20px;
+                            font-size: 14px;
+                            font-weight: 600;
+                            cursor: pointer;
+                        }
+                        
+                        .home-features {
+                            display: grid;
+                            grid-template-columns: 1fr 1fr;
+                            gap: 15px;
+                            padding: 0 16px;
+                            margin-bottom: 20px;
+                        }
+                        
+                        .feature-card {
+                            background: white;
+                            border-radius: 16px;
+                            padding: 20px;
+                            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
                             display: flex;
                             flex-direction: column;
                             align-items: center;
                             justify-content: center;
+                            height: 140px;
+                            cursor: pointer;
+                            transition: transform 0.2s, box-shadow 0.2s;
+                        }
+                        
+                        .feature-card:hover {
+                            transform: translateY(-5px);
+                            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                        }
+                        
+                        .feature-icon {
+                            width: 50px;
+                            height: 50px;
+                            border-radius: 25px;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            margin-bottom: 15px;
+                        }
+                        
+                        .match-icon {
+                            background: #ffecb3;
+                            color: #ffa000;
+                        }
+                        
+                        .jobs-icon {
+                            background: #e1f5fe;
+                            color: #0288d1;
+                        }
+                        
+                        .courses-icon {
+                            background: #e8f5e9;
+                            color: #388e3c;
+                        }
+                        
+                        .leaderboard-icon {
+                            background: #f3e5f5;
+                            color: #7b1fa2;
+                        }
+                        
+                        .feature-title {
+                            font-size: 16px;
+                            font-weight: 600;
+                            color: #333;
                             text-align: center;
                         }
                         
-                        .app-icon-img {
-                            width: 54px;
-                            height: 54px;
-                            border-radius: 12px;
+                        .your-progress {
+                            background: white;
+                            border-radius: 16px;
+                            padding: 20px;
+                            margin: 0 16px 20px;
+                            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+                        }
+                        
+                        .progress-header {
                             display: flex;
+                            justify-content: space-between;
                             align-items: center;
-                            justify-content: center;
-                            margin-bottom: 5px;
-                            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-                        }
-                        
-                        .app-name {
-                            font-size: 10px;
-                            color: #000;
-                            font-weight: 500;
-                        }
-                        
-                        /* Widget styling */
-                        .widget-container {
-                            display: flex;
-                            gap: 12px;
                             margin-bottom: 20px;
-                            padding: 0 16px;
                         }
                         
-                        .widget {
-                            background: rgba(255,255,255,0.7);
-                            backdrop-filter: blur(10px);
-                            border-radius: 20px;
-                            padding: 16px;
-                            flex: 1;
-                            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-                        }
-                        
-                        .weather-widget {
-                            background: #333;
-                            color: white;
-                        }
-                        
-                        .calendar-widget {
-                            background: #f8f8f8;
+                        .progress-title {
+                            font-size: 18px;
+                            font-weight: 700;
                             color: #333;
                         }
                         
-                        .widget-title {
-                            font-size: 12px;
-                            opacity: 0.7;
-                            margin-bottom: 5px;
-                        }
-                        
-                        .widget-content {
-                            text-align: center;
-                        }
-                        
-                        .temp {
-                            font-size: 36px;
-                            font-weight: 300;
-                            margin-bottom: 5px;
-                        }
-                        
-                        .location {
-                            font-size: 16px;
+                        .view-all {
+                            font-size: 14px;
+                            color: #4fc3f7;
                             font-weight: 600;
                         }
                         
-                        .condition {
+                        .progress-bar {
+                            height: 8px;
+                            background: #eee;
+                            border-radius: 4px;
+                            overflow: hidden;
+                            margin-bottom: 10px;
+                        }
+                        
+                        .progress-fill {
+                            height: 100%;
+                            width: 65%;
+                            background: #4fc3f7;
+                            border-radius: 4px;
+                        }
+                        
+                        .progress-stats {
+                            display: flex;
+                            justify-content: space-between;
+                        }
+                        
+                        .progress-stat {
                             font-size: 14px;
+                            color: #666;
                         }
                         
-                        .day {
-                            font-size: 14px;
-                            color: #ff9500;
-                            font-weight: 600;
-                        }
-                        
-                        .date {
-                            font-size: 32px;
-                            font-weight: 500;
-                        }
-                        
-                        .no-events {
-                            font-size: 14px;
-                            color: #888;
-                            margin-top: 10px;
-                        }
-                        
-                        /* Dock styling */
-                        .dock-container {
-                            position: absolute;
-                            bottom: 30px;
-                            left: 50%;
-                            transform: translateX(-50%);
-                            width: 85%;
-                            background: rgba(255,255,255,0.6);
-                            backdrop-filter: blur(20px);
-                            border-radius: 30px;
-                            height: 70px;
+                        /* Bottom Navigation */
+                        .bottom-nav {
+                            position: fixed;
+                            bottom: 0;
+                            left: 0;
+                            width: 100%;
+                            background: white;
                             display: flex;
                             justify-content: space-around;
-                            align-items: center;
-                            padding: 0 10px;
+                            padding: 12px 0 25px;
+                            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+                            border-top: 1px solid #eee;
+                            z-index: 100;
                         }
                         
-                        .dock-icon {
-                            width: 48px;
-                            height: 48px;
-                            border-radius: 12px;
+                        .nav-item {
                             display: flex;
+                            flex-direction: column;
                             align-items: center;
-                            justify-content: center;
+                            color: #aaa;
                         }
                         
+                        .nav-item.active {
+                            color: #4fc3f7;
+                        }
+                        
+                        .nav-icon {
+                            font-size: 20px;
+                            margin-bottom: 4px;
+                        }
+                        
+                        .nav-label {
+                            font-size: 12px;
+                            font-weight: 500;
+                        }
+
                         /* Home indicator */
                         .home-indicator {
                             position: absolute;
@@ -254,12 +536,7 @@
                             height: 5px;
                             background: #000;
                             border-radius: 3px;
-                        }
-
-                        .jobhatch-icon {
-                            background: linear-gradient(135deg, #4fc3f7, #1976d2);
-                            color: white;
-                            font-size: 24px;
+                            z-index: 110;
                         }
                         
                         @keyframes float {
@@ -272,7 +549,7 @@
                     <div class="phone-device">
                         <!-- iPhone frame -->
                         <div class="phone-frame">
-                            <!-- Notch will be placed as part of the status bar -->
+                            <!-- Frame is now styled in CSS -->
                         </div>
                         
                         <div class="phone-screen">
@@ -288,168 +565,134 @@
                             </div>
                             
                             <div class="phone-content">
-                                <!-- Widgets -->
-                                <div class="widget-container">
-                                    <div class="widget weather-widget">
-                                        <div class="location">London</div>
-                                        <div class="temp">16°</div>
-                                        <div class="condition">
-                                            <i class="fas fa-cloud"></i> Cloudy
-                                        </div>
-                                        <div style="font-size: 12px; margin-top: 5px;">H:17° L:11°</div>
-                                        <div class="widget-title">Weather</div>
+                                <!-- Loading Screen -->
+                                <div class="app-screen loading-screen" id="loadingScreen">
+                                    <div class="loading-logo">
+                                        <img src="src/assets/images/LOGO.jpg" alt="JobHatch Logo">
                                     </div>
-                                    
-                                    <div class="widget calendar-widget">
-                                        <div class="day">MONDAY</div>
-                                        <div class="date">30</div>
-                                        <div class="no-events">No events today</div>
-                                        <div class="widget-title">Calendar</div>
+                                    <div class="loading-bar">
+                                        <div class="loading-progress"></div>
+                                    </div>
+                                    <div class="loading-text">Loading...</div>
+                                </div>
+                                
+                                <!-- Login Screen -->
+                                <div class="app-screen login-screen" id="loginScreen">
+                                    <div class="login-mascot">
+                                        <img src="src/assets/images/chickoffer.png" alt="JobHatch Mascot">
+                                    </div>
+                                    <div class="login-form">
+                                        <h2 class="login-title">Login to your account</h2>
+                                        <div class="login-input">
+                                            <i class="fas fa-user"></i>
+                                            <input type="text" placeholder="Username">
+                                        </div>
+                                        <div class="login-input">
+                                            <i class="fas fa-lock"></i>
+                                            <input type="password" placeholder="Password">
+                                        </div>
+                                        <a href="#" class="forgot-password">Forgot Password?</a>
+                                        <button class="login-button" id="loginButton">Login</button>
+                                        <div class="signup-link">
+                                            Don't have an account? <a href="#">Sign up</a>
+                                        </div>
                                     </div>
                                 </div>
                                 
-                                <!-- App Grid -->
-                                <div class="app-grid">
-                                    <!-- Row 1 -->
-                                    <div class="app-icon">
-                                        <div class="app-icon-img" style="background: #4cd964;">
-                                            <i class="fas fa-video" style="color: white; font-size: 24px;"></i>
+                                <!-- Home Screen -->
+                                <div class="app-screen home-screen" id="homeScreen">
+                                    <div class="home-header">
+                                        <div class="home-greeting">
+                                            <span class="welcome-text">Welcome back</span>
+                                            <span class="user-name">Jordan!</span>
                                         </div>
-                                        <div class="app-name">FaceTime</div>
-                                    </div>
-                                    
-                                    <div class="app-icon">
-                                        <div class="app-icon-img" style="background: #ff9500;">
-                                            <span style="color: white; font-size: 20px; font-weight: 600;">30</span>
+                                        <div class="profile-avatar">
+                                            <img src="src/assets/images/avatar-1.svg" alt="Profile">
                                         </div>
-                                        <div class="app-name">Calendar</div>
                                     </div>
                                     
-                                    <div class="app-icon">
-                                        <div class="app-icon-img" style="background: linear-gradient(135deg, #fc5c7d, #6a82fb);">
-                                            <i class="fas fa-images" style="color: white; font-size: 22px;"></i>
+                                    <div class="today-challenge">
+                                        <div class="challenge-icon">
+                                            <i class="fas fa-trophy"></i>
                                         </div>
-                                        <div class="app-name">Photos</div>
+                                        <h3 class="challenge-title">Today's Challenge</h3>
+                                        <p class="challenge-desc">Take this lesson to earn new milestone</p>
+                                        <button class="challenge-button">Tap to Start</button>
                                     </div>
                                     
-                                    <div class="app-icon">
-                                        <div class="app-icon-img" style="background: #333;">
-                                            <i class="fas fa-camera" style="color: white; font-size: 24px;"></i>
+                                    <div class="home-features">
+                                        <div class="feature-card" id="matchFeature">
+                                            <div class="feature-icon match-icon">
+                                                <i class="fas fa-users"></i>
+                                            </div>
+                                            <h3 class="feature-title">Your Match</h3>
                                         </div>
-                                        <div class="app-name">Camera</div>
-                                    </div>
-                                    
-                                    <!-- Row 2 -->
-                                    <div class="app-icon">
-                                        <div class="app-icon-img" style="background: #54c7fc;">
-                                            <i class="fas fa-envelope" style="color: white; font-size: 22px;"></i>
+                                        
+                                        <div class="feature-card" id="jobsFeature">
+                                            <div class="feature-icon jobs-icon">
+                                                <i class="fas fa-briefcase"></i>
+                                            </div>
+                                            <h3 class="feature-title">Browse Jobs</h3>
                                         </div>
-                                        <div class="app-name">Mail</div>
-                                    </div>
-                                    
-                                    <div class="app-icon">
-                                        <div class="app-icon-img" style="background: #ffcc00;">
-                                            <i class="fas fa-sticky-note" style="color: white; font-size: 22px;"></i>
+                                        
+                                        <div class="feature-card" id="coursesFeature">
+                                            <div class="feature-icon courses-icon">
+                                                <i class="fas fa-graduation-cap"></i>
+                                            </div>
+                                            <h3 class="feature-title">Daily Courses</h3>
                                         </div>
-                                        <div class="app-name">Notes</div>
-                                    </div>
-                                    
-                                    <div class="app-icon">
-                                        <div class="app-icon-img" style="background: #ff9500;">
-                                            <i class="fas fa-list-check" style="color: white; font-size: 22px;"></i>
+                                        
+                                        <div class="feature-card" id="leaderboardFeature">
+                                            <div class="feature-icon leaderboard-icon">
+                                                <i class="fas fa-chart-line"></i>
+                                            </div>
+                                            <h3 class="feature-title">Leaderboard</h3>
                                         </div>
-                                        <div class="app-name">Reminders</div>
                                     </div>
                                     
-                                    <div class="app-icon">
-                                        <div class="app-icon-img" style="background: #fff; border: 1px solid #ddd;">
-                                            <i class="far fa-clock" style="color: #000; font-size: 24px;"></i>
+                                    <div class="your-progress">
+                                        <div class="progress-header">
+                                            <h3 class="progress-title">Your Progress</h3>
+                                            <span class="view-all">View all</span>
                                         </div>
-                                        <div class="app-name">Clock</div>
-                                    </div>
-                                    
-                                    <!-- Row 3 -->
-                                    <div class="app-icon">
-                                        <div class="app-icon-img" style="background: #000;">
-                                            <span style="color: white; font-weight: 600; font-size: 16px;">tv</span>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill"></div>
                                         </div>
-                                        <div class="app-name">TV</div>
-                                    </div>
-                                    
-                                    <div class="app-icon">
-                                        <div class="app-icon-img" style="background: linear-gradient(135deg, #834d9b, #d04ed6);">
-                                            <i class="fas fa-podcast" style="color: white; font-size: 24px;"></i>
+                                        <div class="progress-stats">
+                                            <span class="progress-stat">Current Progress: 65%</span>
+                                            <span class="progress-stat">35% to go</span>
                                         </div>
-                                        <div class="app-name">Podcasts</div>
                                     </div>
                                     
-                                    <div class="app-icon">
-                                        <div class="app-icon-img" style="background: linear-gradient(135deg, #5ac8fa, #007aff);">
-                                            <span style="color: white; font-weight: 700; font-size: 22px;">A</span>
+                                    <!-- Bottom Navigation -->
+                                    <div class="bottom-nav">
+                                        <div class="nav-item active">
+                                            <div class="nav-icon">
+                                                <i class="fas fa-home"></i>
+                                            </div>
+                                            <span class="nav-label">Home</span>
                                         </div>
-                                        <div class="app-name">App Store</div>
-                                    </div>
-                                    
-                                    <div class="app-icon">
-                                        <div class="app-icon-img" style="background: linear-gradient(135deg, #63e6be, #5ac8fa);">
-                                            <i class="fas fa-map-marker-alt" style="color: white; font-size: 24px;"></i>
+                                        
+                                        <div class="nav-item">
+                                            <div class="nav-icon">
+                                                <i class="fas fa-search"></i>
+                                            </div>
+                                            <span class="nav-label">Search</span>
                                         </div>
-                                        <div class="app-name">Maps</div>
-                                    </div>
-                                    
-                                    <!-- Row 4 -->
-                                    <div class="app-icon">
-                                        <div class="app-icon-img" style="background: linear-gradient(135deg, #ff5e3a, #ff2a68);">
-                                            <i class="fas fa-heart" style="color: white; font-size: 24px;"></i>
+                                        
+                                        <div class="nav-item">
+                                            <div class="nav-icon">
+                                                <i class="fas fa-calendar-alt"></i>
+                                            </div>
+                                            <span class="nav-label">Planner</span>
                                         </div>
-                                        <div class="app-name">Health</div>
-                                    </div>
-                                    
-                                    <div class="app-icon">
-                                        <div class="app-icon-img" style="background: linear-gradient(135deg, #ffcc00, #ff9500);">
-                                            <i class="fas fa-wallet" style="color: white; font-size: 20px;"></i>
+                                        
+                                        <div class="nav-item">
+                                            <div class="nav-icon">
+                                                <i class="fas fa-user"></i>
+                                            </div>
+                                            <span class="nav-label">Profile</span>
                                         </div>
-                                        <div class="app-name">Wallet</div>
-                                    </div>
-                                    
-                                    <div class="app-icon">
-                                        <div class="app-icon-img" style="background: #8e8e93;">
-                                            <i class="fas fa-cog" style="color: white; font-size: 24px;"></i>
-                                        </div>
-                                        <div class="app-name">Settings</div>
-                                    </div>
-                                    
-                                    <div class="app-icon">
-                                        <div class="app-icon-img jobhatch-icon">
-                                            <i class="fas fa-egg"></i>
-                                        </div>
-                                        <div class="app-name">JobHatch</div>
-                                    </div>
-                                </div>
-                                
-                                <!-- Search Bar -->
-                                <div style="text-align: center; margin-bottom: 10px;">
-                                    <div style="display: inline-block; background: rgba(0,0,0,0.3); color: white; padding: 8px 16px; border-radius: 16px; font-size: 14px;">
-                                        <i class="fas fa-search" style="margin-right: 6px;"></i> Search
-                                    </div>
-                                </div>
-                                
-                                <!-- Dock -->
-                                <div class="dock-container">
-                                    <div class="dock-icon" style="background: #4cd964;">
-                                        <i class="fas fa-phone-alt" style="color: white; font-size: 24px;"></i>
-                                    </div>
-                                    
-                                    <div class="dock-icon" style="background: #007aff;">
-                                        <i class="fas fa-compass" style="color: white; font-size: 24px;"></i>
-                                    </div>
-                                    
-                                    <div class="dock-icon" style="background: #4cd964;">
-                                        <i class="fas fa-comment" style="color: white; font-size: 24px;"></i>
-                                    </div>
-                                    
-                                    <div class="dock-icon" style="background: #ff3b30;">
-                                        <i class="fas fa-music" style="color: white; font-size: 24px;"></i>
                                     </div>
                                 </div>
                                 
@@ -523,5 +766,110 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="src/js/main.js"></script>
+
+    <!-- Phone App Demo Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get screen elements
+            const loadingScreen = document.getElementById('loadingScreen');
+            const loginScreen = document.getElementById('loginScreen');
+            const homeScreen = document.getElementById('homeScreen');
+            
+            // Set loading screen as active first
+            loadingScreen.classList.add('active');
+            loginScreen.classList.remove('active');
+            homeScreen.classList.remove('active');
+            
+            // Simulate app loading
+            setTimeout(() => {
+                // Switch to login screen after loading completes
+                loadingScreen.classList.remove('active');
+                loginScreen.classList.add('active');
+            }, 2500);
+            
+            // Login button click handler
+            const loginButton = document.getElementById('loginButton');
+            if (loginButton) {
+                loginButton.addEventListener('click', function() {
+                    // Transition to home screen
+                    loginScreen.classList.remove('active');
+                    homeScreen.classList.add('active');
+                });
+            }
+            
+            // Setup feature card click handlers
+            const featureCards = [
+                document.getElementById('matchFeature'),
+                document.getElementById('jobsFeature'),
+                document.getElementById('coursesFeature'),
+                document.getElementById('leaderboardFeature')
+            ];
+            
+            featureCards.forEach(card => {
+                if (card) {
+                    card.addEventListener('click', function() {
+                        // Add highlight effect when clicked
+                        this.style.transform = 'scale(0.95)';
+                        setTimeout(() => {
+                            this.style.transform = 'translateY(-5px)';
+                            // Show a small notification when feature is clicked
+                            showFeatureNotification(this.querySelector('.feature-title').innerText);
+                        }, 200);
+                    });
+                }
+            });
+            
+            // Bottom nav click handlers
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Remove active class from all items
+                    navItems.forEach(navItem => {
+                        navItem.classList.remove('active');
+                    });
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                });
+            });
+            
+            // Challenge button click handler
+            const challengeButton = document.querySelector('.challenge-button');
+            if (challengeButton) {
+                challengeButton.addEventListener('click', function() {
+                    alert('Challenge started! Complete today\'s task to earn 25 XP.');
+                });
+            }
+            
+            // Function to show notification for feature clicks
+            function showFeatureNotification(featureName) {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.style.position = 'fixed';
+                notification.style.top = '80px';
+                notification.style.left = '50%';
+                notification.style.transform = 'translateX(-50%)';
+                notification.style.backgroundColor = 'rgba(0,0,0,0.7)';
+                notification.style.color = 'white';
+                notification.style.padding = '10px 20px';
+                notification.style.borderRadius = '20px';
+                notification.style.zIndex = '1000';
+                notification.style.fontSize = '14px';
+                notification.style.boxShadow = '0 4px 12px rgba(0,0,0,0.2)';
+                notification.innerText = `Opening ${featureName}...`;
+                
+                // Add to body
+                document.body.appendChild(notification);
+                
+                // Remove after 2 seconds
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    notification.style.transition = 'opacity 0.5s';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 500);
+                }, 1500);
+            }
+        });
+    </script>
 </body>
 </html> 
