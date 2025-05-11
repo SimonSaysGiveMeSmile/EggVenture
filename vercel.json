@@ -4,7 +4,7 @@
   "outputDirectory": "frontend/build",
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/proxy.js" },
-    { "source": "/app.html", "destination": "/app.html" },
+    { "source": "/webapp.html", "destination": "/webapp.html" },
     { "source": "/phone.html", "destination": "/phone.html" },
     { "source": "/profile.html", "destination": "/profile.html" },
     { "source": "/test-api.html", "destination": "/test-api.html" },

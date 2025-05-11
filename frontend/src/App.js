@@ -8,10 +8,10 @@ const App = () => {
   const location = useLocation();
 
   useEffect(() => {
-    // Check if we should redirect to app.html
+    // Check if we should redirect to webapp.html
     if (location.pathname === '/app' || location.pathname === '/dashboard') {
-      // Load app.html directly
-      window.location.href = '/app.html';
+      // Load webapp.html directly
+      window.location.href = '/webapp.html';
       return;
     }
 
@@ -32,8 +32,8 @@ const App = () => {
 
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/app.html" />} />
-      <Route path="*" element={<Navigate to="/app.html" />} />
+      <Route path="/" element={<Navigate to="/index.html" />} />
+      <Route path="*" element={<Navigate to="/index.html" />} />
     </Routes>
   );
 };

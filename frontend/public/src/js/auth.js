@@ -561,7 +561,7 @@ document.addEventListener('DOMContentLoaded', function() {
         loginModal.style.display = 'none';
         
         // Redirect to app
-        window.location.href = 'app.html';
+        window.location.href = 'webapp.html';
     }
     
     // Simulate signup functionality
@@ -633,6 +633,6 @@ document.addEventListener('DOMContentLoaded', function() {
         // In a real app, this would check if the user has completed onboarding
         
         // For the demo, we'll just redirect to the app
-        window.location.href = 'app.html';
+        window.location.href = 'webapp.html';
     }
 }); 

@@ -5,13 +5,14 @@
   "installCommand": "npm install",
   "rewrites": [
     { "source": "/api/(.*)", "destination": "https://eggventure-backend.vercel.app/api/$1" },
-    { "source": "/app.html", "destination": "/app.html" },
+    { "source": "/webapp.html", "destination": "/webapp.html" },
     { "source": "/phone.html", "destination": "/phone.html" },
     { "source": "/profile.html", "destination": "/profile.html" },
     { "source": "/test-api.html", "destination": "/test-api.html" },
     { "source": "/static/(.*)", "destination": "/static/$1" },
     { "source": "/assets/(.*)", "destination": "/assets/$1" },
     { "source": "/favicon.ico", "destination": "/favicon.ico" },
+    { "source": "/", "destination": "/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 } 

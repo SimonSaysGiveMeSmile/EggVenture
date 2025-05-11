@@ -53,7 +53,7 @@ The frontend will run on port 3000: http://localhost:3000
 The React app currently embeds the original HTML pages in iframes. These are:
 
 - `/` - Original index.html
-- `/app` - Original app.html  
+- `/app` - Original webapp.html  
 - `/profile` - Original profile.html
 
 You can gradually migrate these pages to React components as needed. 
