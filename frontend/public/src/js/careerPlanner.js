@@ -703,16 +703,30 @@ document.addEventListener('DOMContentLoaded', function() {
         
         goals.forEach(goal => {
             const li = document.createElement('li');
-            li.innerHTML = `
-                <div class="goal-icon">
-                    <i class="fas fa-bullseye"></i>
-                </div>
-                <div class="goal-content">
-                    <h4>${goal.title}</h4>
-                    <p>${goal.description}</p>
-                    <span class="goal-timeframe">${goal.timeframe}</span>
-                </div>
-            `;
+            
+            // Support both string format and object format
+            if (typeof goal === 'string') {
+                li.innerHTML = `
+                    <div class="goal-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="goal-content">
+                        <h4>${goal}</h4>
+                    </div>
+                `;
+            } else {
+                li.innerHTML = `
+                    <div class="goal-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="goal-content">
+                        <h4>${goal.title || goal}</h4>
+                        ${goal.description ? `<p>${goal.description}</p>` : ''}
+                        ${goal.timeframe ? `<span class="goal-timeframe">${goal.timeframe}</span>` : ''}
+                    </div>
+                `;
+            }
+            
             container.appendChild(li);
         });
     }
@@ -1343,19 +1357,72 @@ document.addEventListener('DOMContentLoaded', function() {
             planSummaryText.textContent = careerPlan.summary.text;
         }
         
+        // Get section elements
+        const shortTermSection = document.getElementById('shortTermSection');
+        const midTermSection = document.getElementById('midTermSection');
+        const longTermSection = document.getElementById('longTermSection');
+        
         // Update short term goals
         if (careerPlan.shortTermGoals && shortTermGoalsList) {
-            renderGoalsList(shortTermGoalsList, careerPlan.shortTermGoals);
+            // Update structured goals list
+            if (Array.isArray(careerPlan.shortTermGoals)) {
+                // Handle array of strings
+                renderGoalsList(shortTermGoalsList, careerPlan.shortTermGoals.map(goal => ({
+                    title: goal,
+                    description: '',
+                    timeframe: '3-6 months'
+                })));
+            } else {
+                // Already in correct format
+                renderGoalsList(shortTermGoalsList, careerPlan.shortTermGoals);
+            }
+            
+            // Show the section
+            if (shortTermSection) {
+                shortTermSection.style.display = 'block';
+            }
         }
         
         // Update mid term goals
         if (careerPlan.midTermGoals && midTermGoalsList) {
-            renderGoalsList(midTermGoalsList, careerPlan.midTermGoals);
+            // Update structured goals list
+            if (Array.isArray(careerPlan.midTermGoals)) {
+                // Handle array of strings
+                renderGoalsList(midTermGoalsList, careerPlan.midTermGoals.map(goal => ({
+                    title: goal,
+                    description: '',
+                    timeframe: '6-12 months'
+                })));
+            } else {
+                // Already in correct format
+                renderGoalsList(midTermGoalsList, careerPlan.midTermGoals);
+            }
+            
+            // Show the section
+            if (midTermSection) {
+                midTermSection.style.display = 'block';
+            }
         }
         
         // Update long term goals
         if (careerPlan.longTermGoals && longTermGoalsList) {
-            renderGoalsList(longTermGoalsList, careerPlan.longTermGoals);
+            // Update structured goals list
+            if (Array.isArray(careerPlan.longTermGoals)) {
+                // Handle array of strings
+                renderGoalsList(longTermGoalsList, careerPlan.longTermGoals.map(goal => ({
+                    title: goal,
+                    description: '',
+                    timeframe: '1-3 years'
+                })));
+            } else {
+                // Already in correct format
+                renderGoalsList(longTermGoalsList, careerPlan.longTermGoals);
+            }
+            
+            // Show the section
+            if (longTermSection) {
+                longTermSection.style.display = 'block';
+            }
         }
         
         // Update skills gap
