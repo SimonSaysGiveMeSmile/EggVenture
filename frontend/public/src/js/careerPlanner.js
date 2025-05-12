@@ -448,9 +448,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     if (createPlanBtn) {
-        createPlanBtn.addEventListener('click', function() {
-            generateCareerPlan();
-        });
+        createPlanBtn.addEventListener('click', handleCreatePlan);
     }
     
     if (editPlanBtn) {
@@ -705,16 +703,30 @@ document.addEventListener('DOMContentLoaded', function() {
         
         goals.forEach(goal => {
             const li = document.createElement('li');
-            li.innerHTML = `
-                <div class="goal-icon">
-                    <i class="fas fa-bullseye"></i>
-                </div>
-                <div class="goal-content">
-                    <h4>${goal.title}</h4>
-                    <p>${goal.description}</p>
-                    <span class="goal-timeframe">${goal.timeframe}</span>
-                </div>
-            `;
+            
+            // Support both string format and object format
+            if (typeof goal === 'string') {
+                li.innerHTML = `
+                    <div class="goal-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="goal-content">
+                        <h4>${goal}</h4>
+                    </div>
+                `;
+            } else {
+                li.innerHTML = `
+                    <div class="goal-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="goal-content">
+                        <h4>${goal.title || goal}</h4>
+                        ${goal.description ? `<p>${goal.description}</p>` : ''}
+                        ${goal.timeframe ? `<span class="goal-timeframe">${goal.timeframe}</span>` : ''}
+                    </div>
+                `;
+            }
+            
             container.appendChild(li);
         });
     }
@@ -1114,5 +1126,664 @@ document.addEventListener('DOMContentLoaded', function() {
                 document.body.removeChild(toast);
             }, 300);
         }, 3000);
+    }
+    
+    /**
+     * Handles the form submission when "Create My Plan" button is clicked
+     * Collects form data, sends to OpenAI API, and updates the UI
+     */
+    async function handleCreatePlan() {
+        try {
+            // Show loading state
+            planLoading.style.display = 'flex';
+            planGeneratorForm.style.display = 'none';
+            
+            // Collect form data
+            const formData = {
+                shortTermGoal: shortTermGoalInput.value.trim(),
+                longTermGoal: longTermGoalInput.value.trim(),
+                dreamRole: dreamRoleInput.value.trim(),
+                dreamCompany: dreamCompanyInput.value.trim(),
+                careerChallenges: careerChallengesInput.value.trim(),
+                workPreferences: workPreferencesInput.value.trim()
+            };
+            
+            console.log("Career plan form data:", formData);
+            
+            // Validate form data
+            if (!formData.shortTermGoal || !formData.longTermGoal || !formData.dreamRole) {
+                showErrorMessage("Please fill in at least the short-term goal, long-term goal, and dream role fields.");
+                planLoading.style.display = 'none';
+                planGeneratorForm.style.display = 'block';
+                return;
+            }
+            
+            // Create prompt for OpenAI API
+            const prompt = generateCareerPlanPrompt(formData);
+            
+            // Call OpenAI API
+            const careerPlan = await callOpenAIForCareerPlan(prompt);
+            
+            // Hide loading spinner
+            planLoading.style.display = 'none';
+            
+            // Update UI with career plan
+            updateUIWithCareerPlan(careerPlan);
+            
+            // Show career plan container
+            careerPlanContainer.style.display = 'block';
+            
+            // Save the career plan to localStorage for later reference
+            localStorage.setItem('careerPlan', JSON.stringify(careerPlan));
+            
+            // Show success message
+            showSuccessMessage("Your career plan has been created!");
+            
+        } catch (error) {
+            console.error("Error creating career plan:", error);
+            planLoading.style.display = 'none';
+            planGeneratorForm.style.display = 'block';
+            showErrorMessage("There was an error creating your career plan. Please try again.");
+        }
+    }
+    
+    /**
+     * Generates a prompt for the OpenAI API based on form data
+     * @param {Object} formData - The collected form data
+     * @returns {String} - Formatted prompt for OpenAI
+     */
+    function generateCareerPlanPrompt(formData) {
+        return `
+        You are a professional career advisor. Create a personalized career plan based on the following information:
+        
+        Short-term Goal (3-6 months): ${formData.shortTermGoal}
+        Long-term Goal (1-3 years): ${formData.longTermGoal}
+        Dream Role: ${formData.dreamRole}
+        Dream Company/Industry: ${formData.dreamCompany}
+        Current Challenges: ${formData.careerChallenges}
+        Work Preferences: ${formData.workPreferences}
+        
+        Please create a comprehensive career plan that includes:
+        
+        1. A career summary with a compelling title.
+        2. Short-term goals (3-6 months) - specific actionable steps.
+        3. Mid-term goals (6-12 months) - strategic moves to advance career.
+        4. Long-term goals (1-3 years) - vision and aspirations.
+        5. Skills gap analysis - what skills need development.
+        6. Action items - concrete steps to take right away.
+        7. Resources - useful tools, websites, courses, or books.
+        8. A career timeline with milestones and projected dates.
+        9. 5-7 career deadlines with specific dates and descriptions.
+        
+        Format the response as a JSON object with the following structure:
+        {
+          "summary": {
+            "title": "Your career plan title",
+            "text": "Brief summary of the career journey"
+          },
+          "shortTermGoals": ["Goal 1", "Goal 2", ...],
+          "midTermGoals": ["Goal 1", "Goal 2", ...],
+          "longTermGoals": ["Goal 1", "Goal 2", ...],
+          "skillsGap": {
+            "currentSkills": ["Skill 1", "Skill 2", ...],
+            "neededSkills": ["Skill 1", "Skill 2", ...],
+            "recommendations": ["Recommendation 1", "Recommendation 2", ...]
+          },
+          "actionItems": [
+            {
+              "title": "Action item title",
+              "description": "Description",
+              "timeframe": "Time estimate",
+              "priority": "high|medium|low"
+            },
+            ...
+          ],
+          "resources": [
+            {
+              "title": "Resource title",
+              "type": "course|book|website|tool",
+              "url": "URL if applicable",
+              "description": "Brief description"
+            },
+            ...
+          ],
+          "timeline": [
+            {
+              "title": "Milestone title",
+              "date": "Estimated date or timeframe",
+              "description": "Description of milestone"
+            },
+            ...
+          ],
+          "deadlines": [
+            {
+              "date": "YYYY-MM-DD",
+              "title": "Deadline title",
+              "type": "document|course|application|other",
+              "description": "Brief description"
+            },
+            ...
+          ]
+        }
+        `;
+    }
+    
+    /**
+     * Makes the API call to OpenAI
+     * @param {String} prompt - The formatted prompt
+     * @returns {Object} - The career plan data
+     */
+    async function callOpenAIForCareerPlan(prompt) {
+        try {
+            // For testing/development, return mock data
+            // if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            //     console.log("Using mock data for development mode");
+            //     return getMockCareerPlanData();
+            // }
+            
+            // Actual API call
+            const response = await fetch('https://api.openai.com/v1/chat/completions', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${getOpenAIKey()}`
+                },
+                body: JSON.stringify({
+                    model: "gpt-4o",
+                    messages: [
+                        {
+                            role: "user",
+                            content: prompt
+                        }
+                    ],
+                    temperature: 0.7,
+                    max_tokens: 4000
+                })
+            });
+            
+            if (!response.ok) {
+                throw new Error(`API Error: ${response.status} ${response.statusText}`);
+            }
+            
+            const data = await response.json();
+            
+            // Parse the response content as JSON
+            try {
+                const content = data.choices[0].message.content;
+                const parsedContent = parseOpenAIResponse(content);
+                return parsedContent;
+            } catch (parseError) {
+                console.error("Error parsing OpenAI response:", parseError);
+                throw new Error("Invalid response format from API");
+            }
+        } catch (error) {
+            console.error("Error calling OpenAI API:", error);
+            throw error;
+        }
+    }
+
+    function parseOpenAIResponse(response) {
+        // Remove markdown code block syntax if present
+        let jsonString = response;
+
+        // Check if the response is wrapped in markdown code blocks
+        if (response.startsWith('```json') && response.endsWith('```')) {
+            // Extract just the JSON part
+            jsonString = response.substring(7, response.length - 3);
+        } else if (response.includes('```json\n') && response.includes('\n```')) {
+            // Alternative pattern with newlines
+            const startIndex = response.indexOf('```json\n') + 8;
+            const endIndex = response.lastIndexOf('\n```');
+            jsonString = response.substring(startIndex, endIndex);
+        }
+
+        // Parse the JSON string
+        try {
+            return JSON.parse(jsonString);
+        } catch (error) {
+            console.error('Error parsing JSON:', error);
+            return null;
+        }
+    }
+    
+    /**
+     * Updates the UI with the career plan data
+     * @param {Object} careerPlan - The career plan data from API
+     */
+    function updateUIWithCareerPlan(careerPlan) {
+        // Update summary section
+        if (careerPlan.summary) {
+            planSummaryTitle.textContent = careerPlan.summary.title;
+            planSummaryText.textContent = careerPlan.summary.text;
+        }
+        
+        // Get section elements
+        const shortTermSection = document.getElementById('shortTermSection');
+        const midTermSection = document.getElementById('midTermSection');
+        const longTermSection = document.getElementById('longTermSection');
+        
+        // Update short term goals
+        if (careerPlan.shortTermGoals && shortTermGoalsList) {
+            // Update structured goals list
+            if (Array.isArray(careerPlan.shortTermGoals)) {
+                // Handle array of strings
+                renderGoalsList(shortTermGoalsList, careerPlan.shortTermGoals.map(goal => ({
+                    title: goal,
+                    description: '',
+                    timeframe: '3-6 months'
+                })));
+            } else {
+                // Already in correct format
+                renderGoalsList(shortTermGoalsList, careerPlan.shortTermGoals);
+            }
+            
+            // Show the section
+            if (shortTermSection) {
+                shortTermSection.style.display = 'block';
+            }
+        }
+        
+        // Update mid term goals
+        if (careerPlan.midTermGoals && midTermGoalsList) {
+            // Update structured goals list
+            if (Array.isArray(careerPlan.midTermGoals)) {
+                // Handle array of strings
+                renderGoalsList(midTermGoalsList, careerPlan.midTermGoals.map(goal => ({
+                    title: goal,
+                    description: '',
+                    timeframe: '6-12 months'
+                })));
+            } else {
+                // Already in correct format
+                renderGoalsList(midTermGoalsList, careerPlan.midTermGoals);
+            }
+            
+            // Show the section
+            if (midTermSection) {
+                midTermSection.style.display = 'block';
+            }
+        }
+        
+        // Update long term goals
+        if (careerPlan.longTermGoals && longTermGoalsList) {
+            // Update structured goals list
+            if (Array.isArray(careerPlan.longTermGoals)) {
+                // Handle array of strings
+                renderGoalsList(longTermGoalsList, careerPlan.longTermGoals.map(goal => ({
+                    title: goal,
+                    description: '',
+                    timeframe: '1-3 years'
+                })));
+            } else {
+                // Already in correct format
+                renderGoalsList(longTermGoalsList, careerPlan.longTermGoals);
+            }
+            
+            // Show the section
+            if (longTermSection) {
+                longTermSection.style.display = 'block';
+            }
+        }
+        
+        // Update skills gap
+        if (careerPlan.skillsGap && skillsGapRecommendations) {
+            renderSkillsGap(careerPlan.skillsGap);
+        }
+        
+        // Update action items
+        if (careerPlan.actionItems && actionItemsList) {
+            renderActionItems(careerPlan.actionItems);
+        }
+        
+        // Update resources
+        if (careerPlan.resources && resourcesList) {
+            renderResources(careerPlan.resources);
+        }
+        
+        // Update timeline and map
+        if (careerPlan.timeline) {
+            renderCareerPathMap(careerPlan.timeline);
+        }
+        
+        // Update career deadlines
+        if (careerPlan.deadlines) {
+            updateCareerDeadlines(careerPlan.deadlines);
+        }
+        
+        // Update career progress tracker
+        updateCareerProgressTracker(careerPlan);
+    }
+    
+    /**
+     * Updates the career deadlines container with new deadline data
+     * @param {Array} deadlines - Array of deadline objects
+     */
+    function updateCareerDeadlines(deadlines) {
+        if (!careerDeadlinesContainer) return;
+        
+        // Clear current deadlines
+        careerDeadlinesContainer.innerHTML = '<h3 class="section-title">Career Deadlines</h3>';
+        
+        // Format and add each deadline
+        deadlines.forEach((deadline, index) => {
+            const date = new Date(deadline.date);
+            const dayNum = date.getDate();
+            const month = date.toLocaleString('default', { month: 'short' });
+            const dayName = date.toLocaleString('default', { weekday: 'long' });
+            
+            // Create deadline HTML
+            const deadlineHTML = `
+                <div class="deadlines-list">
+                    <div class="deadline-date-card">
+                        <div class="date-number">${dayNum}</div>
+                        <div class="date-month">${month}, ${dayName}</div>
+                    </div>
+                    <div class="deadline-details">
+                        <div class="deadline-checkbox">
+                            <input type="checkbox" id="deadline-${index + 1}">
+                            <label for="deadline-${index + 1}"></label>
+                        </div>
+                        <div class="deadline-info">
+                            <div class="deadline-icon ${getDeadlineIconClass(deadline.type)}">
+                                <i class="${getDeadlineIconClass(deadline.type)}"></i>
+                            </div>
+                            <div class="deadline-title">${deadline.title}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            careerDeadlinesContainer.insertAdjacentHTML('beforeend', deadlineHTML);
+        });
+        
+        // Add event listeners to checkboxes
+        const newCheckboxes = careerDeadlinesContainer.querySelectorAll('.deadline-checkbox input[type="checkbox"]');
+        newCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const deadlineItem = this.closest('.deadlines-list');
+                if (this.checked) {
+                    deadlineItem.classList.add('completed');
+                } else {
+                    deadlineItem.classList.remove('completed');
+                }
+            });
+        });
+    }
+    
+    /**
+     * Gets the appropriate icon class based on deadline type
+     * @param {String} type - The deadline type
+     * @returns {String} - The icon class
+     */
+    function getDeadlineIconClass(type) {
+        switch (type.toLowerCase()) {
+            case 'document':
+                return 'fas fa-file-alt';
+            case 'course':
+                return 'fas fa-graduation-cap';
+            case 'application':
+                return 'fas fa-briefcase';
+            case 'interview':
+                return 'fas fa-user-tie';
+            case 'networking':
+                return 'fas fa-users';
+            case 'certification':
+                return 'fas fa-certificate';
+            case 'project':
+                return 'fas fa-project-diagram';
+            case 'art':
+                return 'fas fa-palette';
+            case 'mountain':
+                return 'fas fa-mountain';
+            default:
+                return 'fas fa-calendar-check';
+        }
+    }
+    
+    /**
+     * Updates the career progress tracker with data from the career plan
+     * @param {Object} careerPlan - The career plan data
+     */
+    function updateCareerProgressTracker(careerPlan) {
+        const progressTracker = document.getElementById('careerProgressTracker');
+        if (!progressTracker) return;
+        
+        // Update overall progress
+        // For now, set a default percentage, but could calculate based on completed items
+        const overallProgressPercentage = 33;
+        const overallProgressFill = progressTracker.querySelector('.progress-bar-fill');
+        const progressPercentage = progressTracker.querySelector('.progress-percentage');
+        
+        if (overallProgressFill && progressPercentage) {
+            overallProgressFill.style.width = `${overallProgressPercentage}%`;
+            progressPercentage.textContent = `${overallProgressPercentage}%`;
+        }
+        
+        // Update category progress
+        // These could be calculated based on the career plan data
+        const resumePercentage = 75;
+        const applicationsPercentage = 40;
+        const interviewsPercentage = 25;
+        
+        const resumeFill = progressTracker.querySelector('.resume-fill');
+        const resumePercentageEl = progressTracker.querySelector('.resume-percentage');
+        if (resumeFill && resumePercentageEl) {
+            resumeFill.style.width = `${resumePercentage}%`;
+            resumePercentageEl.textContent = `${resumePercentage}%`;
+        }
+        
+        const applicationsFill = progressTracker.querySelector('.applications-fill');
+        const applicationsPercentageEl = progressTracker.querySelector('.applications-percentage');
+        if (applicationsFill && applicationsPercentageEl) {
+            applicationsFill.style.width = `${applicationsPercentage}%`;
+            applicationsPercentageEl.textContent = `${applicationsPercentage}%`;
+        }
+        
+        const interviewsFill = progressTracker.querySelector('.interviews-fill');
+        const interviewsPercentageEl = progressTracker.querySelector('.interviews-percentage');
+        if (interviewsFill && interviewsPercentageEl) {
+            interviewsFill.style.width = `${interviewsPercentage}%`;
+            interviewsPercentageEl.textContent = `${interviewsPercentage}%`;
+        }
+        
+        // Update timeline
+        const timelineContainer = progressTracker.querySelector('.timeline-container');
+        if (timelineContainer && careerPlan.timeline) {
+            timelineContainer.innerHTML = '';
+            
+            // Add timeline items
+            careerPlan.timeline.forEach((milestone, index) => {
+                const timelineItem = document.createElement('div');
+                timelineItem.className = 'timeline-item';
+                if (index === 0) timelineItem.classList.add('active');
+                
+                const itemHTML = `
+                    <div class="timeline-point"></div>
+                    <div class="timeline-content">
+                        <h4>${milestone.title}</h4>
+                        <p>${milestone.date}</p>
+                        <p>${milestone.description}</p>
+                    </div>
+                `;
+                
+                timelineItem.innerHTML = itemHTML;
+                timelineContainer.appendChild(timelineItem);
+            });
+        }
+    }
+    
+    /**
+     * Gets or creates an OpenAI API key
+     * In a production environment, this would be handled securely on the backend
+     */
+    function getOpenAIKey() {
+        // In a real app, you would never expose the API key in the frontend
+        // This is just for demo purposes
+        return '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';
+    }
+    
+    /**
+     * Returns mock career plan data for testing/development
+     */
+    function getMockCareerPlanData() {
+        return {
+            "summary": {
+                "title": "Full Stack Developer to Senior Engineer Journey",
+                "text": "Your path from junior full stack developer to senior engineer focuses on deepening technical expertise while developing leadership skills over the next 3 years."
+            },
+            "shortTermGoals": [
+                "Complete an advanced React course to master hooks and context API",
+                "Build a full-stack application with React, Node.js, and MongoDB",
+                "Contribute to at least one open-source project on GitHub",
+                "Improve testing skills with Jest and Cypress",
+                "Learn Docker basics for containerization"
+            ],
+            "midTermGoals": [
+                "Gain experience with cloud services (AWS or Azure)",
+                "Lead a small feature development with 2-3 team members",
+                "Obtain a relevant certification (AWS Developer or similar)",
+                "Develop mentoring skills by helping junior developers",
+                "Build a portfolio of 3+ significant projects"
+            ],
+            "longTermGoals": [
+                "Move into a senior developer role with architectural responsibilities",
+                "Lead development of a major product feature or small product",
+                "Develop expertise in system design and scalability",
+                "Establish yourself as a subject matter expert in your tech stack",
+                "Present at a technical conference or create technical content"
+            ],
+            "skillsGap": {
+                "currentSkills": ["JavaScript", "React Basics", "HTML/CSS", "Node.js Basics", "SQL"],
+                "neededSkills": ["Advanced React", "System Architecture", "Testing", "Cloud Services", "CI/CD", "Team Leadership"],
+                "recommendations": [
+                    "Focus on testing methodologies first as this improves code quality immediately",
+                    "Learn cloud services through hands-on projects rather than just courses",
+                    "Practice leadership by volunteering to lead smaller initiatives",
+                    "Join communities related to your tech stack for networking and learning"
+                ]
+            },
+            "actionItems": [
+                {
+                    "title": "Register for Advanced React Course",
+                    "description": "Find and enroll in a comprehensive React course that covers hooks, context API, and advanced patterns",
+                    "timeframe": "1 week",
+                    "priority": "high"
+                },
+                {
+                    "title": "Set Up GitHub Profile for Open Source",
+                    "description": "Update GitHub profile and find 3-5 potential projects to contribute to",
+                    "timeframe": "2 weeks",
+                    "priority": "medium"
+                },
+                {
+                    "title": "Create Learning Schedule",
+                    "description": "Develop a weekly schedule allocating time for courses, projects, and practice",
+                    "timeframe": "3 days",
+                    "priority": "high"
+                },
+                {
+                    "title": "Begin Docker Tutorial",
+                    "description": "Complete the official Docker getting started guide",
+                    "timeframe": "1 week",
+                    "priority": "medium"
+                }
+            ],
+            "resources": [
+                {
+                    "title": "Epic React by Kent C. Dodds",
+                    "type": "course",
+                    "url": "https://epicreact.dev/",
+                    "description": "Comprehensive React training from fundamentals to advanced patterns"
+                },
+                {
+                    "title": "Docker and Kubernetes: The Complete Guide",
+                    "type": "course",
+                    "url": "https://www.udemy.com/course/docker-and-kubernetes-the-complete-guide/",
+                    "description": "Learn containerization and orchestration fundamentals"
+                },
+                {
+                    "title": "System Design Interview",
+                    "type": "book",
+                    "url": "https://www.amazon.com/System-Design-Interview-insiders-Second/dp/B08CMF2CQF",
+                    "description": "Essential reading for advancing to senior roles"
+                },
+                {
+                    "title": "Frontend Masters",
+                    "type": "website",
+                    "url": "https://frontendmasters.com/",
+                    "description": "In-depth courses on advanced frontend topics"
+                }
+            ],
+            "timeline": [
+                {
+                    "title": "Complete Advanced React Training",
+                    "date": "3 months",
+                    "description": "Finish course and build sample application"
+                },
+                {
+                    "title": "First Open Source Contribution",
+                    "date": "4 months",
+                    "description": "Successfully merge first pull request to an open project"
+                },
+                {
+                    "title": "Full Stack Project Completion",
+                    "date": "6 months",
+                    "description": "Launch personal project demonstrating full stack skills"
+                },
+                {
+                    "title": "Cloud Certification",
+                    "date": "12 months",
+                    "description": "Obtain AWS Developer Associate or equivalent certification"
+                },
+                {
+                    "title": "Team Lead Experience",
+                    "date": "18 months",
+                    "description": "Successfully lead development of a significant feature"
+                },
+                {
+                    "title": "Senior Developer Transition",
+                    "date": "24-36 months",
+                    "description": "Move into a senior role with expanded responsibilities"
+                }
+            ],
+            "deadlines": [
+                {
+                    "date": "2023-11-15",
+                    "title": "React Course Completion",
+                    "type": "course",
+                    "description": "Finish Advanced React course and all exercises"
+                },
+                {
+                    "date": "2023-12-10",
+                    "title": "Portfolio Website Update",
+                    "type": "project",
+                    "description": "Refresh personal site with new projects and skills"
+                },
+                {
+                    "date": "2024-01-31",
+                    "title": "Full Stack Application MVP",
+                    "type": "project",
+                    "description": "Complete minimum viable product of personal app"
+                },
+                {
+                    "date": "2024-03-15",
+                    "title": "Technical Resume Update",
+                    "type": "document",
+                    "description": "Update resume with new skills and projects"
+                },
+                {
+                    "date": "2024-05-30",
+                    "title": "Cloud Certification Study Completion",
+                    "type": "certification",
+                    "description": "Complete study materials for AWS cert"
+                },
+                {
+                    "date": "2024-07-15",
+                    "title": "Cloud Certification Exam",
+                    "type": "certification",
+                    "description": "Take and pass the certification exam"
+                }
+            ]
+        };
     }
 }); 
