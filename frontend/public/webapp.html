@@ -482,16 +482,7 @@
                                 </button>
                             </div>
                         </div>
-                        <div class="planner-tabs">
-                            <div class="planner-tab active">
-                                <i class="fas fa-calendar-alt"></i>
-                                <span>Planner</span>
-                            </div>
-                            <div class="planner-tab">
-                                <i class="fas fa-star"></i>
-                                <span>Shortlisted Colleges</span>
-                            </div>
-                        </div>
+                        
                         <div class="planner-content">
                             <div class="plan-empty-state" id="planEmptyState">
                                 <div class="plan-progress-card">
@@ -502,52 +493,7 @@
                                     </button>
                                 </div>
                             </div>
-                            <!-- Career Progress Tracker Component -->
-                            <div class="career-progress-tracker" id="careerProgressTracker">
-                                <h2>Career Progress Tracker</h2>
-                                <!-- Overall Job Search Progress -->
-                                <div class="overall-progress">
-                                    <div class="overall-progress-label">
-                                        <span>Overall Job Search Progress</span>
-                                        <span class="progress-percentage">33%</span>
-                                    </div>
-                                    <div class="progress-bar-container">
-                                        <div class="progress-bar-fill" style="width: 33%;"></div>
-                                    </div>
-                                    <div class="progress-status">IN PROGRESS</div>
-                                </div>
-                                <!-- Category Progress Bars -->
-                                <div class="category-progress">
-                                    <div class="category-item">
-                                        <span class="category-label">Resume & Profile</span>
-                                        <div class="category-progress-bar">
-                                            <div class="category-progress-fill resume-fill" style="width: 75%;"></div>
-                                        </div>
-                                        <span class="category-percentage resume-percentage">75%</span>
-                                    </div>
-                                    <div class="category-item">
-                                        <span class="category-label">Applications</span>
-                                        <div class="category-progress-bar">
-                                            <div class="category-progress-fill applications-fill" style="width: 40%;"></div>
-                                        </div>
-                                        <span class="category-percentage applications-percentage">40%</span>
-                                    </div>
-                                    <div class="category-item">
-                                        <span class="category-label">Interviews</span>
-                                        <div class="category-progress-bar">
-                                            <div class="category-progress-fill interviews-fill" style="width: 25%;"></div>
-                                        </div>
-                                        <span class="category-percentage interviews-percentage">25%</span>
-                                    </div>
-                                </div>
-                                <!-- Hatching Process Timeline -->
-                                <div class="hatching-process">
-                                    <h3>Hatching Process Timeline</h3>
-                                    <div class="timeline-container">
-                                        <!-- Timeline items will be populated by JavaScript -->
-                                    </div>
-                                </div>
-                            </div>
+                            
                             <!-- Career Plan Generation Form -->
                             <div class="plan-generator-form" id="planGeneratorForm" style="display: none;">
                                 <div class="form-header">
@@ -593,6 +539,53 @@
                                         <button type="button" class="btn btn-primary" id="createPlanBtn">
                                         <i class="fas fa-magic"></i> Create My Plan
                                         </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Career Progress Tracker Component -->
+                            <div class="career-progress-tracker" id="careerProgressTracker">
+                                <h2>Career Progress Tracker</h2>
+                                <!-- Overall Job Search Progress -->
+                                <div class="overall-progress">
+                                    <div class="overall-progress-label">
+                                        <span>Overall Job Search Progress</span>
+                                        <span class="progress-percentage">33%</span>
+                                    </div>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar-fill" style="width: 33%;"></div>
+                                    </div>
+                                    <div class="progress-status">IN PROGRESS</div>
+                                </div>
+                                <!-- Category Progress Bars -->
+                                <div class="category-progress">
+                                    <div class="category-item">
+                                        <span class="category-label">Resume & Profile</span>
+                                        <div class="category-progress-bar">
+                                            <div class="category-progress-fill resume-fill" style="width: 75%;"></div>
+                                        </div>
+                                        <span class="category-percentage resume-percentage">75%</span>
+                                    </div>
+                                    <div class="category-item">
+                                        <span class="category-label">Applications</span>
+                                        <div class="category-progress-bar">
+                                            <div class="category-progress-fill applications-fill" style="width: 40%;"></div>
+                                        </div>
+                                        <span class="category-percentage applications-percentage">40%</span>
+                                    </div>
+                                    <div class="category-item">
+                                        <span class="category-label">Interviews</span>
+                                        <div class="category-progress-bar">
+                                            <div class="category-progress-fill interviews-fill" style="width: 25%;"></div>
+                                        </div>
+                                        <span class="category-percentage interviews-percentage">25%</span>
+                                    </div>
+                                </div>
+                                <!-- Hatching Process Timeline -->
+                                <div class="hatching-process">
+                                    <h3>Hatching Process Timeline</h3>
+                                    <div class="timeline-container">
+                                        <!-- Timeline items will be populated by JavaScript -->
                                     </div>
                                 </div>
                             </div>
@@ -675,6 +668,18 @@
                                 <h3>Mapping Your Career Adventure...</h3>
                                 <p>Our AI is analyzing your profile and creating a personalized plan</p>
                             </div>
+
+                            <div class="planner-tabs">
+                                <div class="planner-tab active">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>Planner</span>
+                                </div>
+                                <div class="planner-tab">
+                                    <i class="fas fa-star"></i>
+                                    <span>Shortlisted Colleges</span>
+                                </div>
+                            </div>
+                            
                             <!-- Career Plan Display -->
                             <div class="career-plan-container" id="careerPlanContainer" style="display: none;">
                                 <div class="plan-header">
