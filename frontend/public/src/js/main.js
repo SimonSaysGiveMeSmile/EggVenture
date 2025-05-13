@@ -148,6 +148,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 // Update URL hash for direct linking
                 window.location.hash = targetTabId;
+                
+                // Scroll to top to ensure content isn't hidden behind the nav bar
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'instant'
+                });
             }
         });
     });
@@ -161,6 +167,12 @@ document.addEventListener('DOMContentLoaded', function() {
             hashLink.click();
         }
     }
+    
+    // Always scroll to top when page loads to ensure content isn't hidden
+    window.scrollTo({
+        top: 0,
+        behavior: 'instant'
+    });
 });
 
 // Preload all important images to ensure they display properly

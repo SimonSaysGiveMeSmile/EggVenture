@@ -199,21 +199,20 @@
         <div class="container header-container">
             <a href="index.html" class="logo">
                 <img src="src/assets/images/LOGO.jpg" alt="JobHatch Logo" style="height:40px; width:auto;">
-                <span>JOBHATCH</span>
+                <span class="logo-text">JOBHATCH</span>
             </a>
             <nav class="main-nav">
                 <ul>
-                    <li><a href="index.html#home">Home</a></li>
-                    <li><a href="index.html#how-it-works">How It Works</a></li>
-                    <li><a href="index.html#about">About</a></li>
-                    <li><a href="index.html#testimonials">Testimonials</a></li>
-                    <li><a href="index.html#download">Download</a></li>
-                    <li><a href="webapp.html" class="app-link">App <i class="fas fa-external-link-alt"></i></a></li>
+                    <li><a href="#home" class="tab-link active" data-tab="home">Home</a></li>
+                    <li><a href="#about" class="tab-link" data-tab="about">About</a></li>
+                    <li><a href="#testimonials" class="tab-link" data-tab="testimonials">Testimonials</a></li>
+                    <li><a href="#download" class="tab-link" data-tab="download">Download</a></li>
+                    <li><a href="webapp.html" class="app-link">Web App<i class="fas fa-external-link-alt"></i></a></li>
                 </ul>
             </nav>
             <div class="auth-buttons">
-                <a href="#" class="btn btn-outline" id="loginBtn">Log in</a>
-                <a href="#" class="btn btn-primary" id="signupBtn">Sign up</a>
+                <a href="#" class="btn login-btn" id="loginBtn">Log in</a>
+                <a href="#" class="btn signup-btn" id="signupBtn">Sign up</a>
             </div>
         </div>
     </header>
@@ -222,12 +221,12 @@
         <section class="phone-section">
             <div class="container">
                 <h1 class="section-title">JobHatch Phone Demo</h1>
-                <p class="section-subtitle">Experience our mobile app interface with this interactive demo</p>
+                <p class="section-subtitle">Experience our mobile app features with this interactive demo</p>
                 
                 <!-- Tab content for Phone Demo -->
                 <div class="phone-demo-container">
                     <style>
-                        .phone-demo-container { display: flex; justify-content: center; padding: 40px 0; }
+                        .phone-demo-container { display: flex; justify-content: center; padding: 0px 0; }
                         .phone-device { position: relative; width: 320px; height: 650px; }
                         
                         /* iPhone frame design - improved with thinner bezels */
@@ -1223,6 +1222,38 @@
                 
                 // Show the modal
                 qrModal.classList.add('active');
+            }
+
+            // Make navigation links functional
+            const tabLinks = document.querySelectorAll('.tab-link');
+            tabLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Get the target tab ID
+                    const targetTabId = this.getAttribute('data-tab');
+                    
+                    // Redirect to the corresponding page in index.html
+                    window.location.href = `index.html#${targetTabId}`;
+                });
+            });
+
+            // Handle login and signup buttons
+            const loginBtn = document.getElementById('loginBtn');
+            const signupBtn = document.getElementById('signupBtn');
+
+            if (loginBtn) {
+                loginBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    window.location.href = 'index.html#login';
+                });
+            }
+
+            if (signupBtn) {
+                signupBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    window.location.href = 'index.html#signup';
+                });
             }
         });
     </script>
