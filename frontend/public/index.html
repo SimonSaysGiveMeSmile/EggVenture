@@ -21,12 +21,11 @@
         <div class="container header-container">
             <a href="index.html" class="logo">
                 <img src="src/assets/images/LOGO.jpg" alt="JobHatch Logo" style="height:40px; width:auto;">
-                <span>JOBHATCH</span>
+                <span class="logo-text">JOBHATCH</span>
             </a>
             <nav class="main-nav">
                 <ul>
                     <li><a href="#home" class="tab-link active" data-tab="home">Home</a></li>
-                    <li><a href="#how-it-works" class="tab-link" data-tab="how-it-works">How It Works</a></li>
                     <li><a href="#about" class="tab-link" data-tab="about">About</a></li>
                     <li><a href="#testimonials" class="tab-link" data-tab="testimonials">Testimonials</a></li>
                     <li><a href="#download" class="tab-link" data-tab="download">Download</a></li>
@@ -34,8 +33,8 @@
                 </ul>
             </nav>
             <div class="auth-buttons">
-                <a href="#" class="btn btn-outline" id="loginBtn">Log in</a>
-                <a href="#" class="btn btn-primary" id="signupBtn">Sign up</a>
+                <a href="#" class="btn login-btn" id="loginBtn">Log in</a>
+                <a href="#" class="btn signup-btn" id="signupBtn">Sign up</a>
             </div>
         </div>
     </header>
@@ -46,11 +45,14 @@
         <section class="hero">
             <div class="container hero-container">
                 <div class="hero-content">
-                    <h1>Hatch your <span class="accent">career</span>.<br>Together.</h1>
+                    <h1 class="home-slogan">
+                        <span class="slogan-orange">Hatch</span> <span class="slogan-blue">your</span> <span class="slogan-orange">career</span><br>
+                        <span class="slogan-blue">Together</span>
+                    </h1>
                     <p class="hero-subtitle">Level up your career quest! 🐣 Team up, unlock daily wins, and hatch your dream job—no more solo grinding.</p>
                     <div class="hero-buttons">
-                        <a href="webapp.html" class="btn btn-primary" id="getStartedBtn">Get Started</a>
-                        <a href="#how-it-works" class="btn btn-outline tab-link" data-tab="how-it-works">Learn More</a>
+                        <a href="webapp.html" class="btn btn-primary get-started-btn" id="getStartedBtn">Get Started !</a>
+                        <a href="#about" class="btn btn-outline tab-link" data-tab="about">Learn More</a>
                     </div>
                     <div class="users-count">
                         <div class="users-avatars">
@@ -63,7 +65,7 @@
                     </div>
                 </div>
                 <div class="hero-image">
-                    <img src="src/assets/images/chickoffer.png" alt="Career Pet Chick" class="main-image" id="mainChick">
+                    <img src="src/assets/images/homepage-chick-offer.png" alt="Career Pet Chick" class="main-image" id="mainChick">
                     <img src="src/assets/images/chick-hatch.gif" alt="Hatch Animation" class="hatch-anim" id="hatchAnim" style="display:none; position:absolute; left:0; top:0; z-index:10; width:180px;">
                     <div class="feature-bubble resume">
                         <img src="src/assets/images/missions-icon.svg" alt="Document Icon">
@@ -192,76 +194,18 @@
         </section>
 
         <!-- 蓝色路径流程区下方新内容 -->
-        <section class="homepage-bottom" style="max-width:100vw;margin:0 auto 0 auto;padding:0 0 60px 0;background:#181e3a;position:relative;overflow:hidden;">
-          <!-- 顶部弧形分割 -->
-          <div style="position:absolute;top:0;left:0;width:100%;height:80px;z-index:1;overflow:hidden;">
-            <svg width="100%" height="80" viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:80px;"><path d="M0,80 Q720,0 1440,80 L1440,0 L0,0 Z" fill="#fff"/></svg>
-          </div>
-          <!-- 奖杯和What they said -->
-          <div style="display:flex;flex-direction:column;align-items:center;gap:24px;margin-top:0;position:relative;z-index:2;">
-            <img src="src/assets/images/Trophy.png" alt="Trophy" style="width:160px;height:auto;margin-top:32px;">
-            <!-- 星星点缀 -->
-            <div style="display:flex;gap:16px;align-items:center;margin-bottom:0;">
-              <span style="color:#fff;font-size:1.3rem;">★</span>
-              <span style="color:#fff2a8;font-size:1.1rem;">★</span>
-              <span style="color:#fff;font-size:1.3rem;">★</span>
-              <span style="color:#fff2a8;font-size:1.1rem;">★</span>
-              <span style="color:#fff;font-size:1.3rem;">★</span>
+        <section class="homepage-bottom">
+          <div class="homepage-bottom-main">
+            <img src="src/assets/images/Trophy.png" alt="Trophy" class="trophy-img">
+            <div class="stars-row">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
             </div>
-            <h2 style="font-size:1.6rem;font-weight:800;margin:0 0 4px 0;text-align:center;color:#fff;">What They Said</h2>
-            <div style="color:#bfc8e6;font-size:1.02rem;margin-bottom:18px;text-align:center;">Real feedback from users who want a better job search experience.</div>
-            <div style="display:flex;flex-direction:row;justify-content:center;gap:36px;flex-wrap:nowrap;align-items:flex-start;width:100%;max-width:1100px;">
-              <!-- 左侧卡片 -->
-              <div style="background:#fff;border-radius:20px;box-shadow:0 2px 16px #0e1330cc;padding:32px 28px 28px 28px;max-width:320px;min-width:220px;width:270px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;position:relative;">
-                <!-- 引号图片右上角 -->
-                <img src="src/assets/images/quote.png" alt="quote" style="position:absolute;top:18px;right:18px;width:32px;height:auto;">
-                <!-- 五星左上角 -->
-                <span style="background:#f39c12;color:#fff;font-size:0.92rem;font-weight:700;border-radius:8px;padding:2px 12px;position:absolute;top:18px;left:18px;">★★★★★</span>
-                <div style="font-size:1rem;color:#3a4266;margin-bottom:18px;line-height:1.5;margin-top:38px;">One that automatically keeps track of everywhere that I am applying and just automatically does everything for me.</div>
-                <div style="display:flex;align-items:center;gap:10px;">
-                  <img src="src/assets/images/avatar-1.svg" alt="avatar" style="width:32px;height:32px;border-radius:50%;object-fit:cover;">
-                  <div>
-                    <div style="font-weight:700;font-size:0.98rem;color:#181e3a;">Millon Zahino</div>
-                    <div style="font-size:0.93rem;color:#888;">Behavioral Science</div>
-                  </div>
-                </div>
-              </div>
-              <!-- 中间卡片 -->
-              <div style="background:#fff;border-radius:20px;box-shadow:0 2px 16px #0e1330cc;padding:36px 28px 32px 28px;max-width:420px;min-width:260px;width:350px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;position:relative;">
-                <!-- 彩蛋装饰 -->
-                <img src="src/assets/images/Egg.png" alt="Eggs" style="width:60px;height:auto;position:absolute;top:-32px;left:50%;transform:translateX(-50%);z-index:2;">
-                <!-- 引号图片右上角 -->
-                <img src="src/assets/images/quote.png" alt="quote" style="position:absolute;top:18px;right:18px;width:32px;height:auto;">
-                <!-- 五星左上角 -->
-                <span style="background:#f39c12;color:#fff;font-size:0.92rem;font-weight:700;border-radius:8px;padding:2px 12px;position:absolute;top:18px;left:18px;">★★★★★</span>
-                <div style="font-size:1.08rem;color:#3a4266;margin-bottom:18px;line-height:1.5;text-align:center;margin-top:38px;">A dream job-seeking product would prioritize accurate, efficient, and supportive features that make the isolating process feel less overwhelming.</div>
-                <div style="display:flex;align-items:center;gap:10px;">
-                  <img src="src/assets/images/avatar-2.svg" alt="avatar" style="width:32px;height:32px;border-radius:50%;object-fit:cover;">
-                  <div>
-                    <div style="font-weight:700;font-size:0.98rem;color:#181e3a;">Millon Zahino</div>
-                    <div style="font-size:0.93rem;color:#888;">Behavioral Science</div>
-                  </div>
-                </div>
-              </div>
-              <!-- 右侧卡片 -->
-              <div style="background:#fff;border-radius:20px;box-shadow:0 2px 16px #0e1330cc;padding:32px 28px 28px 28px;max-width:320px;min-width:220px;width:270px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;position:relative;">
-                <!-- 引号图片右上角 -->
-                <img src="src/assets/images/quote.png" alt="quote" style="position:absolute;top:18px;right:18px;width:32px;height:auto;">
-                <!-- 五星左上角 -->
-                <span style="background:#f39c12;color:#fff;font-size:0.92rem;font-weight:700;border-radius:8px;padding:2px 12px;position:absolute;top:18px;left:18px;">★★★★★</span>
-                <div style="font-size:1rem;color:#3a4266;margin-bottom:18px;line-height:1.5;margin-top:38px;">Great idea, job market now is terrible and there are tons of people who would invest in themselves for something like this!</div>
-                <div style="display:flex;align-items:center;gap:10px;">
-                  <img src="src/assets/images/avatar-3.svg" alt="avatar" style="width:32px;height:32px;border-radius:50%;object-fit:cover;">
-                  <div>
-                    <div style="font-weight:700;font-size:0.98rem;color:#181e3a;">Millon Zahino</div>
-                    <div style="font-size:0.93rem;color:#888;">Behavioral Science</div>
-                  </div>
-                </div>
-              </div>
+            <h2 class="what-they-said-title">What They Said</h2>
+            <div class="what-they-said-desc">Real feedback from users who want a better job search experience.</div>
+            <div class="testimonial-cards-row">
+              <!-- 留言卡片 ... -->
             </div>
           </div>
-         
-    
         </section>
     </div>
 
@@ -271,7 +215,7 @@
         <section class="about-hero">
             <div class="container">
                 <h1 class="section-title">About JobHatch</h1>
-                <p class="hero-description">We're on a mission to transform the job search experience from a source of anxiety to a journey of growth and achievement.</p>
+                <p class="hero-description">JobHatch is the next-gen job hunt accelerator—a gamified, AI-powered platform that teaches in-demand skills, automates job applications, and connects users to AI-integrated roles.</p>
             </div>
         </section>
 
@@ -284,8 +228,11 @@
                     </div>
                     <div class="story-text">
                         <h2>A Platform Born from Real Struggles</h2>
-                        <p>JobHatch was founded to address the emotional challenges and lack of clear direction that many job seekers face. We observed that job hunting often leads to isolation, anxiety, and uncertainty - especially for early career professionals.</p>
-                        <p>Our founders, who experienced these challenges firsthand during their own career journeys, decided to create a supportive ecosystem that combines gamification, community support, and structured guidance to make job searching more engaging and effective.</p>
+                        <p>Think Duolingo meets LinkedIn: we teach AI-relevant skills, then help users apply and get hired into AI-integrated roles.
+                          Starting with Gen Z, users build skills through daily tasks, AI coaching, and peer support — while our backend agent automates job applications and streamlines their workflow.
+                          Unlike traditional platforms that only show listings, JobHatch delivers end-to-end career support: teaching in-demand skills and connecting users to curated opportunities.
+                          With LLMs now able to teach and automate complex tasks, this is the moment to scale a platform that helps users to learn, grow, and get hired — all in one place.
+                          </p>
                     </div>
                 </div>
             </div>
@@ -375,169 +322,7 @@
                 
                 <div class="cta-buttons">
                     <a href="webapp.html" class="btn btn-primary" id="aboutGetStarted">Get Started</a>
-                    <a href="#how-it-works" class="btn btn-outline tab-link" data-tab="how-it-works">Learn More</a>
-                </div>
-            </div>
-        </section>
-    </div>
-
-    <!-- Tab Content - How It Works -->
-    <div class="tab-content" id="how-it-works">
-        <!-- S-shaped Roadmap Start -->
-        <div class="sroadmap">
-          <div class="sroadmap-step sroadmap-step-1 left">
-            <button class="sroadmap-circle start-circle">
-              <div class="start-bubble">Start</div>
-              <svg class="start-star" width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M19 4L23.09 14.26L34 15.27L25.5 22.97L27.82 34L19 28.27L10.18 34L12.5 22.97L4 15.27L14.91 14.26L19 4Z" fill="#fff"/>
-              </svg>
-            </button>
-            <div class="sroadmap-label">
-              Design Your Career Plan
-              <div class="sroadmap-tooltip">
-                🎯 Get a roadmap that actually works.<br>
-                📝 Upload your resume or take a quick quiz<br>
-                🧠 Let AI recommend best-fit roles & career paths<br>
-                💰 See estimated salary ranges and job demand<br>
-                📍 Define your long-term goals with clarity<br>
-                ✨ Unlock your career map. Hatch your first mystery pet.
-              </div>
-            </div>
-          </div>
-          <div class="sroadmap-step sroadmap-step-2 right">
-            <div class="sroadmap-label">
-              Set Up Your Daily Goals
-              <div class="sroadmap-tooltip">
-                📅 Stay consistent. Let AI guide your pace.<br>
-                🔋 Choose your intensity: Light, Focused, Sprint<br>
-                📆 Auto-generate daily missions based on your time<br>
-                🔔 Sync tasks with your calendar<br>
-                ✅ Check off tasks, earn rewards, stay on track<br>
-                ✨ Open your Mission Board. Watch your progress bar grow.
-              </div>
-            </div>
-            <button class="sroadmap-circle"><span class="sroadmap-icon">&#11088;</span></button>
-          </div>
-          <div class="sroadmap-step sroadmap-step-3 left">
-            <button class="sroadmap-circle"><span class="sroadmap-icon">&#128187;</span></button>
-            <div class="sroadmap-label">
-              Use AI to Apply & Track Jobs
-              <div class="sroadmap-tooltip">
-                📤 Let AI help you apply faster — and smarter.<br>
-                🎯 Auto-match to top job listings<br>
-                ✍️ One-click resume & cover letter optimization<br>
-                📊 Track status & get offer predictions<br>
-                🎤 Mock interviews with instant AI feedback<br>
-                🧑‍💻 Code reviews & skill diagnostics for tech roles<br>
-                ✨ Unlock the Job Radar. Boost your Efficiency Score. Make every application count.
-              </div>
-            </div>
-          </div>
-          <div class="sroadmap-step sroadmap-step-4 right">
-            <div class="sroadmap-label">
-              Find Your Job Seeking Buddy & Mentor
-              <div class="sroadmap-tooltip">
-                🤝 You don't have to job hunt alone.<br>
-                🧑‍🤝‍🧑 Match with job buddies or verified mentors<br>
-                🧠 AI analyzes your background to recommend partners with similar goals and experiences<br>
-                ☕ Schedule coffee chats or peer resume reviews<br>
-                📈 Build trust scores through collaboration<br>
-                🔁 Switch roles: Be a mentee today, mentor tomorrow<br>
-                ✨ Grow together. Unlock co-op buddy missions.
-              </div>
-            </div>
-            <button class="sroadmap-circle"><span class="sroadmap-icon">&#128101;</span></button>
-          </div>
-          <div class="sroadmap-step sroadmap-step-5 left">
-            <button class="sroadmap-circle"><span class="sroadmap-icon">&#128170;</span></button>
-            <div class="sroadmap-label">
-              Enhance Your Skills
-              <div class="sroadmap-tooltip">
-                🧠 Level up your skills with AI coaching.<br>
-                📉 Identify your resume's skill gaps<br>
-                🎯 Get AI-powered course & project recommendations<br>
-                🧪 Practice mock interviews for targeted roles<br>
-                🏅 Earn badges as your skill bar levels up<br>
-                ✨ Upgrade your power bar. Collect skill cards.
-              </div>
-            </div>
-          </div>
-          <div class="sroadmap-step sroadmap-step-6 right">
-            <div class="sroadmap-label">
-              Get Your Offer
-              <div class="sroadmap-tooltip">
-                🏆 You did it！ Now let the world know.<br>
-                📥 Track your offers and interview progress<br>
-                🌍 Share your success with the JobHatch community<br>
-                🧭 Get AI advice for what's next: negotiate, switch, or grow<br>
-                🔁 Switch to mentor mode and guide the next generation<br>
-                🎉 Celebrate with your team, mentor, and buddy<br>
-                ✨ Your astronaut levels up. Your planet evolves.
-              </div>
-            </div>
-            <button class="sroadmap-circle"><span class="sroadmap-icon">&#127942;</span></button>
-          </div>
-        </div>
-        <!-- S-shaped Roadmap End -->
-
-        <!-- How It Works Section -->
-        <section class="how-it-works">
-            <div class="container">
-                <h2 class="section-title">How <span class="accent">JobHatch</span> Works</h2>
-                <p class="section-subtitle">A quick, fun look at what makes us tick—no long reads, we promise.</p>
-                
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon ai">
-                            <img src="src/assets/images/ai-icon.svg" alt="AI Icon">
-                        </div>
-                        <h3>AI Career Coach</h3>
-                        <h4>Your Personal Job-Hunting GPS</h4>
-                        <p>Tired of wondering what to do or how to prepare? Our AI-powered coach helps you plan your career path, tackle daily missions, and prep for interviews—smartly and systematically.</p>
-                        <div class="feature-tags">
-                            <span class="tag"><i class="fas fa-bullseye"></i> Perfect for: recent grads, career switchers</span>
-                            <span class="tag"><i class="fas fa-key"></i> Core strengths: intelligent, personalized guidance</span>
-                        </div>
-                    </div>
-                    
-                    <div class="feature-card">
-                        <div class="feature-icon missions">
-                            <img src="src/assets/images/mission-icon.svg" alt="Mission Icon">
-                        </div>
-                        <h3>Gamified Job Search</h3>
-                        <h4>Because job hunting shouldn't be boring</h4>
-                        <p>We turn job hunting into a game—literally. With check-ins, progress bars, leaderboards, and unlockable missions, you'll stay motivated and have fun along the way.</p>
-                        <div class="feature-tags">
-                            <span class="tag"><i class="fas fa-bolt"></i> Great fit for: Gen Z and motivation seekers</span>
-                            <span class="tag"><i class="fas fa-key"></i> Buzzwords: engagement, motivation, achievement</span>
-                        </div>
-                    </div>
-                    
-                    <div class="feature-card">
-                        <div class="feature-icon buddy">
-                            <img src="src/assets/images/buddy-icon.svg" alt="Buddy System Icon">
-                        </div>
-                        <h3>Community & Support Hub</h3>
-                        <h4>No one should job hunt alone</h4>
-                        <p>Find a buddy. Get a mentor. Share the journey. Our platform creates a feedback loop of mutual support and growth—because job hunting is better together.</p>
-                        <div class="feature-tags">
-                            <span class="tag"><i class="fas fa-handshake"></i> Highlights: accountability partners, mentorship</span>
-                            <span class="tag"><i class="fas fa-heart"></i> Features: emotional check-ins, safe space</span>
-                        </div>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="feature-icon smart">
-                            <img src="src/assets/images/smart-icon.svg" alt="Smart Icon">
-                        </div>
-                        <h3>Auto-Applier + Smart Matching</h3>
-                        <h4>Work smarter, not harder</h4>
-                        <p>Save time with one-click applications and AI-driven job matching. While this isn't what makes us unique, it's a solid tool to boost efficiency.</p>
-                        <div class="feature-tags">
-                            <span class="tag"><i class="fas fa-tools"></i> Tools included: smart filters, AI-fit scores</span>
-                            <span class="tag"><i class="fas fa-rocket"></i> Feature: turbocharged applying</span>
-                        </div>
-                    </div>
+                    <a href="#about" class="btn btn-outline tab-link" data-tab="about">Learn More</a>
                 </div>
             </div>
         </section>
@@ -952,6 +737,12 @@
         color: #4fc3f7;
         text-decoration: none;
     }
+    .testimonial-content p.quote,
+    .testimonial-content .quote,
+    .homepage-bottom .quote,
+    .homepage-bottom [style*='font-size:1rem;'][style*='color:#3a4266;'] {
+      text-align: justify !important;
+    }
     </style>
 
     <!-- 新全屏Onboarding页面 -->
@@ -1156,35 +947,33 @@
     </script>
 
     <!-- 留言区下方footer新设计 -->
-    <section class="homepage-footer" style="background:#cbeaff;position:relative;padding:60px 0 30px 0;margin-top:-2px;">
-      <!-- 顶部波浪分割 -->
-      <div style="position:absolute;top:0;left:0;width:100%;height:60px;z-index:1;overflow:hidden;">
-        <svg width="100%" height="60" viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:60px;"><path d="M0,60 Q720,0 1440,60 L1440,0 L0,0 Z" fill="#181e3a"/></svg>
-      </div>
-      <div style="position:relative;z-index:2;max-width:1100px;margin:0 auto;display:flex;flex-direction:column;align-items:center;">
-        <!-- LOGO和品牌 -->
-        <img src="src/assets/images/LOGO.jpg" alt="JobHatch Logo" style="width:70px;height:70px;border-radius:16px;box-shadow:0 2px 12px #b0cbe6;margin-bottom:10px;">
-        <div style="font-family:'Baloo 2','Nunito',Arial,sans-serif;font-size:2rem;font-weight:900;letter-spacing:0.12em;color:#32336e;margin-bottom:30px;">JOBHATCH</div>
-        <!-- 主体内容 -->
-        <div style="display:flex;flex-direction:row;justify-content:center;align-items:flex-start;width:100%;gap:60px;margin-bottom:36px;">
-          <!-- Quick Link -->
+    <section class="homepage-footer">
+      <div class="footer-main-row">
+        <img src="src/assets/images/LOGO.jpg" alt="JobHatch Logo" class="footer-logo-img">
+        <div class="footer-brand-title logo-text">JOBHATCH</div>
+        <div class="footer-links-row">
+          <!-- Quick Links -->
           <div style="min-width:140px;text-align:left;">
-            <div style="font-weight:700;color:#32336e;font-size:1.13rem;margin-bottom:12px;">Quick Link</div>
+            <div style="font-weight:700;color:#32336e;font-size:1.13rem;margin-bottom:12px;">🧭 Quick Links</div>
             <ul style="list-style:none;padding:0;margin:0;line-height:2;">
-              <li><a href="#" style="color:#3a4266;text-decoration:none;">Learn ipsum</a></li>
-              <li><a href="#" style="color:#3a4266;text-decoration:none;">Learn ipsum</a></li>
-              <li><a href="#" style="color:#3a4266;text-decoration:none;">Learn ipsum</a></li>
-              <li><a href="#" style="color:#3a4266;text-decoration:none;">Learn ipsum</a></li>
-              <li><a href="#" style="color:#3a4266;text-decoration:none;">Learn ipsum</a></li>
+              <li><a href="webapp.html" style="color:#3a4266;text-decoration:none;">Web App</a></li>
+              <li><a href="#download" class="tab-link" data-tab="download" style="color:#3a4266;text-decoration:none;">Download Mobile App</a></li>
             </ul>
           </div>
-          <!-- Resources -->
+          <!-- Community -->
           <div style="min-width:180px;text-align:left;">
-            <div style="font-weight:700;color:#32336e;font-size:1.13rem;margin-bottom:12px;">Resources</div>
+            <div style="font-weight:700;color:#32336e;font-size:1.13rem;margin-bottom:12px;">👥 Community</div>
             <ul style="list-style:none;padding:0;margin:0;line-height:2;">
-              <li><a href="#" style="color:#3a4266;text-decoration:none;">Privacy Policy</a></li>
-              <li><a href="#" style="color:#3a4266;text-decoration:none;">Terms or Conditions of Use</a></li>
-              <li><a href="#" style="color:#3a4266;text-decoration:none;">Cookie Advertising Policy</a></li>
+              <li><a href="#" style="color:#3a4266;text-decoration:none;">Ambassador Program</a></li>
+              <li><a href="#" style="color:#3a4266;text-decoration:none;">Refer a Friend</a></li>
+            </ul>
+          </div>
+          <!-- Company -->
+          <div style="min-width:180px;text-align:left;">
+            <div style="font-weight:700;color:#32336e;font-size:1.13rem;margin-bottom:12px;">🏢 Company</div>
+            <ul style="list-style:none;padding:0;margin:0;line-height:2;">
+              <li><a href="#about" style="color:#3a4266;text-decoration:none;">About Us</a></li>
+              <li><a href="#" style="color:#3a4266;text-decoration:none;">Join Us</a></li>
             </ul>
           </div>
           <!-- 社交蛋图标 -->
@@ -1196,24 +985,17 @@
             </div>
           </div>
         </div>
-        <!-- 邮箱订阅 -->
-        <div style="margin-bottom:32px;width:100%;max-width:420px;">
-          <div style="font-weight:700;color:#32336e;font-size:1.18rem;text-align:center;margin-bottom:10px;">Learn More or Contribute?</div>
-          <form style="display:flex;flex-direction:row;gap:0;width:100%;">
-            <input type="email" placeholder="Enter your Email" style="flex:1;padding:12px 16px;border-radius:24px 0 0 24px;border:none;font-size:1rem;outline:none;">
-            <button type="submit" style="background:#f39c12;color:#fff;font-weight:700;font-size:1rem;padding:0 28px;border:none;border-radius:0 24px 24px 0;cursor:pointer;">Contact Us</button>
-          </form>
-        </div>
-        <!-- 星星点缀 -->
-        <div style="display:flex;gap:8px;align-items:center;justify-content:center;margin-bottom:18px;">
-          <span style="color:#7db6e8;font-size:1.5rem;">★</span>
-          <span style="color:#32336e;font-size:2.1rem;">★</span>
-          <span style="color:#7db6e8;font-size:1.5rem;">★</span>
+        <form class="footer-contact-form">
+          <input type="email" placeholder="Enter your Email">
+          <button type="submit">Contact Us</button>
+        </form>
+        <div class="footer-stars-row">
+          <span>★</span><span>★</span><span>★</span>
         </div>
         <div class="footer-bottom">
           <p>Designed with <i class="fas fa-heart"></i> by the JobHatch Team</p>
-          <p>&copy; 2025 JobHatch. All rights reserved.</p>
-      </div>
+          <p>Copyright &copy; 2025 L3 INNO INC</p>
+        </div>
       </div>
     </section>
 </body>
