@@ -2,13 +2,12 @@
   "version": 2,
   "buildCommand": "cd frontend && npm install && CI=false npm run build",
   "outputDirectory": "frontend/build",
-  "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/proxy.js" },
-    { "source": "/webapp.html", "destination": "/webapp.html" },
-    { "source": "/phone.html", "destination": "/phone.html" },
-    { "source": "/profile.html", "destination": "/profile.html" },
-    { "source": "/test-api.html", "destination": "/test-api.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "destination": "https://egg-venture.vercel.app/:1",
+      "permanent": true
+    }
   ],
   "env": {
     "CI": "false"
