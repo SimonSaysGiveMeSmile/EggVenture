@@ -1821,30 +1821,56 @@ p {
 }
 
 /* Homepage Bottom Section */
+/* SVG Curve for homepage-bottom top */
+.homepage-bottom-top-curve {
+    width: 100%;
+    line-height: 0;
+    margin-bottom: -1px;
+    /* IMPORTANT: This helps merge the SVG with the section below */
+    position: relative;
+    z-index: 1;
+    /* Or #FFFFFF if you want pure white. This is the color that will appear ABOVE the dark blue curve */
+}
+
+.homepage-bottom-top-curve svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* Or fixed height like 100px or 150px */
+}
+
+/* Homepage Bottom Section */
 .homepage-bottom {
-  width: 100vw;
-  margin: 0;
-  padding: 0 0 60px 0;
-  background: linear-gradient(180deg,#181e3a 80%,#cbeaff 100%);
-  position: relative;
+    width: 100vw;
+    margin: 0;
+    padding: 0 0 60px 0;
+    background: #181e3a;
+    /* This is the main background for the section below the curve */
+    position: relative;
+    /* z-index: 0; /* Keep this lower than homepage-bottom-top-curve if needed */
 }
+
 .homepage-bottom-main {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  margin-top: 0;
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 1100px;
-  margin-left: auto;
-  margin-right: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    /* No padding-top needed here as the curve div handles the space */
 }
+
 .trophy-img {
-  width: 250px;
-  height: auto;
-  margin-top: -100px;
+    width: 250px;
+    /* Or your desired size */
+    height: auto;
+    margin-top: 60px;
+    /* Adjust to position the trophy correctly below the curve */
+    /* This value depends on the height of your SVG curve */
 }
 .stars-row {
   display: flex;
