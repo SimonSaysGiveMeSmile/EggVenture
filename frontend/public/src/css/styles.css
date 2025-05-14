@@ -34,7 +34,7 @@ body {
     font-size: 16px;
     line-height: 1.6;
     color: var(--text-color);
-    background: #EAFBFF;
+    /* background: #EAFBFF; */
     min-height: 100vh;
 }
 
@@ -215,6 +215,53 @@ p {
     position: relative;
     overflow: hidden;
     background: #EAFBFF;
+}
+
+.hero {
+    position: relative;
+    background-color: #f7faff;
+    /* Assuming a light background color */
+    padding-bottom: 80px;
+    /* Adjust as needed to accommodate the curve */
+    overflow: hidden;
+    /* To contain the curve */
+}
+
+.hero-container {
+    /* Your existing container styles */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hero-content {
+    flex: 1;
+    padding-right: 40px;
+}
+
+.hero-image {
+    flex: 1;
+    position: relative;
+}
+
+/* Existing styles for hero content and image elements */
+
+.hero-bottom-curve {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+    /* Ensure it's above the background */
+}
+
+.hero-bottom-curve svg {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .hero::before {
