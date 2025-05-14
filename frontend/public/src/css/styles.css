@@ -1827,7 +1827,6 @@ p {
   padding: 0 0 60px 0;
   background: linear-gradient(180deg,#181e3a 80%,#cbeaff 100%);
   position: relative;
-  overflow: hidden;
 }
 .homepage-bottom-main {
   display: flex;
@@ -1843,9 +1842,9 @@ p {
   margin-right: auto;
 }
 .trophy-img {
-  width: 160px;
+  width: 250px;
   height: auto;
-  margin-top: 32px;
+  margin-top: -100px;
 }
 .stars-row {
   display: flex;
