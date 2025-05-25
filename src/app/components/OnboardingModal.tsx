@@ -8,17 +8,9 @@ interface OnboardingModalProps {
 
 export default function OnboardingModal({ onClose }: OnboardingModalProps) {
   const [currentStep, setCurrentStep] = useState(1);
-  const [responses, setResponses] = useState({
-    role: '',
-    status: '',
-    clarity: '',
-    urgency: ''
-  });
   const [showResumeUpload, setShowResumeUpload] = useState(false);
 
   const handleStepAnswer = (key: string, value: string) => {
-    setResponses(prev => ({ ...prev, [key]: value }));
-    
     if (key === 'clarity' && value === 'notSure') {
       setShowResumeUpload(true);
     } else if (currentStep < 4) {
@@ -80,14 +72,14 @@ export default function OnboardingModal({ onClose }: OnboardingModalProps) {
                   className="w-full p-4 text-left border-2 border-gray-200 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all"
                 >
                   <span className="text-2xl mr-3">👩‍💼</span>
-                  I'm looking for a job
+                  I&apos;m looking for a job
                 </button>
                 <button
                   onClick={() => handleStepAnswer('role', 'mentor')}
                   className="w-full p-4 text-left border-2 border-gray-200 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all"
                 >
                   <span className="text-2xl mr-3">🌟</span>
-                  I'd like to mentor or support others
+                  I&apos;d like to mentor or support others
                 </button>
                 <button
                   onClick={() => handleStepAnswer('role', 'both')}
@@ -144,7 +136,7 @@ export default function OnboardingModal({ onClose }: OnboardingModalProps) {
                   className="w-full p-4 text-left border-2 border-gray-200 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all"
                 >
                   <span className="text-2xl mr-3">✅</span>
-                  Yes, I know what I'm targeting
+                  Yes, I know what I&apos;m targeting
                 </button>
                 <button
                   onClick={() => handleStepAnswer('clarity', 'notSure')}
@@ -199,7 +191,7 @@ export default function OnboardingModal({ onClose }: OnboardingModalProps) {
                   className="w-full p-4 text-left border-2 border-gray-200 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all"
                 >
                   <span className="text-2xl mr-3">📅</span>
-                  I'm taking my time
+                  I&apos;m taking my time
                 </button>
                 <button
                   onClick={() => handleStepAnswer('urgency', 'exploring')}

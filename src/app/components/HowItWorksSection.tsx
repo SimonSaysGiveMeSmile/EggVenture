@@ -106,7 +106,7 @@ export default function HowItWorksSection() {
           </div>
 
           {/* Steps */}
-          {steps.map((step, index) => (
+          {steps.map((step) => (
             <div
               key={step.id}
               className="absolute w-full flex items-center"

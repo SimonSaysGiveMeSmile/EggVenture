@@ -1,15 +1,15 @@
 'use client';
 
 import React, { useState } from 'react';
-import Header from '../components/Header';
-import HeroSection from '../components/HeroSection';
-import HowItWorksSection from '../components/HowItWorksSection';
-import AboutSection from '../components/AboutSection';
-import TestimonialsSection from '../components/TestimonialsSection';
-import DownloadSection from '../components/DownloadSection';
-import Footer from '../components/Footer';
-import AuthModal from '../components/AuthModal';
-import OnboardingModal from '../components/OnboardingModal';
+import Header from '@/app/components/Header';
+import HeroSection from '@/app/components/HeroSection';
+import HowItWorksSection from '@/app/components/HowItWorksSection';
+import AboutSection from '@/app/components/AboutSection';
+import TestimonialsSection from '@/app/components/TestimonialsSection';
+import DownloadSection from '@/app/components/DownloadSection';
+import Footer from '@/app/components/Footer';
+import AuthModal from '@/app/components/AuthModal';
+import OnboardingModal from '@/app/components/OnboardingModal';
 
 export default function HomePage() {
   const [activeTab, setActiveTab] = useState('home');
