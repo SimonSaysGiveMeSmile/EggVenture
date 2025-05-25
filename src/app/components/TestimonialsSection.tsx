@@ -65,11 +65,11 @@ export default function TestimonialsSection() {
               {/* Quote */}
               <div className="mb-6">
                 <p className="text-gray-700 leading-relaxed text-justify italic mb-3">
-                  "{testimonial.quote}"
+                  &ldquo;{testimonial.quote}&rdquo;
                 </p>
                 {testimonial.quoteTranslation && (
                   <p className="text-gray-600 text-sm leading-relaxed text-justify">
-                    "{testimonial.quoteTranslation}"
+                    &ldquo;{testimonial.quoteTranslation}&rdquo;
                   </p>
                 )}
               </div>
