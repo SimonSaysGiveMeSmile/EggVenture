@@ -2,20 +2,89 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --color-orange: #f39c12;
+    --color-blue: #4da3ff;
+    --color-dark-blue: #1976d2;
+    --color-light-blue: #4fc3f7;
+    --color-dark: #181e3a;
+    --color-text: #3a4266;
+    --color-text-light: #888;
   }
-}
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    line-height: 1.6;
+    color: var(--color-text);
+  }
+
+  .font-baloo2 {
+    font-family: var(--font-baloo2), cursive;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center px-6 py-3 font-semibold text-base rounded-full transition-all duration-200 cursor-pointer border-0;
+  }
+
+  .btn-primary {
+    @apply bg-blue-600 text-white hover:bg-blue-400 hover:shadow-lg;
+  }
+
+  .btn-outline {
+    @apply bg-transparent text-blue-600 border-2 border-blue-600 hover:bg-blue-600 hover:text-white;
+  }
+
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-center mb-8;
+  }
+
+  .text-orange {
+    color: var(--color-orange);
+  }
+
+  .text-blue {
+    color: var(--color-blue);
+  }
+
+  .bg-dark {
+    background-color: var(--color-dark);
+  }
+
+  .feature-bubble {
+    @apply absolute bg-white rounded-2xl p-4 shadow-lg border border-gray-100 flex items-center gap-3;
+  }
+
+  /* Animations */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .float-animation {
+    animation: float 3s ease-in-out infinite;
+  }
 }
