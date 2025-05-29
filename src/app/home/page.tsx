@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Header from '@/app/components/Header';
 import HeroSection from '@/app/components/HeroSection';
 import HowItWorksSection from '@/app/components/HowItWorksSection';
@@ -9,13 +10,13 @@ import TestimonialsSection from '@/app/components/TestimonialsSection';
 import DownloadSection from '@/app/components/DownloadSection';
 import Footer from '@/app/components/Footer';
 import AuthModal from '@/app/components/AuthModal';
-import OnboardingModal from '@/app/components/OnboardingModal';
+
 
 export default function HomePage() {
   const [activeTab, setActiveTab] = useState('home');
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('login');
-  const [showOnboarding, setShowOnboarding] = useState(false);
+  const router = useRouter();
 
   const handleTabChange = (tab: string) => {
     setActiveTab(tab);
@@ -27,7 +28,7 @@ export default function HomePage() {
   };
 
   const handleGetStarted = () => {
-    setShowOnboarding(true);
+    router.push('/onboarding');
   };
 
   return (
@@ -75,9 +76,6 @@ export default function HomePage() {
         />
       )}
 
-      {showOnboarding && (
-        <OnboardingModal onClose={() => setShowOnboarding(false)} />
-      )}
     </div>
   );
 } 
