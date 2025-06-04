@@ -19,7 +19,8 @@ export default function HowItWorksSection() {
         { text: " " },
         { text: "Plan", color: "text-orange" }
       ],
-      description: "Not sure where to start? Just upload your resume and let our AI hatch a custom career roadmap for you.",
+      description:
+        "Not sure where to start? Just upload your resume and let our AI hatch a custom career roadmap for you.",
       image: "/images/Design-Personal-Career-Plan.png",
       position: "left",
       top: "0px"
@@ -32,7 +33,8 @@ export default function HowItWorksSection() {
         { text: " " },
         { text: "Daily Goals", color: "text-orange" }
       ],
-      description: "Choose your intensity — chill or power mode. Our mission planner turns your career goals into fun daily quests (XP included)!",
+      description:
+        "Choose your intensity — chill or power mode. Our mission planner turns your career goals into fun daily quests (XP included)!",
       image: "/images/Set-Up-Daily-Goals.png",
       position: "right",
       top: "232px"
@@ -45,7 +47,8 @@ export default function HowItWorksSection() {
         { text: " " },
         { text: "AI & Track Jobs", color: "text-orange" }
       ],
-      description: "Tired of copy-pasting? Our AI matches you to jobs, rewrites your resume, and applies for you. You sit back and watch the offers roll in.",
+      description:
+        "Tired of copy-pasting? Our AI matches you to jobs, rewrites your resume, and applies for you. You sit back and watch the offers roll in.",
       image: "/images/Apply-with-AI-Track-Jobs.png",
       position: "left",
       top: "390px"
@@ -58,7 +61,8 @@ export default function HowItWorksSection() {
         { text: " " },
         { text: "Skills", color: "text-orange" }
       ],
-      description: "Get ready to level up. We'll show you where your skills fall short and guide you through practice, courses, and mock interviews.",
+      description:
+        "Get ready to level up. We'll show you where your skills fall short and guide you through practice, courses, and mock interviews.",
       image: "/images/Enhance-Skills.png",
       position: "right",
       top: "551px"
@@ -71,7 +75,8 @@ export default function HowItWorksSection() {
         { text: " " },
         { text: "& Mentor", color: "text-orange" }
       ],
-      description: "Don't job hunt alone! Get matched with a buddy or a real mentor to keep you motivated, supported, and on track to the finish line.",
+      description:
+        "Don't job hunt alone! Get matched with a buddy or a real mentor to keep you motivated, supported, and on track to the finish line.",
       image: "/images/FindabuddyMentor.png",
       position: "left",
       top: "728px"
@@ -94,8 +99,8 @@ export default function HowItWorksSection() {
         </div>
 
         <div className="relative min-h-[1000px]">
-          {/* Road Path */}
-          <div className="absolute left-1/2 top-12 transform -translate-x-1/2 z-0">
+          {/* roadmap */}
+          <div className="absolute left-1/2 top-12 transform -translate-x-1/2 z-0 pointer-events-none">
             <Image
               src="/images/Road.png"
               alt="Career Path"
@@ -109,13 +114,13 @@ export default function HowItWorksSection() {
           {steps.map((step) => (
             <div
               key={step.id}
-              className="absolute w-full flex items-center"
+              className="absolute flex items-center w-full"
               style={{ top: `${parseInt(step.top) + 60}px` }}
             >
               {step.position === 'left' ? (
                 <>
-                  {/* Image on left */}
-                  <div className="w-[38%] flex justify-end">
+                  {/* Left image */}
+                  <div className="w-[38%] flex justify-end pr-4">
                     <Image
                       src={step.image}
                       alt={step.title}
@@ -124,16 +129,20 @@ export default function HowItWorksSection() {
                       className="w-48 h-auto object-contain"
                     />
                   </div>
-                  
-                  {/* Star button in center */}
-                  <div className="flex justify-center">
+
+                  {/* Center button, width reserved for the roadmap */}
+                  <div className="w-[24%] flex justify-center">
                     <button
                       onClick={() => handleStepClick(step.id)}
                       className="relative z-10 w-20 h-20 p-0 border-none bg-transparent cursor-pointer hover:scale-110 transition-transform duration-200"
                       aria-label={step.title}
                     >
                       <Image
-                        src={activeStep === step.id ? "/images/Button_Press.png" : "/images/Button_default.png"}
+                        src={
+                          activeStep === step.id
+                            ? "/images/Button_Press.png"
+                            : "/images/Button_default.png"
+                        }
                         alt={`Step ${step.id}`}
                         width={80}
                         height={80}
@@ -141,9 +150,8 @@ export default function HowItWorksSection() {
                       />
                     </button>
                   </div>
-                  
-                  {/* Content on right */}
-                  <div className="w-[38%] flex justify-start pl-12">
+
+                  <div className="w-[38%] pl-8">
                     <div className="max-w-64">
                       <div className="font-bold text-lg mb-2">
                         {step.titleColored.map((part, idx) => (
@@ -160,9 +168,8 @@ export default function HowItWorksSection() {
                 </>
               ) : (
                 <>
-                  {/* Content on left */}
-                  <div className="w-[38%] flex justify-end pr-12">
-                    <div className="max-w-64 text-right">
+                  <div className="w-[38%] pr-8 text-right">
+                    <div className="max-w-64 mx-auto">
                       <div className="font-bold text-lg mb-2">
                         {step.titleColored.map((part, idx) => (
                           <span key={idx} className={part.color || 'text-gray-900'}>
@@ -175,16 +182,20 @@ export default function HowItWorksSection() {
                       </div>
                     </div>
                   </div>
-                  
-                  {/* Star button in center */}
-                  <div className="flex justify-center">
+
+                  {/* Center button */}
+                  <div className="w-[24%] flex justify-center">
                     <button
                       onClick={() => handleStepClick(step.id)}
                       className="relative z-10 w-20 h-20 p-0 border-none bg-transparent cursor-pointer hover:scale-110 transition-transform duration-200"
                       aria-label={step.title}
                     >
                       <Image
-                        src={activeStep === step.id ? "/images/Button_Press.png" : "/images/Button_default.png"}
+                        src={
+                          activeStep === step.id
+                            ? "/images/Button_Press.png"
+                            : "/images/Button_default.png"
+                        }
                         alt={`Step ${step.id}`}
                         width={80}
                         height={80}
@@ -192,15 +203,15 @@ export default function HowItWorksSection() {
                       />
                     </button>
                   </div>
-                  
-                  {/* Image on right */}
-                  <div className="w-[38%] flex justify-start">
+
+                  {/* Right image */}
+                  <div className="w-[38%] flex justify-start pl-4">
                     <Image
                       src={step.image}
                       alt={step.title}
                       width={200}
                       height={150}
-                      className="w-48 h-auto object-contain ml-12"
+                      className="w-48 h-auto object-contain"
                     />
                   </div>
                 </>
@@ -212,10 +223,15 @@ export default function HowItWorksSection() {
 
       {/* Bottom section transition */}
       <div className="mt-20">
-        <svg viewBox="0 0 1440 150" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
-          <path d="M0 0C240 150 1200 0 1440 0V150H0V0Z" fill="#181e3a"/>
+        <svg
+          viewBox="0 0 1440 150"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-full"
+        >
+          <path d="M0 0C240 150 1200 0 1440 0V150H0V0Z" fill="#181e3a" />
         </svg>
-        
+
         {/* Testimonials Preview */}
         <div className="bg-dark py-20">
           <div className="max-w-4xl mx-auto px-4 text-center">
@@ -228,7 +244,9 @@ export default function HowItWorksSection() {
             />
             <div className="flex justify-center gap-2 mb-6">
               {[1, 2, 3, 4, 5].map((star) => (
-                <span key={star} className="text-yellow-400 text-2xl">★</span>
+                <span key={star} className="text-yellow-400 text-2xl">
+                  ★
+                </span>
               ))}
             </div>
             <h2 className="text-4xl font-bold text-white mb-4">What They Said</h2>
@@ -240,4 +258,4 @@ export default function HowItWorksSection() {
       </div>
     </section>
   );
-} 
+}
