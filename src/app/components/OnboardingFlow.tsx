@@ -32,7 +32,8 @@ export default function OnboardingFlow() {
   };
 
   const handleFinish = () => {
-    alert('Onboarding complete! Redirecting...');
+    // Redirect to resume upload page
+    window.location.href = '/upload-resume';
   };
 
   return (
