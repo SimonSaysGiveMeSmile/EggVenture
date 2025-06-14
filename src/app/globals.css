@@ -864,3 +864,57 @@
     margin-bottom: 2rem;
   }
 }
+
+/* Phone Demo Styles */
+@keyframes loading {
+  0% { width: 0%; }
+  60% { width: 80%; }
+  100% { width: 100%; }
+}
+
+.mobile-demo-view {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: white !important;
+  z-index: 9999 !important;
+  overflow: hidden !important;
+}
+
+.mobile-demo-view .phone-device {
+  width: 100vw !important;
+  height: 100vh !important;
+}
+
+.mobile-demo-view .phone-screen {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+}
+
+.mobile-demo-view header,
+.mobile-demo-view .demo-controls {
+  display: none !important;
+}
+
+/* Phone Demo Animation */
+.loading-progress {
+  animation: loading 2s ease-in-out forwards;
+}
+
+/* Scrollbar hiding for phone demo */
+.home-screen::-webkit-scrollbar,
+.flashcard-container::-webkit-scrollbar {
+  display: none;
+}
+
+.home-screen,
+.flashcard-container {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,6 +1,10 @@
+'use client';
+
 import React from 'react';
+import { useRouter } from 'next/navigation';
 
 export default function DownloadSection() {
+  const router = useRouter();
   return (
     <section className="py-20 bg-gradient-to-b from-blue-50 to-white">
       <div className="container mx-auto px-4">
@@ -36,10 +40,10 @@ export default function DownloadSection() {
                 <text x="170" y="340" textAnchor="middle" fontSize="32" fontFamily="Inter, sans-serif" fontWeight="700" fill="#1976d2">Download</text>
                 <text x="170" y="370" textAnchor="middle" fontSize="18" fontFamily="Inter, sans-serif" fontWeight="500" fill="#4fc3f7">JobHatch</text>
                 {/* Demo Button */}
-                <a href="/phone-demo" className="cursor-pointer">
+                <g className="cursor-pointer" onClick={() => router.push('/phone-demo')}>
                   <rect x="70" y="470" width="200" height="40" rx="20" fill="#ffffff" stroke="#4fc3f7" strokeWidth="2"/>
                   <text x="170" y="495" textAnchor="middle" fontSize="16" fontFamily="Inter, sans-serif" fontWeight="600" fill="#4fc3f7">View Phone Demo</text>
-                </a>
+                </g>
               </svg>
             </div>
           </div>
