@@ -38,16 +38,7 @@ export default function Header({ activeTab, onTabChange, onAuthClick }: HeaderPr
             >
               Home
             </button>
-            <button
-              onClick={() => onTabChange('about')}
-              className={`px-3 py-2 text-sm font-medium transition-colors ${
-                activeTab === 'about'
-                  ? 'text-blue-600 border-b-2 border-blue-600'
-                  : 'text-gray-600 hover:text-blue-600'
-              }`}
-            >
-              About
-            </button>
+
             <button
               onClick={() => onTabChange('download')}
               className={`px-3 py-2 text-sm font-medium transition-colors ${

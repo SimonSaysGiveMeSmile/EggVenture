@@ -24,7 +24,7 @@ export default function HeroSection({ onGetStarted }: HeroSectionProps) {
 
   const handleLearnMore = () => {
     console.log('Learn More button clicked');
-    router.push('/test');
+    router.push('/waitlist');
   };
 
   return (
@@ -58,7 +58,7 @@ export default function HeroSection({ onGetStarted }: HeroSectionProps) {
                 className="btn btn-outline text-lg px-8 py-4 cursor-pointer"
                 style={{ pointerEvents: 'auto' }}
               >
-                Learn More
+                Join Our Waitlist Now
               </button>
             </div>
 
