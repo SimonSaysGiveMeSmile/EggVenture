@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
 interface HeroSectionProps {
   onGetStarted: () => void;
@@ -10,6 +11,7 @@ interface HeroSectionProps {
 export default function HeroSection({ onGetStarted }: HeroSectionProps) {
   const [showHatchAnim, setShowHatchAnim] = useState(false);
   const [showXpAnim, setShowXpAnim] = useState(false);
+  const router = useRouter();
 
   const handleChickClick = () => {
     setShowHatchAnim(true);
@@ -18,6 +20,10 @@ export default function HeroSection({ onGetStarted }: HeroSectionProps) {
       setShowHatchAnim(false);
       setShowXpAnim(false);
     }, 2000);
+  };
+
+  const handleLearnMore = () => {
+    router.push('/test');
   };
 
   return (
@@ -45,7 +51,10 @@ export default function HeroSection({ onGetStarted }: HeroSectionProps) {
               >
                 Get Started !
               </button>
-              <button className="btn btn-outline text-lg px-8 py-4">
+              <button 
+                onClick={handleLearnMore}
+                className="btn btn-outline text-lg px-8 py-4"
+              >
                 Learn More
               </button>
             </div>
