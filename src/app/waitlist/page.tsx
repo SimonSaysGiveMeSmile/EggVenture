@@ -2,6 +2,9 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import Header from '@/app/components/Header';
+import AuthModal from '@/app/components/AuthModal';
 
 export default function WaitlistPage() {
   const [formData, setFormData] = useState({
@@ -10,12 +13,40 @@ export default function WaitlistPage() {
     message: '',
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [activeTab, setActiveTab] = useState('waitlist');
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [authMode, setAuthMode] = useState<'login' | 'signup'>('login');
+  const router = useRouter();
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleTabChange = (tab: string) => {
+    setActiveTab(tab);
+    // Navigate to different pages based on tab
+    switch (tab) {
+      case 'home':
+        router.push('/home');
+        break;
+      case 'download':
+        router.push('/home'); // Navigate to home page with download tab
+        setTimeout(() => {
+          const event = new CustomEvent('setActiveTab', { detail: 'download' });
+          window.dispatchEvent(event);
+        }, 100);
+        break;
+      default:
+        break;
+    }
+  };
+
+  const handleAuthClick = (mode: 'login' | 'signup') => {
+    setAuthMode(mode);
+    setShowAuthModal(true);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -68,32 +99,11 @@ export default function WaitlistPage() {
     return (
       <div className="min-h-screen bg-gradient-to-b from-blue-50 to-blue-200">
         {/* Header */}
-        <header className="bg-white shadow-sm">
-          <div className="container mx-auto px-4 py-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center">
-                <Image
-                  src="/LOGO.jpg"
-                  alt="JobHatch Logo"
-                  width={40}
-                  height={40}
-                  className="rounded-lg"
-                />
-                <span className="ml-3 text-xl font-bold text-gray-900 font-baloo2">
-                  JOBHATCH
-                </span>
-              </div>
-              <div className="flex items-center space-x-4">
-                <button className="text-gray-600 hover:text-blue-600 font-medium text-sm">
-                  Login
-                </button>
-                <button className="bg-orange-500 text-white px-4 py-2 rounded-full hover:bg-orange-600 font-medium text-sm">
-                  Sign up
-                </button>
-              </div>
-            </div>
-          </div>
-        </header>
+        <Header 
+          activeTab={activeTab}
+          onTabChange={handleTabChange}
+          onAuthClick={handleAuthClick}
+        />
 
         {/* Main Content */}
         <main className="flex-1 flex flex-col items-center justify-center px-4 py-16">
@@ -249,6 +259,15 @@ export default function WaitlistPage() {
             </div>
           </div>
         </footer>
+
+        {/* Modals */}
+        {showAuthModal && (
+          <AuthModal
+            mode={authMode}
+            onClose={() => setShowAuthModal(false)}
+            onModeChange={setAuthMode}
+          />
+        )}
       </div>
     );
   }
@@ -256,43 +275,11 @@ export default function WaitlistPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-50 to-blue-200">
       {/* Header */}
-      <header className="bg-white shadow-sm">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center">
-              <Image
-                src="/LOGO.jpg"
-                alt="JobHatch Logo"
-                width={40}
-                height={40}
-                className="rounded-lg"
-              />
-              <span className="ml-3 text-xl font-bold text-gray-900 font-baloo2">
-                JOBHATCH
-              </span>
-            </div>
-            <nav className="hidden md:flex space-x-8">
-              <button className="text-gray-600 hover:text-blue-600 font-medium text-sm">
-                Home
-              </button>
-              <button className="text-gray-600 hover:text-blue-600 font-medium text-sm">
-                About
-              </button>
-              <button className="text-gray-600 hover:text-blue-600 font-medium text-sm">
-                Download
-              </button>
-            </nav>
-            <div className="flex items-center space-x-4">
-              <button className="text-gray-600 hover:text-blue-600 font-medium text-sm">
-                Login
-              </button>
-              <button className="bg-orange-500 text-white px-4 py-2 rounded-full hover:bg-orange-600 font-medium text-sm">
-                Sign up
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
+      <Header 
+        activeTab={activeTab}
+        onTabChange={handleTabChange}
+        onAuthClick={handleAuthClick}
+      />
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col items-center justify-center px-4 py-16">
@@ -446,6 +433,15 @@ export default function WaitlistPage() {
           </div>
         </div>
       </footer>
+
+      {/* Modals */}
+      {showAuthModal && (
+        <AuthModal
+          mode={authMode}
+          onClose={() => setShowAuthModal(false)}
+          onModeChange={setAuthMode}
+        />
+      )}
     </div>
   );
 } 
