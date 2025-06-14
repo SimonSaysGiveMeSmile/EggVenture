@@ -28,6 +28,7 @@ export default function HomePage() {
   };
 
   const handleGetStarted = () => {
+    console.log('Get Started button clicked');
     router.push('/onboarding');
   };
 

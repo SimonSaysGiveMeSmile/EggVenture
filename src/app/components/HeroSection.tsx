@@ -23,6 +23,7 @@ export default function HeroSection({ onGetStarted }: HeroSectionProps) {
   };
 
   const handleLearnMore = () => {
+    console.log('Learn More button clicked');
     router.push('/test');
   };
 
@@ -31,7 +32,7 @@ export default function HeroSection({ onGetStarted }: HeroSectionProps) {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
-          <div className="space-y-8 fade-in-up">
+          <div className="space-y-8 fade-in-up relative z-20">
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold font-baloo2 leading-tight">
               <span className="text-orange">Hatch</span>{' '}
               <span className="text-blue">your</span>{' '}
@@ -44,16 +45,18 @@ export default function HeroSection({ onGetStarted }: HeroSectionProps) {
               Level up your career quest! 🐣 Team up, unlock daily wins, and hatch your dream job—no more solo grinding.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row gap-4 relative z-10">
               <button
                 onClick={onGetStarted}
-                className="btn btn-primary text-lg px-8 py-4 hover:scale-105 transform transition-all"
+                className="btn btn-primary text-lg px-8 py-4 hover:scale-105 transform transition-all cursor-pointer"
+                style={{ pointerEvents: 'auto' }}
               >
                 Get Started !
               </button>
               <button 
                 onClick={handleLearnMore}
-                className="btn btn-outline text-lg px-8 py-4"
+                className="btn btn-outline text-lg px-8 py-4 cursor-pointer"
+                style={{ pointerEvents: 'auto' }}
               >
                 Learn More
               </button>
