@@ -29,8 +29,8 @@ export default function HeroSection({ onGetStarted }: HeroSectionProps) {
 
   return (
     <section className="bg-gradient-to-b from-blue-50 to-white py-20 relative overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-center">
+        <div className="grid lg:grid-cols-[1fr_1fr] gap-8 items-center max-w-5xl">
           {/* Left Content */}
           <div className="space-y-8 fade-in-up relative z-20">
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold font-baloo2 leading-tight">
@@ -51,14 +51,14 @@ export default function HeroSection({ onGetStarted }: HeroSectionProps) {
                 className="btn btn-primary text-lg px-8 py-4 hover:scale-105 transform transition-all cursor-pointer"
                 style={{ pointerEvents: 'auto' }}
               >
-                Get Started !
+                Get Started
               </button>
               <button 
                 onClick={handleLearnMore}
                 className="btn btn-outline text-lg px-8 py-4 cursor-pointer"
                 style={{ pointerEvents: 'auto' }}
               >
-                Join Our Waitlist Now
+                Join Our Waitlist
               </button>
             </div>
 
@@ -79,7 +79,7 @@ export default function HeroSection({ onGetStarted }: HeroSectionProps) {
           </div>
 
           {/* Right Content - Hero Image */}
-          <div className="relative flex justify-center lg:justify-end">
+          <div className="relative flex justify-center lg:justify-start">
             <div className="relative w-80 h-80 lg:w-96 lg:h-96">
               {/* Main Character */}
               <div 
@@ -110,7 +110,7 @@ export default function HeroSection({ onGetStarted }: HeroSectionProps) {
               </div>
 
               {/* Feature Bubbles */}
-              <div className="feature-bubble top-4 right-4 w-56 animate-pulse">
+              <div className="feature-bubble top-2 right-60 w-56 animate-pulse">
                 <div className="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
                   <i className="fas fa-file-alt text-orange-600"></i>
                 </div>
@@ -125,7 +125,7 @@ export default function HeroSection({ onGetStarted }: HeroSectionProps) {
                 </div>
               </div>
 
-              <div className="feature-bubble bottom-16 left-4 w-56 animate-pulse" style={{ animationDelay: '1s' }}>
+              <div className="feature-bubble bottom-20 -right-20 w-56 animate-pulse" style={{ animationDelay: '1s' }}>
                 <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
                   <i className="fas fa-users text-blue-600"></i>
                 </div>
@@ -135,7 +135,7 @@ export default function HeroSection({ onGetStarted }: HeroSectionProps) {
                 </div>
               </div>
 
-              <div className="feature-bubble bottom-4 right-8 w-56 animate-pulse" style={{ animationDelay: '2s' }}>
+              <div className="feature-bubble bottom-2 right-52 w-56 animate-pulse" style={{ animationDelay: '2s' }}>
                 <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
                   <i className="fas fa-briefcase text-green-600"></i>
                 </div>
