@@ -6,6 +6,8 @@ import Image from 'next/image';
 export default function HowItWorksSection() {
   const [activeStep, setActiveStep] = useState<number | null>(null);
   const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
+  const [isSliding, setIsSliding] = useState(false);
+  const [slideOffset, setSlideOffset] = useState(0);
 
   const steps = [
     {
@@ -128,18 +130,31 @@ export default function HowItWorksSection() {
   };
 
   const nextTestimonialSlide = () => {
-    setCurrentTestimonialIndex((prevIndex) => (prevIndex + 1) % testimonials.length);
+    if (isSliding) return;
+    setIsSliding(true);
+    
+    setTimeout(() => {
+      setCurrentTestimonialIndex((prevIndex) => (prevIndex + 1) % testimonials.length);
+      setIsSliding(false);
+    }, 600);
   };
 
   const prevTestimonialSlide = () => {
-    setCurrentTestimonialIndex((prevIndex) => (prevIndex - 1 + testimonials.length) % testimonials.length);
+    if (isSliding) return;
+    setIsSliding(true);
+    
+    setTimeout(() => {
+      setCurrentTestimonialIndex((prevIndex) => (prevIndex - 1 + testimonials.length) % testimonials.length);
+      setIsSliding(false);
+    }, 600);
   };
 
   const getVisibleTestimonials = () => {
     const visible = [];
+    // Always show 3 testimonials for stability
     for (let i = 0; i < 3; i++) {
       const index = (currentTestimonialIndex + i) % testimonials.length;
-      visible.push({ ...testimonials[index], index });
+      visible.push({ ...testimonials[index], index, displayIndex: i });
     }
     return visible;
   };
@@ -309,9 +324,9 @@ export default function HowItWorksSection() {
       <div className="mt-20 relative">
         {/* Trophy Image - Relocated from testimonials, positioned at bottom of How It Works */}
         <div 
-          className="absolute left-1/2 z-[999]" 
+          className="absolute left-1/2 z-[30]" 
           style={{ 
-            zIndex: 999, 
+            zIndex: 30, 
             top: '-100px',
             animation: 'trophy-bounce 3s ease-in-out infinite'
           }}
@@ -395,26 +410,42 @@ export default function HowItWorksSection() {
                 
               </div>
 
-              <div className="flex justify-center items-center gap-6 perspective-1000">
-                {getVisibleTestimonials().map((testimonial, index) => (
-                  <div
-                    key={`${testimonial.index}-${currentTestimonialIndex}`}
-                    className={`rounded-3xl p-8 shadow-2xl transition-all duration-700 ease-in-out transform-gpu backdrop-blur-lg border border-white border-opacity-20 ${
-                      index === 1 
-                        ? 'scale-110 z-20 opacity-100 rotate-0 translate-x-0' 
-                        : index === 0
-                        ? 'scale-95 opacity-70 -rotate-2 -translate-x-8'
-                        : 'scale-95 opacity-70 rotate-2 translate-x-8'
-                    }`}
-                    style={{ 
-                      width: index === 1 ? '400px' : '360px',
-                      minHeight: '340px',
-                      background: 'rgba(255, 255, 255, 0.15)',
-                      backdropFilter: 'blur(20px)',
-                      filter: index === 1 ? 'brightness(1.05)' : 'brightness(0.9)',
-                      transformStyle: 'preserve-3d'
-                    }}
-                  >
+              <div className="relative overflow-hidden">
+                <div 
+                  className="flex justify-center items-center gap-6 perspective-1000"
+                  style={{
+                    transform: isSliding ? 'scale(0.95)' : 'scale(1)',
+                    opacity: isSliding ? 0.7 : 1,
+                    transition: 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)'
+                  }}
+                >
+                  {getVisibleTestimonials().map((testimonial, index) => (
+                    <div
+                      key={`${testimonial.index}-${currentTestimonialIndex}`}
+                      className={`rounded-3xl p-8 shadow-2xl transition-all duration-700 ease-in-out transform-gpu backdrop-blur-lg border border-white border-opacity-20 flex-shrink-0 ${
+                        testimonial.displayIndex === 0 
+                          ? 'scale-110 z-20 opacity-100 rotate-0' 
+                          : testimonial.displayIndex === -1
+                          ? 'scale-95 opacity-70 -rotate-2'
+                          : testimonial.displayIndex === 1
+                          ? 'scale-95 opacity-70 rotate-2'
+                          : 'scale-90 opacity-40'
+                      }`}
+                      style={{ 
+                        width: testimonial.displayIndex === 0 ? '400px' : '360px',
+                        minHeight: '340px',
+                        background: 'rgba(255, 255, 255, 0.15)',
+                        backdropFilter: 'blur(20px)',
+                        filter: testimonial.displayIndex === 0 ? 'brightness(1.05)' : 'brightness(0.9)',
+                        transformStyle: 'preserve-3d',
+                        transform: `${testimonial.displayIndex === 0 ? 'scale(1.1) translateX(0px) rotateY(0deg)' : 
+                                   testimonial.displayIndex === -1 ? 'scale(0.95) translateX(-32px) rotateY(-2deg)' : 
+                                   testimonial.displayIndex === 1 ? 'scale(0.95) translateX(32px) rotateY(2deg)' :
+                                   testimonial.displayIndex === -2 ? 'scale(0.9) translateX(-64px) rotateY(-5deg)' :
+                                   'scale(0.9) translateX(64px) rotateY(5deg)'}`,
+                        transition: 'all 0.7s cubic-bezier(0.4, 0, 0.2, 1)'
+                      }}
+                    >
                     {/* Orange Rating Dots with Animation */}
                     <div className="flex justify-center gap-1 mb-6">
                       {[...Array(testimonial.rating)].map((_, i) => (
@@ -462,6 +493,7 @@ export default function HowItWorksSection() {
                     </div>
                   </div>
                 ))}
+                </div>
               </div>
 
               {/* Enhanced Navigation Arrows */}
