@@ -37,7 +37,9 @@ const InvestorIntakePage: React.FC = () => {
     
     // Redirect to Founders Club page after a short delay (same as founders)
     setTimeout(() => {
-      navigate('/foundersclub');
+      console.log('[INVESTOR-INTAKE] 🔄 Redirecting to founders club...');
+      // Force redirect to /foundersclub (one word, no dash)
+      navigate('/foundersclub', { replace: true });
     }, 2000);
   };
 
