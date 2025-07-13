@@ -93,7 +93,7 @@ const JoinUsBuilderPage: React.FC = () => {
               Join our Discord Group
             </a>
             <a 
-              href="https://chat.whatsapp.com" 
+              href="https://chat.whatsapp.com/H59cdnj8wqYLTwUMpzQRwf" 
               target="_blank" 
               rel="noopener noreferrer"
               className="bg-gray-900 text-white px-8 py-3 rounded-full font-semibold text-lg hover:bg-gray-800 transition-colors min-w-[220px] no-underline"
