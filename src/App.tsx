@@ -20,6 +20,7 @@ import JobPreferencesPage from "./pages/JobPreferencesPage";
 import OnboardingCompletePage from "./pages/OnboardingCompletePage";
 import FounderIntakePage from "./pages/FounderIntakePage";
 import InvestorIntakePage from "./pages/InvestorIntakePage";
+import UserIntakePage from "./pages/UserIntakePage";
 import FoundersClubPage from "./pages/FoundersClubPage";
 import TestPage from "./pages/TestPage";
 import WaitlistPage from "./pages/WaitlistPage";
@@ -41,6 +42,7 @@ function App() {
           <Route path="/onboarding/preferences" element={<JobPreferencesPage />} />
           <Route path="/onboarding/founder-intake" element={<FounderIntakePage />} />
           <Route path="/onboarding/investor-intake" element={<InvestorIntakePage />} />
+          <Route path="/onboarding/user-intake" element={<UserIntakePage />} />
           <Route path="/foundersclub" element={<FoundersClubPage />} />
           <Route path="/founders-club" element={<FoundersClubPage />} />
           <Route path="/onboarding/complete" element={<OnboardingCompletePage />} />

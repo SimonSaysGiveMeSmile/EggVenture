@@ -106,7 +106,20 @@ const InfoIntakeForm: React.FC<InfoIntakeFormProps> = ({
       // Use different Google Forms based on user type for separate spreadsheets
       let formUrl = '';
       
-      if (userType === 'investor') {
+      if (userType === 'user') {
+        // User/Job Seeker-specific Google Form
+        // Form URL: https://docs.google.com/forms/d/1_ddK9Lmn5Xn68frpsNMLel1s8eyuD-2ov959KPwNYEk
+        // Fields mapped to available entry points
+        
+        formUrl = 'https://docs.google.com/forms/d/1_ddK9Lmn5Xn68frpsNMLel1s8eyuD-2ov959KPwNYEk/formResponse';
+        
+        // Entry IDs for user form (using provided entry points)
+        form.append('entry.1636224620', formData.name);         // Name
+        form.append('entry.786807798', formData.email);         // Email
+        form.append('entry.352052880', `${formData.jobTitle} at ${formData.company} | Phone: ${formData.phoneNumber}`); // Combined info
+        
+        console.log('[INFO-INTAKE] Using user/job seeker-specific Google Form');
+      } else if (userType === 'investor') {
         // Investor-specific Google Form
         // Form URL: https://docs.google.com/forms/d/1jMCT5VZOv2dfoeqcQgG_e_da1nulEW1YLuEzllHzZrU/
         // Fields in order: Name, Company, Position, Phone Number, Email
@@ -179,14 +192,16 @@ const InfoIntakeForm: React.FC<InfoIntakeFormProps> = ({
         <div className="text-center mb-8">
           <div className="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-4">
             <span className="text-white text-2xl">
-              {userType === 'investor' ? '💰' : '🚀'}
+              {userType === 'user' ? '👤' : userType === 'investor' ? '💰' : '🚀'}
             </span>
           </div>
           <h2 className="text-2xl font-bold text-gray-900 mb-2">
-            Welcome, {userType === 'investor' ? 'Investor' : 'Founder'}!
+            Welcome, {userType === 'user' ? 'Job Seeker' : userType === 'investor' ? 'Investor' : 'Founder'}!
           </h2>
           <p className="text-gray-600">
-            {userType === 'investor' 
+            {userType === 'user' 
+              ? 'Tell us about yourself and your career goals to get started with discovering amazing job opportunities.'
+              : userType === 'investor' 
               ? 'Tell us about yourself and your investment focus to get started with discovering promising startups.'
               : 'Tell us about yourself and your company to get started with recruiting top talent.'
             }
@@ -218,7 +233,7 @@ const InfoIntakeForm: React.FC<InfoIntakeFormProps> = ({
           {/* Company Field */}
           <div>
             <label htmlFor="company" className="block text-sm font-medium text-gray-700 mb-2">
-              {userType === 'investor' ? 'Investment Firm / Organization *' : 'Company Name *'}
+              {userType === 'user' ? 'Current/Previous Company *' : userType === 'investor' ? 'Investment Firm / Organization *' : 'Company Name *'}
             </label>
             <input
               type="text"
@@ -228,7 +243,7 @@ const InfoIntakeForm: React.FC<InfoIntakeFormProps> = ({
               className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors ${
                 errors.company ? 'border-red-500' : 'border-gray-300'
               }`}
-              placeholder={userType === 'investor' ? 'Enter your investment firm or organization' : 'Enter your company name'}
+              placeholder={userType === 'user' ? 'Enter your current or most recent company' : userType === 'investor' ? 'Enter your investment firm or organization' : 'Enter your company name'}
               disabled={isSubmitting}
             />
             {errors.company && (
@@ -239,7 +254,7 @@ const InfoIntakeForm: React.FC<InfoIntakeFormProps> = ({
           {/* Job Title Field */}
           <div>
             <label htmlFor="jobTitle" className="block text-sm font-medium text-gray-700 mb-2">
-              {userType === 'investor' ? 'Position / Role *' : 'Job Title *'}
+              {userType === 'user' ? 'Current/Target Job Title *' : userType === 'investor' ? 'Position / Role *' : 'Job Title *'}
             </label>
             <input
               type="text"
@@ -249,7 +264,7 @@ const InfoIntakeForm: React.FC<InfoIntakeFormProps> = ({
               className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors ${
                 errors.jobTitle ? 'border-red-500' : 'border-gray-300'
               }`}
-              placeholder={userType === 'investor' ? 'e.g., Partner, Principal, Analyst, Angel Investor' : 'e.g., CEO, Founder, Co-founder'}
+              placeholder={userType === 'user' ? 'e.g., Software Engineer, Product Manager, Designer' : userType === 'investor' ? 'e.g., Partner, Principal, Analyst, Angel Investor' : 'e.g., CEO, Founder, Co-founder'}
               disabled={isSubmitting}
             />
             {errors.jobTitle && (

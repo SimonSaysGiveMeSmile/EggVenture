@@ -151,6 +151,28 @@ const OnboardingFlow: React.FC = () => {
   const handleUserTypeSelect = (userType: string) => {
     setSelectedUserType(userType);
     
+    // If job_seeker is selected, redirect to user intake form
+    if (userType === 'job_seeker') {
+      console.log('Job seeker selected - redirecting to user intake form');
+      // Save the user type selection first
+      localStorage.setItem('onboarding_user_type', JSON.stringify({
+        userType: userType,
+        timestamp: new Date().toISOString(),
+        source: 'onboarding_selection'
+      }));
+      
+      // Navigate to user intake page
+      const urlParams = new URLSearchParams(window.location.search);
+      const fromWaitlist = urlParams.get('from') === 'waitlist';
+      
+      if (fromWaitlist) {
+        navigate('/onboarding/user-intake?from=waitlist');
+      } else {
+        navigate('/onboarding/user-intake');
+      }
+      return;
+    }
+    
     // If founder is selected, redirect to founder intake form
     if (userType === 'founder') {
       console.log('Founder selected - redirecting to founder intake form');
