@@ -15,6 +15,7 @@ interface FormData {
   jobTitle: string;
   phoneNumber: string;
   email: string;
+  resume?: File;
 }
 
 const InfoIntakeForm: React.FC<InfoIntakeFormProps> = ({
@@ -29,7 +30,8 @@ const InfoIntakeForm: React.FC<InfoIntakeFormProps> = ({
     company: '',
     jobTitle: '',
     phoneNumber: '',
-    email: initialEmail
+    email: initialEmail,
+    resume: undefined
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Partial<FormData>>({});
@@ -41,12 +43,15 @@ const InfoIntakeForm: React.FC<InfoIntakeFormProps> = ({
       newErrors.name = 'Name is required';
     }
     
-    if (!formData.company.trim()) {
-      newErrors.company = 'Company is required';
-    }
-    
-    if (!formData.jobTitle.trim()) {
-      newErrors.jobTitle = 'Job title is required';
+    // Skip company and jobTitle validation for users
+    if (userType !== 'user') {
+      if (!formData.company.trim()) {
+        newErrors.company = 'Company is required';
+      }
+      
+      if (!formData.jobTitle.trim()) {
+        newErrors.jobTitle = 'Job title is required';
+      }
     }
     
     if (!formData.email.trim()) {
@@ -65,7 +70,7 @@ const InfoIntakeForm: React.FC<InfoIntakeFormProps> = ({
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleInputChange = (field: keyof FormData, value: string) => {
+  const handleInputChange = (field: keyof FormData, value: string | File) => {
     setFormData(prev => ({
       ...prev,
       [field]: value
@@ -116,7 +121,12 @@ const InfoIntakeForm: React.FC<InfoIntakeFormProps> = ({
         // Entry IDs for user form (using provided entry points)
         form.append('entry.1636224620', formData.name);         // Name
         form.append('entry.786807798', formData.email);         // Email
-        form.append('entry.352052880', `${formData.jobTitle} at ${formData.company} | Phone: ${formData.phoneNumber}`); // Combined info
+        form.append('entry.352052880', formData.phoneNumber);   // Phone Number
+        
+        // Handle resume upload if present
+        if (formData.resume) {
+          form.append('entry.resume', formData.resume);
+        }
         
         console.log('[INFO-INTAKE] Using user/job seeker-specific Google Form');
       } else if (userType === 'investor') {
@@ -230,47 +240,51 @@ const InfoIntakeForm: React.FC<InfoIntakeFormProps> = ({
             )}
           </div>
 
-          {/* Company Field */}
-          <div>
-            <label htmlFor="company" className="block text-sm font-medium text-gray-700 mb-2">
-              {userType === 'user' ? 'Current/Previous Company *' : userType === 'investor' ? 'Investment Firm / Organization *' : 'Company Name *'}
-            </label>
-            <input
-              type="text"
-              id="company"
-              value={formData.company}
-              onChange={(e) => handleInputChange('company', e.target.value)}
-              className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors ${
-                errors.company ? 'border-red-500' : 'border-gray-300'
-              }`}
-              placeholder={userType === 'user' ? 'Enter your current or most recent company' : userType === 'investor' ? 'Enter your investment firm or organization' : 'Enter your company name'}
-              disabled={isSubmitting}
-            />
-            {errors.company && (
-              <p className="mt-1 text-sm text-red-600">{errors.company}</p>
-            )}
-          </div>
+          {/* Company Field - Only show for non-user types */}
+          {userType !== 'user' && (
+            <div>
+              <label htmlFor="company" className="block text-sm font-medium text-gray-700 mb-2">
+                {userType === 'investor' ? 'Investment Firm / Organization *' : 'Company Name *'}
+              </label>
+              <input
+                type="text"
+                id="company"
+                value={formData.company}
+                onChange={(e) => handleInputChange('company', e.target.value)}
+                className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors ${
+                  errors.company ? 'border-red-500' : 'border-gray-300'
+                }`}
+                placeholder={userType === 'investor' ? 'Enter your investment firm or organization' : 'Enter your company name'}
+                disabled={isSubmitting}
+              />
+              {errors.company && (
+                <p className="mt-1 text-sm text-red-600">{errors.company}</p>
+              )}
+            </div>
+          )}
 
-          {/* Job Title Field */}
-          <div>
-            <label htmlFor="jobTitle" className="block text-sm font-medium text-gray-700 mb-2">
-              {userType === 'user' ? 'Current/Target Job Title *' : userType === 'investor' ? 'Position / Role *' : 'Job Title *'}
-            </label>
-            <input
-              type="text"
-              id="jobTitle"
-              value={formData.jobTitle}
-              onChange={(e) => handleInputChange('jobTitle', e.target.value)}
-              className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors ${
-                errors.jobTitle ? 'border-red-500' : 'border-gray-300'
-              }`}
-              placeholder={userType === 'user' ? 'e.g., Software Engineer, Product Manager, Designer' : userType === 'investor' ? 'e.g., Partner, Principal, Analyst, Angel Investor' : 'e.g., CEO, Founder, Co-founder'}
-              disabled={isSubmitting}
-            />
-            {errors.jobTitle && (
-              <p className="mt-1 text-sm text-red-600">{errors.jobTitle}</p>
-            )}
-          </div>
+          {/* Job Title Field - Only show for non-user types */}
+          {userType !== 'user' && (
+            <div>
+              <label htmlFor="jobTitle" className="block text-sm font-medium text-gray-700 mb-2">
+                {userType === 'investor' ? 'Position / Role *' : 'Job Title *'}
+              </label>
+              <input
+                type="text"
+                id="jobTitle"
+                value={formData.jobTitle}
+                onChange={(e) => handleInputChange('jobTitle', e.target.value)}
+                className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors ${
+                  errors.jobTitle ? 'border-red-500' : 'border-gray-300'
+                }`}
+                placeholder={userType === 'investor' ? 'e.g., Partner, Principal, Analyst, Angel Investor' : 'e.g., CEO, Founder, Co-founder'}
+                disabled={isSubmitting}
+              />
+              {errors.jobTitle && (
+                <p className="mt-1 text-sm text-red-600">{errors.jobTitle}</p>
+              )}
+            </div>
+          )}
 
           {/* Phone Number Field */}
           <div>
@@ -313,6 +327,62 @@ const InfoIntakeForm: React.FC<InfoIntakeFormProps> = ({
               <p className="mt-1 text-sm text-red-600">{errors.email}</p>
             )}
           </div>
+
+          {/* Resume Upload Field - Only show for users */}
+          {userType === 'user' && (
+            <div>
+              <label htmlFor="resume" className="block text-sm font-medium text-gray-700 mb-2">
+                Resume Upload
+              </label>
+              <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg hover:border-orange-500 transition-colors">
+                <div className="space-y-1 text-center">
+                  <svg
+                    className="mx-auto h-12 w-12 text-gray-400"
+                    stroke="currentColor"
+                    fill="none"
+                    viewBox="0 0 48 48"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02"
+                      strokeWidth={2}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <div className="flex text-sm text-gray-600">
+                    <label
+                      htmlFor="resume"
+                      className="relative cursor-pointer bg-white rounded-md font-medium text-orange-600 hover:text-orange-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-orange-500"
+                    >
+                      <span>Upload a file</span>
+                      <input
+                        id="resume"
+                        name="resume"
+                        type="file"
+                        accept=".pdf,.doc,.docx"
+                        className="sr-only"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) {
+                            handleInputChange('resume', file);
+                          }
+                        }}
+                        disabled={isSubmitting}
+                      />
+                    </label>
+                    <p className="pl-1">or drag and drop</p>
+                  </div>
+                  <p className="text-xs text-gray-500">PDF, DOC, DOCX up to 10MB</p>
+                  {formData.resume && (
+                    <p className="text-sm text-green-600 mt-2">
+                      ✓ {formData.resume.name} selected
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Submit Button */}
           <div className="pt-4">
