@@ -2,6 +2,47 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAppSelector } from '../hooks/reduxHooks';
 
+/*
+🔧 GOOGLE FORMS TROUBLESHOOTING GUIDE
+
+If responses are not appearing in your Google Forms spreadsheet, follow these steps:
+
+1. VERIFY FORM CONFIGURATION:
+   - Open: https://docs.google.com/forms/d/1_ddK9Lmn5Xn68frpsNMLel1s8eyuD-2ov959KPwNYEk/edit
+   - Check "Responses" tab → Ensure "Accepting responses" is ON
+   - Verify form is linked to spreadsheet: Responses → Create spreadsheet (if not linked)
+
+2. VERIFY ENTRY POINTS:
+   - Right-click on your Google Form → "View page source"
+   - Search for "entry." in the HTML
+   - Compare with our entry points:
+     * entry.1636224620 (Name field)
+     * entry.786807798 (Email field) 
+     * entry.352052880 (Phone field)
+
+3. TEST DIRECT SUBMISSION:
+   - Use the "Test Form" button below to submit sample data
+   - Check if it appears in your spreadsheet
+   - If it works, the issue is with our implementation
+
+4. ALTERNATIVE VERIFICATION:
+   - Fill out the actual Google Form manually
+   - Check if manual submissions appear in spreadsheet
+   - This confirms form → spreadsheet connection
+
+5. COMMON ISSUES:
+   - Entry points mismatch (most common)
+   - Form not accepting responses
+   - Form not linked to spreadsheet
+   - Browser blocking requests (check console)
+   - Google account permissions
+
+6. BACKUP SOLUTION:
+   - All data is saved to localStorage as backup
+   - Check browser DevTools → Application → Local Storage
+   - Look for 'user_intake_data' entries
+*/
+
 interface UserIntakeFormProps {
   onSubmit: (data: any) => void;
   onSuccess: () => void;
@@ -74,23 +115,87 @@ const UserIntakeFormComponent: React.FC<UserIntakeFormProps> = ({
       // Call onSubmit callback with form data
       onSubmit(formData);
 
-      // Submit text fields to Google Forms
+      // Enhanced Google Forms submission with multiple approaches
       console.log('[USER-INTAKE] Submitting to Google Forms...');
-      const form = new FormData();
       
+      // Method 1: Try standard FormData approach
+      const form = new FormData();
       form.append('entry.1636224620', formData.name);
       form.append('entry.786807798', formData.email);
       form.append('entry.352052880', formData.phoneNumber);
       
       const formUrl = 'https://docs.google.com/forms/d/1_ddK9Lmn5Xn68frpsNMLel1s8eyuD-2ov959KPwNYEk/formResponse';
       
-      await fetch(formUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: form,
+      console.log('[USER-INTAKE] Attempting FormData submission with entries:', {
+        'entry.1636224620': formData.name,
+        'entry.786807798': formData.email,
+        'entry.352052880': formData.phoneNumber
       });
+
+      let submissionSuccess = false;
+
+      try {
+        // Primary submission method
+        const response = await fetch(formUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: form,
+        });
+        
+        console.log('[USER-INTAKE] Primary submission response:', response.status || 'no-cors mode');
+        submissionSuccess = true;
+      } catch (primaryError) {
+        console.warn('[USER-INTAKE] Primary submission failed:', primaryError);
+        
+        // Fallback method: URL-encoded submission
+        try {
+          const urlEncodedData = new URLSearchParams();
+          urlEncodedData.append('entry.1636224620', formData.name);
+          urlEncodedData.append('entry.786807798', formData.email);
+          urlEncodedData.append('entry.352052880', formData.phoneNumber);
+          
+          const fallbackResponse = await fetch(formUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: urlEncodedData.toString(),
+          });
+          
+          console.log('[USER-INTAKE] Fallback submission response:', fallbackResponse.status || 'no-cors mode');
+          submissionSuccess = true;
+        } catch (fallbackError) {
+          console.error('[USER-INTAKE] Both submission methods failed:', fallbackError);
+          throw fallbackError;
+        }
+      }
       
-      console.log('[USER-INTAKE] ✅ Google Forms submission completed');
+      if (submissionSuccess) {
+        console.log('[USER-INTAKE] ✅ Google Forms submission completed');
+        
+        // Additional verification: Try to open the form response page to trigger submission
+        try {
+          const verificationUrl = `${formUrl}?entry.1636224620=${encodeURIComponent(formData.name)}&entry.786807798=${encodeURIComponent(formData.email)}&entry.352052880=${encodeURIComponent(formData.phoneNumber)}`;
+          
+          // Create a hidden iframe to submit the form as a backup
+          const iframe = document.createElement('iframe');
+          iframe.style.display = 'none';
+          iframe.src = verificationUrl;
+          document.body.appendChild(iframe);
+          
+          // Remove iframe after 5 seconds
+          setTimeout(() => {
+            if (iframe.parentNode) {
+              iframe.parentNode.removeChild(iframe);
+            }
+          }, 5000);
+          
+          console.log('[USER-INTAKE] 🔄 Verification submission via iframe sent');
+        } catch (verificationError) {
+          console.warn('[USER-INTAKE] Verification method failed (non-critical):', verificationError);
+        }
+      }
       
       // Call success callback
       onSuccess();
@@ -421,15 +526,52 @@ const UserIntakePage: React.FC = () => {
             </div>
           </div>
         ) : (
-          <UserIntakeFormComponent
-            onSubmit={handleFormSubmit}
-            onSuccess={handleFormSubmissionSuccess}
-            onError={handleSubmissionError}
-            formData={formData}
-            setFormData={setFormData}
-            resumeFile={resumeFile}
-            setResumeFile={setResumeFile}
-          />
+          <div>
+            <UserIntakeFormComponent
+              onSubmit={handleFormSubmit}
+              onSuccess={handleFormSubmissionSuccess}
+              onError={handleSubmissionError}
+              formData={formData}
+              setFormData={setFormData}
+              resumeFile={resumeFile}
+              setResumeFile={setResumeFile}
+            />
+            
+            {/* Debug section - Remove after testing */}
+            <div className="max-w-2xl mx-auto mt-8 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+              <h3 className="text-lg font-semibold text-yellow-800 mb-2">🔧 Debug Information</h3>
+              <div className="text-sm text-yellow-700 space-y-2">
+                <p><strong>Form URL:</strong> https://docs.google.com/forms/d/1_ddK9Lmn5Xn68frpsNMLel1s8eyuD-2ov959KPwNYEk</p>
+                <p><strong>Spreadsheet:</strong> https://docs.google.com/spreadsheets/d/1Y8lKyw1ECOMESQvbc7Crz_Netb2pE4djwlmo8NE_Qkw</p>
+                <div className="mt-3 space-y-1">
+                  <p><strong>Entry Points:</strong></p>
+                  <ul className="ml-4 space-y-1">
+                    <li>• entry.1636224620 → Name: {formData.name || '(empty)'}</li>
+                    <li>• entry.786807798 → Email: {formData.email || '(empty)'}</li>
+                    <li>• entry.352052880 → Phone: {formData.phoneNumber || '(empty)'}</li>
+                  </ul>
+                </div>
+                <div className="mt-3 pt-3 border-t border-yellow-300">
+                  <p className="font-medium">📋 Troubleshooting Steps:</p>
+                  <ol className="ml-4 mt-1 space-y-1 text-xs">
+                    <li>1. Check browser console for detailed logs</li>
+                    <li>2. Verify form is accepting responses</li>
+                    <li>3. Confirm entry points match form fields</li>
+                    <li>4. Test direct form submission</li>
+                  </ol>
+                  <button
+                    onClick={() => {
+                      const testUrl = `https://docs.google.com/forms/d/1_ddK9Lmn5Xn68frpsNMLel1s8eyuD-2ov959KPwNYEk/viewform?entry.1636224620=Test%20Name&entry.786807798=test@example.com&entry.352052880=1234567890`;
+                      window.open(testUrl, '_blank');
+                    }}
+                    className="mt-2 px-3 py-1 bg-yellow-600 text-white text-xs rounded hover:bg-yellow-700"
+                  >
+                    🧪 Test Form with Sample Data
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         )}
       </div>
     </div>
