@@ -1,0 +1,22 @@
+# JobHatch (EggVenture)
+
+> EggVenture is the web frontend of JobHatch, a gamified job search and career development app that helps first-time job seekers land their first job. It covers sign-up and Google sign-in, onboarding with resume upload and AI resume analysis, job preferences, job listings and job detail pages, resume and cover letter management, and a waitlist. It talks to a separate Flask backend over a REST API.
+
+- What it is: a React single-page app (the JobHatch frontend); the Flask backend is not in this repo
+- Stack: React 19, TypeScript, Vite 6, Tailwind CSS 3, Redux Toolkit, React Router 6, Axios, @react-oauth/google; deployed on Vercel
+- Production URL: https://egg-venture.vercel.app (deployment currently paused)
+
+## Docs
+
+- [README](https://github.com/SimonSaysGiveMeSmile/EggVenture/blob/main/README.md): product overview, features, setup and deployment notes
+- [App routes](https://github.com/SimonSaysGiveMeSmile/EggVenture/blob/main/src/App.tsx): every page and its URL
+- [API config](https://github.com/SimonSaysGiveMeSmile/EggVenture/blob/main/src/config/api.ts): backend endpoints used by the frontend
+- [Redux store](https://github.com/SimonSaysGiveMeSmile/EggVenture/blob/main/src/app/store.ts)
+- [Frontend-backend connection guide](https://github.com/SimonSaysGiveMeSmile/EggVenture/blob/main/FRONTEND_BACKEND_CONNECTION_GUIDE.md)
+
+## Optional
+
+- [CORS fix summary](https://github.com/SimonSaysGiveMeSmile/EggVenture/blob/main/CORS_FIX_SUMMARY.md)
+- [Vite config](https://github.com/SimonSaysGiveMeSmile/EggVenture/blob/main/vite.config.ts): dev server and /api proxy
+- [package.json](https://github.com/SimonSaysGiveMeSmile/EggVenture/blob/main/package.json)
+- [Reference prototypes](https://github.com/SimonSaysGiveMeSmile/EggVenture/tree/main/Reference): earlier Next.js and HTML mockups
